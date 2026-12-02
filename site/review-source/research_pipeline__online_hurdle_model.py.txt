@@ -1,0 +1,50 @@
+"""Continuation mixture and joint out-of-time component residuals. No player overrides."""
+import numpy as np
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import Ridge,LogisticRegression
+from skill_transition_model import *
+_raw_outcome=outcome
+def outcome(p,full):
+ o=_raw_outcome(p,full);o['rates']=[v/o['games'] if o['games'] else 0. for v in o['components']];return o
+DATA=read(H/'skill-component-dataset.json');PS=DATA['profiles'];FULL={(p['id'],p['season']):p for p in DATA['outcomes']};CACHE={};RESIDUALS={}
+def vector(p,features):return [np.nan if p.get(f) is None else p[f] for f in features]
+def fit_year(pos,year,kind,cfg):
+ key=(pos,year,kind)
+ if key in CACHE:return CACHE[key]
+ features=BASE+(SKILL if kind.startswith('skill_') else []);alpha=int(kind.split('ridge')[1]);tr=[p for p in PS if p['pos']==pos and p['season']+1<year];te=[p for p in PS if p['pos']==pos and p['season']==year];oo=[outcome(p,FULL) for p in tr];im=SimpleImputer(strategy='median',keep_empty_features=True);sc=StandardScaler();x=sc.fit_transform(im.fit_transform(np.array([vector(p,features) for p in tr])));z=sc.transform(im.transform(np.array([vector(p,features) for p in te])));active=np.array([o['games']>=4 for o in oo]);g=np.array([o['games'] for o in oo]);
+ if kind.startswith('skill_'):y=np.array([[*o['rates'],o['receptions']/max(1,o['games']),o['games']] for o in oo])
+ else:y=np.array([[o['points']/o['games'] if o['games'] else 0,o['receptions']/max(1,o['games']),o['games']] for o in oo])
+ model=Ridge(alpha=alpha).fit(x[active],y[active]);pred=model.predict(z);assert np.isfinite(pred).all();classifier=LogisticRegression(C=cfg['hurdle']['logisticC'],max_iter=2000,solver='liblinear').fit(x,active);prob=classifier.predict_proba(z)[:,1];assert np.isfinite(prob).all();CACHE[key]=(tr,te,oo,pred,prob,dict(zip(features,np.abs(model.coef_).mean(axis=0).tolist())))
+ return CACHE[key]
+def residual_bank(pos,year,kind,cfg):
+ key=(pos,year,kind)
+ if key not in RESIDUALS:
+  tr,te,oo,pred,prob,importance=fit_year(pos,year,kind,cfg);records=[]
+  for j,p in enumerate(te):
+   o=outcome(p,FULL)
+   if o['games']<4:continue
+   truth=np.array([*o['rates'],o['receptions']/max(1,o['games']),o['games']]) if kind.startswith('skill_') else np.array([o['points']/o['games'],o['receptions']/max(1,o['games']),o['games']])
+   records.append({'id':p['id'],'name':p['name'],'originSeason':year,'outcomeSeason':year+1,'age':p['age'],'ppg':p['ppg'],'secondaryFraction':p['secondaryFraction'],'error':truth-pred[j],'observed':o})
+  RESIDUALS[key]=records
+ return RESIDUALS[key]
+def distributions(pos,year,kind,cfg):
+ tr,te,oo,pred,prob,importance=fit_year(pos,year,kind,cfg);past=[r for origin in range(cfg['hurdle']['firstResidualOrigin'],year-1) for r in residual_bank(pos,origin,kind,cfg)];result=[]
+ for j,p in enumerate(te):
+  # Borrow forecast errors, not other players' absolute scoring ceilings.
+  eligible=[r for r in past if r['id']!=p['id']];ordered=sorted(eligible,key=lambda a:((a['ppg']-p['ppg'])/4)**2+((a['age']-p['age'])/5)**2+((a['secondaryFraction']-p['secondaryFraction'])/.5)**2);seen=set();chosen=[]
+  for r in ordered:
+   if r['id'] in seen:continue
+   seen.add(r['id']);chosen.append(r)
+   if len(chosen)>=cfg['hurdle']['maxDistinctResidualPlayers']:break
+  assert len(chosen)>=cfg['hurdle']['minDistinctResidualPlayers'],(pos,year,len(chosen))
+  distance=np.array([((r['ppg']-p['ppg'])/4)**2+((r['age']-p['age'])/5)**2+((r['secondaryFraction']-p['secondaryFraction'])/.5)**2 for r in chosen]);w=1/(1+distance);w=w/w.sum()*prob[j];samples=[];members=[];allweights=[]
+  for r,weight in zip(chosen,w):
+   value=pred[j]+r['error'];games=float(np.clip(value[-1],4,17));rates=value[:-2] if kind.startswith('skill_') else np.array(r['observed']['rates'])*(value[0]/sum(r['observed']['rates']) if abs(sum(r['observed']['rates']))>1e-9 else 0);components=rates*games
+   samples.append({'points':float(components.sum()),'games':games,'receptions':float(max(0,value[-2])*games),'components':components.tolist(),'rates':rates.tolist()});members.append({**{k:r[k] for k in ['id','name','originSeason','outcomeSeason']},'observedPoints':r['observed']['points'],'transported':True});allweights.append(float(weight))
+  low=[(a,o) for a,o in zip(tr,oo) if o['games']<4 and a['id']!=p['id']];ld=np.array([((a['ppg']-p['ppg'])/4)**2+((a['age']-p['age'])/5)**2 for a,o in low]);lw=1/(1+ld);lw=lw/lw.sum()*(1-prob[j])
+  for (a,o),weight in zip(low,lw):samples.append(o);members.append({'id':a['id'],'name':a['name'],'originSeason':a['season'],'outcomeSeason':a['season']+1,'observedPoints':o['points'],'transported':False});allweights.append(float(weight))
+  weights=np.array(allweights);weights/=weights.sum();assert all(a['outcomeSeason']<year for a in members);assert len(samples)==len(weights);assert np.isfinite(weights).all()
+  # Reception residuals stay paired with all scoring channels and games.
+  result.append({'samples':samples,'members':members,'weights':weights,'activeProbability':float(prob[j]),'distinctResidualPlayers':len(chosen),'predictedChannels':pred[j].tolist()})
+ return te,result,importance

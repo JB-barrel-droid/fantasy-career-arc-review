@@ -1,0 +1,125 @@
+# ARC collaboration handoff — December 1, 2026
+
+## What is saved
+
+The complete tracked Sites source history is mirrored in this GitHub repo,
+including the production source snapshot `66ad442399e4fda37d7137a1d41349f092d27cc8`.
+It includes the app, model code, protocols, compact training datasets, scalar
+historical predictions, retained failures, tests, lineage and published results.
+
+Raw inputs, large paired historical distributions and unpacked component banks
+were ignored in the original repo. They are now separately backed up as a pinned
+**private GitHub release asset**, with a SHA256/size manifest. This is required for
+complete reproduction; Git alone does not contain those bytes. Temporary logs
+and UI-rewrite scripts are excluded from the data archive.
+
+## Current state
+
+- Active forecast: `history-69f3ca6d27267c30`.
+- Rookie reconciliation: `8db2f1d8a06b9182`.
+- Statistics: 2026 through Week 11; frozen 2026 DDF reference as of November 30.
+- Default: 12 teams, PPR, 1 QB, 2 RB, 2 WR, 1 TE, 1 flex, 7 bench; 272 veterans
+  and 80 assumed rookies. DDF pie 2,352; draft budget $2,400.
+- Josh Allen: default QB1, $19.2080, 252.2803 points and 13.2895 paired games.
+  The former $33.61 reference was an in-season composite, not a comparable ARC
+  preseason forecast. The reconstruction for 2026 is explicitly dated and unscored.
+- QB correction: past-only conservative mean weights: previous 73.2%, level ridge
+  7.3%, own-history residual ridge 19.5%; entropy reweighting of paired outcomes.
+  Original RB/WR/TE scoring/outcomes and prior model-case sensitivities are retained.
+- UI: team filters on both boards preserve full-pool prices; bounded scroll regions
+  and fixed columns/names/headings; same-team RB role and DDF-slice explanations;
+  a scoring-share sensitivity that reprices the entire league.
+
+## Read in this order
+
+1. `dist/active-forecast-release.json` and its referenced data/report/audit files.
+2. `dist/value-explanations.html` and `dist/value-explanations.json`.
+3. `dist/ddf-methodology.html`, `dist/ddf-pricing-config.js`, `dist/ddf-pricing.js`.
+4. `research_pipeline/history-anchor-protocol.json`, `history_anchor_review.py`,
+   `build_history_release.py`, `retain_model_cases.py`.
+5. `research_pipeline/build_evidence_release.py` and the earlier diagnosis,
+   paired repair, broader-player and season-role reports. They are retained
+   research stages; their `active:false` decisions must not be rewritten as passes.
+6. `dist/backfield-evidence.json`, `dist/team-context.js`, `dist/backfield-view.js`.
+7. `research_pipeline/build_ddf_valuation_release.cjs`: integrity contract and
+   all pinned upstream/legacy checks. It requires the pinned raw cache to rebuild.
+
+## Formula and provenance
+
+Expected season points and games come from the same paired support. Scoring
+formats rescore paired receptions. Native scoring is E[P]/E[G]; calendar
+availability is `(1 - bye) * E[G] / 17`. The DDF expected-starts engine computes
+positional waivers, VORP, starter/fill-in slices and the full league pie. Currency
+is `DDF / pie * (200 * teams)`. Availability enters once.
+
+The imported upstream reference is pinned at
+`datadrivenfootball/fantasy-tools@185a7d5eede184e7a6eb3780693207e2cb4659f1`.
+The 2026 reference engine is unchanged; ARC's exposure extension is explicit.
+ESPN and Razzball source legs remain source-pure and identity joins use IDs.
+
+## Reproduce
+
+Tested locally: Python 3.9.6, NumPy 2.0.2, pandas 2.3.3, SciPy 1.13.1,
+scikit-learn 1.6.1 and Node 22. The requirements pin the analytical libraries.
+A fresh virtual environment is recommended. The CI uses Python 3.11.
+
+```sh
+gh repo clone JB-barrel-droid/fantasy-career-arc
+cd fantasy-career-arc
+python3 -m venv .venv
+.venv/bin/pip install -r collaboration/requirements.txt
+```
+
+Restore the pinned data before either current-release or full historical checks:
+
+```sh
+mkdir -p .handoff-download
+gh release download arc-research-cache-2026-12-01 \
+  --repo JB-barrel-droid/fantasy-career-arc \
+  --dir .handoff-download
+.venv/bin/python scripts/restore_research_cache.py \
+  .handoff-download/arc-research-cache.tar.gz \
+  .handoff-download/cache-manifest.json
+.venv/bin/python scripts/check_current_release.py
+.venv/bin/python scripts/check_current_release.py --deep
+```
+
+Restore validates the whole archive, safe paths, every member's size/hash, and
+existing-file conflicts. It does not execute cache code or silently replace
+changed cache bytes. Private release downloads require GitHub access to this repo.
+The checked-in source needs no administrative Supabase or Sites credentials.
+
+Do not blindly rerun historic builders: several write sealed filenames and the
+history-release builder deliberately requires its predecessor as the active
+pointer. For a new candidate, create a new script/protocol/run or work in a
+throwaway clone with the intended pinned predecessor. Preserve the original
+artifacts, report the new run, and explicitly review any proposed activation.
+
+## Highest-value next work
+
+- Joint team opportunity conservation with verified as-of roster/contract inputs.
+  Current backfield redistribution conserves fantasy points only; it is not a
+  carry/target model and does not model a teammate inheriting work after an injury.
+- A role/participation mechanism that distinguishes full starts, partial roles,
+  injury absence and job loss. Recorded offensive-stat games are not health.
+- Broader current-player coverage and evaluated waiver effects. The 640 added
+  returners remain shadow candidates; do not activate all old observed veterans.
+- Stronger cohort calibration: recent elite QB CRPS and zero-outcome Brier can
+  worsen even when overall point/game errors improve. Multiple reused-year
+  experiments are not independent evidence or a pristine holdout.
+- Individually informed rookie projections and calibrated landing scenarios.
+  Current bands share broad priors; contract/planned-pick assumptions are not
+  learned probabilities. Preserve full-pool and rookie-source tests.
+
+## Review rules
+
+Do not reverse-engineer a desired Allen/JSN/Puka price or choose the highest case.
+Keep projections, model-case sensitivity, hindsight prices and auction-market
+claims separate. No player-specific bonus or generic secondary-skill compensation.
+Raw current injury timestamps are incomplete; missing reports do not prove health.
+Book-line inputs are excluded. Complete 2026/2027 future truth remains unknown.
+
+Use a branch per agent and open a PR. Attach the exact protocol, every variant,
+baseline comparisons, appropriate cohort metrics, budgets, identity and source-date
+checks, uncertainty limits and UI evidence. No production model promotion is
+implied by an improving retrospective result.

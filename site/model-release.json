@@ -1,0 +1,31 @@
+{
+  "schema": "arc-model-release/1",
+  "version": "ARC-2027-r2",
+  "run_id": "423ed6e1f2f973f7",
+  "positions": {
+    "QB": {
+      "promoted": true,
+      "model": "repaired_baseline_k40_inverse_distance",
+      "baseline_mae": 84.86525406504067,
+      "candidate_mae": 83.08929100385797
+    },
+    "RB": {
+      "promoted": true,
+      "model": "repaired_full_k20_inverse_distance",
+      "baseline_mae": 61.75681474999999,
+      "candidate_mae": 60.36020554703656
+    },
+    "WR": {
+      "promoted": false,
+      "model": "ARC-1 research baseline",
+      "baseline_mae": 52.370403349550905,
+      "candidate_mae": 52.671642703173205
+    },
+    "TE": {
+      "promoted": false,
+      "model": "ARC-1 research baseline",
+      "baseline_mae": 47.00049348958333,
+      "candidate_mae": 47.229746157477166
+    }
+  }
+}

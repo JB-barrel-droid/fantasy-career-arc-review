@@ -1,0 +1,153 @@
+{
+  "schema": "arc-rookie-pair-audit/1",
+  "baselineRun": "skill-1d6e886be0fcf4cc",
+  "active": false,
+  "conflicts": [
+    {
+      "pos": "RB",
+      "band": "101+",
+      "index": 4,
+      "member": {
+        "id": "00-0027106",
+        "name": "Quinn Johnson",
+        "outcomeSeason": 2009,
+        "draftPick": 145
+      },
+      "games": 0,
+      "scoresPer17": {
+        "ppr": 0,
+        "half_ppr": -0.0625,
+        "standard": -0.125
+      }
+    },
+    {
+      "pos": "RB",
+      "band": "101+",
+      "index": 18,
+      "member": {
+        "id": "00-0027739",
+        "name": "John Conner",
+        "outcomeSeason": 2010,
+        "draftPick": 139
+      },
+      "games": 0,
+      "scoresPer17": {
+        "ppr": 0,
+        "half_ppr": -0.0625,
+        "standard": -0.125
+      }
+    },
+    {
+      "pos": "RB",
+      "band": "101+",
+      "index": 32,
+      "member": {
+        "id": "00-0028074",
+        "name": "Anthony Sherman",
+        "outcomeSeason": 2011,
+        "draftPick": 136
+      },
+      "games": 0,
+      "scoresPer17": {
+        "ppr": 0,
+        "half_ppr": -0.25,
+        "standard": -0.5
+      }
+    },
+    {
+      "pos": "RB",
+      "band": "101+",
+      "index": 73,
+      "member": {
+        "id": "00-0030112",
+        "name": "Tommy Bohanon",
+        "outcomeSeason": 2013,
+        "draftPick": 215
+      },
+      "games": 0,
+      "scoresPer17": {
+        "ppr": 0,
+        "half_ppr": -0.34375,
+        "standard": -0.6875
+      }
+    },
+    {
+      "pos": "WR",
+      "band": "1–32",
+      "index": 68,
+      "member": {
+        "id": "00-0040718",
+        "name": "Travis Hunter",
+        "outcomeSeason": 2025,
+        "draftPick": 2
+      },
+      "games": 0,
+      "scoresPer17": {
+        "ppr": 0,
+        "half_ppr": -0.8235294117647058,
+        "standard": -1.6470588235294117
+      }
+    },
+    {
+      "pos": "WR",
+      "band": "101+",
+      "index": 8,
+      "member": {
+        "id": "00-0027122",
+        "name": "Quinten Lawrence",
+        "outcomeSeason": 2009,
+        "draftPick": 175
+      },
+      "games": 0,
+      "scoresPer17": {
+        "ppr": 0,
+        "half_ppr": -0.03125,
+        "standard": -0.0625
+      }
+    },
+    {
+      "pos": "TE",
+      "band": "101+",
+      "index": 99,
+      "member": {
+        "id": "00-0034420",
+        "name": "Jordan Thomas",
+        "outcomeSeason": 2018,
+        "draftPick": 211
+      },
+      "games": 0,
+      "scoresPer17": {
+        "ppr": 0,
+        "half_ppr": -0.625,
+        "standard": -1.25
+      }
+    },
+    {
+      "pos": "TE",
+      "band": "101+",
+      "index": 136,
+      "member": {
+        "id": "00-0037304",
+        "name": "Connor Heyward",
+        "outcomeSeason": 2022,
+        "draftPick": 208
+      },
+      "games": 0,
+      "scoresPer17": {
+        "ppr": 0,
+        "half_ppr": -0.35294117647058826,
+        "standard": -0.7058823529411765
+      }
+    }
+  ],
+  "interpretation": "Eight legacy cohort members are encoded as zero PPR and zero participation while raw reception subtraction makes half/standard scores negative. This is conflicting source inclusion, not evidence of negative points with no appearances. Do not silently zero scores, invent games, or treat missing position outcomes as confirmed nonparticipation. All frozen cohort supports are retained. PPR is unaffected by these specific conflicts; half/standard simulations fail closed on inconsistent pairs and remain unavailable until the underlying cohort outcomes are reconciled by canonical ID/year.",
+  "next": "Reconcile every rookie member to pinned weekly production and game exposure with one source population; rebuild all scoring means and paired draws together, then audit the full-pool price change. No rookie source repair is activated in this release.",
+  "sources": {
+    "dist/skill-samples-QB.json": "75e1d0461669f4b48d2bec30eec0fdea258b5da06b44dfcd38c765f30b95f06c",
+    "dist/skill-samples-RB.json": "e21e79d46d50c691fa8fb8b1481fc44617d294387a17682cecf4fd5643624b85",
+    "dist/skill-samples-WR.json": "1beb67ac54c6c747212d13ccadd782088a137c7db5a06dc93028c86a53b841ab",
+    "dist/skill-samples-TE.json": "34d3298863bc5e4e1900975631eae861aeceda5be0d5a807c3b3abfb031d0fcf",
+    "dist/ddf-participation.json": "a73bca1d0b7dc5292b9d6a8da169f9de33a54ad57c799ce070e2e92b17c66ab7",
+    "research_pipeline/audit_rookie_pairs.cjs": "b827cdc467a5e62f9a8b5a6920da4efbe1bbd2bfd25296eb0b661d4c3bd2dccc"
+  }
+}

@@ -1,0 +1,529 @@
+[
+  {
+    "name": "Bijan Robinson",
+    "pos": "RB",
+    "group": "Established",
+    "evidence": "Age 22 in 2024; NFL entry 2023 (nflverse).",
+    "source": "https://github.com/nflverse/nflverse-data/releases/tag/players",
+    "window": "Early-career production window",
+    "up": "Receiving work and scoring-area carries remain concentrated.",
+    "down": "Committee expansion or reduced routes limits the ceiling.",
+    "years": {
+      "2025": "Age 23 / Year 3: the age-based prior favored a production window. Audit actual workload rather than assuming a third-year leap.",
+      "2026": "Age 24 / Year 4: age alone supplies little reason for a cliff discount. Current receiving and goal-line shares should drive the evaluation.",
+      "2027": "Age 25 / Year 5: a plausible cornerstone for a 2027 contender if the role persists. Avoid pricing several guaranteed elite seasons into the deal."
+    },
+    "age2024": 22,
+    "rookie": 2023
+  },
+  {
+    "name": "Jahmyr Gibbs",
+    "pos": "RB",
+    "group": "Established",
+    "evidence": "Age 22 in 2024; NFL entry 2023 (nflverse).",
+    "source": "https://github.com/nflverse/nflverse-data/releases/tag/players",
+    "window": "Prime opportunity, not guaranteed volume",
+    "up": "More high-value touches without a loss of receiving work.",
+    "down": "A capped carry share or touchdown regression.",
+    "years": {
+      "2025": "Age 23 / Year 3: compare receiving contribution with touchdown dependence when evaluating the 2025 result.",
+      "2026": "Age 24 / Year 4: distinguish strong efficiency from an expandable workload. A shared backfield can still support high fantasy value.",
+      "2027": "Age 25 / Year 5: overlaps a 2027 title window, conditional on role and availability. Do not assume a larger carry load is required for success."
+    },
+    "age2024": 22,
+    "rookie": 2023
+  },
+  {
+    "name": "Derrick Henry",
+    "pos": "RB",
+    "group": "Established",
+    "evidence": "Age 30 in 2024; NFL entry 2016 (nflverse).",
+    "source": "https://github.com/nflverse/nflverse-data/releases/tag/players",
+    "window": "Short-horizon production candidate",
+    "up": "Continued starting volume and scoring-area access.",
+    "down": "Role loss or missed games makes an abrupt drop more plausible.",
+    "years": {
+      "2025": "Age 31 / Year 10: evaluate the realized season as an exceptional late-career case, not proof that RB aging has disappeared.",
+      "2026": "Age 32 / Year 11: value usable current points separately from resale value. Check current role and health before paying a contender premium.",
+      "2027": "Age 33 / Year 12: treat continued relevance as a conditional upside case, not a rebuilding foundation. Insure the roster with younger alternatives."
+    },
+    "age2024": 30,
+    "rookie": 2016
+  },
+  {
+    "name": "Justin Jefferson",
+    "pos": "WR",
+    "group": "Established",
+    "evidence": "Age 25 in 2024; NFL entry 2020 (nflverse).",
+    "source": "https://github.com/nflverse/nflverse-data/releases/tag/players",
+    "window": "Established receiving window",
+    "up": "Target earning survives quarterback or scheme changes.",
+    "down": "Lower pass volume or target competition reduces opportunity.",
+    "years": {
+      "2025": "Age 26 / Year 6: the question was persistence of established production, not an inevitable developmental breakout.",
+      "2026": "Age 27 / Year 7: assess route and target evidence before applying a blanket age discount.",
+      "2027": "Age 28 / Year 8: can fit a 2027 contender or short rebuild if the role remains strong. Compare cost with younger players rather than selling at a birthday."
+    },
+    "age2024": 25,
+    "rookie": 2020
+  },
+  {
+    "name": "Ja'Marr Chase",
+    "pos": "WR",
+    "group": "Established",
+    "evidence": "Age 24 in 2024; NFL entry 2021 (nflverse).",
+    "source": "https://github.com/nflverse/nflverse-data/releases/tag/players",
+    "window": "Established receiving window",
+    "up": "High target share plus stable catchable volume.",
+    "down": "Passing environment deteriorates or an exceptional TD rate normalizes.",
+    "years": {
+      "2025": "Age 25 / Year 5: separate underlying opportunity from scoring conversion in the completed season.",
+      "2026": "Age 26 / Year 6: persistence is a reasonable question to test; age alone does not establish another jump.",
+      "2027": "Age 27 / Year 7: a plausible multi-season roster anchor, with quarterback context and price still central."
+    },
+    "age2024": 24,
+    "rookie": 2021
+  },
+  {
+    "name": "Brock Bowers",
+    "pos": "TE",
+    "group": "Established",
+    "evidence": "Age 21 in 2024; NFL entry 2024 (nflverse).",
+    "source": "https://github.com/nflverse/nflverse-data/releases/tag/players",
+    "window": "Young receiving-TE window",
+    "up": "Routes and target share remain central to the offense.",
+    "down": "Blocking allocation or competition lowers receiving usage.",
+    "years": {
+      "2025": "Age 22 / Year 2: test whether the receiving role persisted; do not apply a generic slow-starting TE narrative to every player.",
+      "2026": "Age 23 / Year 3: a useful development horizon, but a third-year label does not guarantee improvement.",
+      "2027": "Age 24 / Year 4: potentially overlaps both contender and rebuilding windows. TE premium raises value only if receptions remain available."
+    },
+    "age2024": 21,
+    "rookie": 2024
+  },
+  {
+    "name": "Lamar Jackson",
+    "pos": "QB",
+    "group": "Established",
+    "evidence": "Age 27 in 2024; NFL entry 2018 (nflverse).",
+    "source": "https://github.com/nflverse/nflverse-data/releases/tag/players",
+    "window": "Two engines, two aging paths",
+    "up": "Passing production offsets any reduction in rushing.",
+    "down": "Rushing opportunities fall without a compensating passing gain.",
+    "years": {
+      "2025": "Age 28 / Year 8: evaluate passing and rushing contributions separately rather than assigning one career curve.",
+      "2026": "Age 29 / Year 9: inspect designed runs and scrambles as well as passing output. Superflex strengthens the value of a secure starter.",
+      "2027": "Age 30 / Year 10: stress-test a lower-rushing scenario; fantasy decline can occur even with effective NFL passing."
+    },
+    "age2024": 27,
+    "rookie": 2018
+  },
+  {
+    "name": "Ashton Jeanty",
+    "pos": "RB",
+    "group": "2025 rookies",
+    "evidence": "Named to the 2025 PFWA All-Rookie offense.",
+    "source": "https://www.profootballwriters.org/2026/01/20/mcmillan-pfwa-rookie-and-offensive-rookie-of-the-year-schwesinger-defensive-rookie-of-the-year-2025-all-rookie-team-named/",
+    "window": "Immediate role to early-career window",
+    "up": "Secure targets and goal-line work.",
+    "down": "Workload competition or a weak scoring environment.",
+    "years": {
+      "2025": "2025 rookie season: PFWA All-Rookie recognition provides a verified positive signal. It is an NFL award, not a fantasy scoring rank.",
+      "2026": "Year 2: reprice from demonstrated NFL usage, not the old rookie label. Receiving work determines how much poor rushing efficiency can be tolerated.",
+      "2027": "Year 3: a development opportunity, not a promised peak. Favor a durable role over a simple age-based breakout story."
+    },
+    "age2024": null,
+    "rookie": 2025
+  },
+  {
+    "name": "TreVeyon Henderson",
+    "pos": "RB",
+    "group": "2025 rookies",
+    "evidence": "Named to the 2025 PFWA All-Rookie offense.",
+    "source": "https://www.profootballwriters.org/2026/01/20/mcmillan-pfwa-rookie-and-offensive-rookie-of-the-year-schwesinger-defensive-rookie-of-the-year-2025-all-rookie-team-named/",
+    "window": "Receiving role and workload growth",
+    "up": "Routes grow alongside useful carries.",
+    "down": "Backfield sharing keeps weekly touches unstable.",
+    "years": {
+      "2025": "2025 rookie season: PFWA All-Rookie recognition provides a verified positive signal. It is an NFL award, not a fantasy scoring rank.",
+      "2026": "Year 2: ask whether the role expanded and whether receptions support a reliable PPR floor.",
+      "2027": "Year 3: a contender target if valuable touches persist; a committee role should remain in the downside case."
+    },
+    "age2024": null,
+    "rookie": 2025
+  },
+  {
+    "name": "Tetairoa McMillan",
+    "pos": "WR",
+    "group": "2025 rookies",
+    "evidence": "Named to the 2025 PFWA All-Rookie offense.",
+    "source": "https://www.profootballwriters.org/2026/01/20/mcmillan-pfwa-rookie-and-offensive-rookie-of-the-year-schwesinger-defensive-rookie-of-the-year-2025-all-rookie-team-named/",
+    "window": "Early NFL evidence to consolidation",
+    "up": "Continued target earning and catchable opportunities.",
+    "down": "Opportunity stalls while the market pays for automatic growth.",
+    "years": {
+      "2025": "2025 rookie season: PFWA All-Rookie recognition provides a verified positive signal. It is an NFL award, not a fantasy scoring rank.",
+      "2026": "Year 2: the award is evidence of early success, not a forecast. Compare target share and route usage with the rookie baseline.",
+      "2027": "Year 3: a plausible consolidation window. Pay for verified opportunity, not the belief that every third-year WR breaks out."
+    },
+    "age2024": null,
+    "rookie": 2025
+  },
+  {
+    "name": "Emeka Egbuka",
+    "pos": "WR",
+    "group": "2025 rookies",
+    "evidence": "Named to the 2025 PFWA All-Rookie offense.",
+    "source": "https://www.profootballwriters.org/2026/01/20/mcmillan-pfwa-rookie-and-offensive-rookie-of-the-year-schwesinger-defensive-rookie-of-the-year-2025-all-rookie-team-named/",
+    "window": "Role consolidation before projection",
+    "up": "Sustained routes and targets across different game scripts.",
+    "down": "Target competition produces an unstable weekly role.",
+    "years": {
+      "2025": "2025 rookie season: PFWA All-Rookie recognition provides a verified positive signal. It is an NFL award, not a fantasy scoring rank.",
+      "2026": "Year 2: use the full rookie season and current usage, not a best-month sample, to judge development.",
+      "2027": "Year 3: growth is credible only with continued target earning. Team-wide passing volume can help or mask individual share changes."
+    },
+    "age2024": null,
+    "rookie": 2025
+  },
+  {
+    "name": "Tyler Warren",
+    "pos": "TE",
+    "group": "2025 rookies",
+    "evidence": "Named to the 2025 PFWA All-Rookie offense.",
+    "source": "https://www.profootballwriters.org/2026/01/20/mcmillan-pfwa-rookie-and-offensive-rookie-of-the-year-schwesinger-defensive-rookie-of-the-year-2025-all-rookie-team-named/",
+    "window": "Receiving role before calendar patience",
+    "up": "High route participation and repeatable target volume.",
+    "down": "Blocking work or red-zone dependence limits fantasy output.",
+    "years": {
+      "2025": "2025 rookie season: PFWA All-Rookie recognition provides a verified positive signal. It is an NFL award, not a fantasy scoring rank.",
+      "2026": "Year 2: measure receiving deployment. All-Rookie recognition does not by itself establish an elite fantasy tier.",
+      "2027": "Year 3: upgrade if targets and routes consolidate. Patience should be tied to evidence rather than the TE position label."
+    },
+    "age2024": null,
+    "rookie": 2025
+  },
+  {
+    "name": "Tyler Shough",
+    "pos": "QB",
+    "group": "2025 rookies",
+    "evidence": "Named to the 2025 PFWA All-Rookie offense.",
+    "source": "https://www.profootballwriters.org/2026/01/20/mcmillan-pfwa-rookie-and-offensive-rookie-of-the-year-schwesinger-defensive-rookie-of-the-year-2025-all-rookie-team-named/",
+    "window": "Starting-role proof, then persistence",
+    "up": "A stable starting job and efficient passing volume.",
+    "down": "Job competition or limited rushing leaves little scoring cushion.",
+    "years": {
+      "2025": "2025 rookie season: PFWA All-Rookie recognition provides a verified positive signal. It is an NFL award, not a fantasy scoring rank.",
+      "2026": "Year 2: confirm starting-job durability before giving full dynasty starter value; QB is particularly format-sensitive.",
+      "2027": "Year 3: a superflex case depends on continued starts. Do not infer a long runway from career year alone; entry age also matters."
+    },
+    "age2024": null,
+    "rookie": 2025
+  },
+  {
+    "name": "Jeremiyah Love",
+    "pos": "RB",
+    "group": "2026 rookies",
+    "evidence": "2026 draft: pick 3, Arizona (Hall of Fame draft record).",
+    "source": "https://www.profootballhof.com/football-history/nfl-draft-history/1960/2026",
+    "window": "Rookie evidence to second-year opportunity",
+    "up": "Receiving usage plus scoring-area opportunities.",
+    "down": "A constrained backfield role despite high draft investment.",
+    "years": {
+      "2025": "College / pre-NFL stage in this three-season view. No 2025 NFL production should be imputed.",
+      "2026": "Year 1: pick 3 supplies an opportunity prior, not a fantasy outcome. Audit actual 2026 usage before drawing conclusions; this board does not contain a verified live 2026 stat feed.",
+      "2027": "Year 2: upgrade if rookie-year touches become a secure three-down role; keep committee and availability risk in the price."
+    },
+    "age2024": null,
+    "rookie": 2026
+  },
+  {
+    "name": "Carnell Tate",
+    "pos": "WR",
+    "group": "2026 rookies",
+    "evidence": "2026 draft: pick 4, Tennessee (Hall of Fame draft record).",
+    "source": "https://www.profootballhof.com/football-history/nfl-draft-history/1960/2026",
+    "window": "Rookie evidence to second-year opportunity",
+    "up": "Routes turn into repeatable target earning.",
+    "down": "High route counts fail to produce targets.",
+    "years": {
+      "2025": "College / pre-NFL stage in this three-season view. No 2025 NFL production should be imputed.",
+      "2026": "Year 1: pick 4 supplies an opportunity prior, not a fantasy outcome. Audit actual 2026 usage before drawing conclusions; this board does not contain a verified live 2026 stat feed.",
+      "2027": "Year 2: a potential growth window if targets per route and team share improve. Draft capital should not override poor NFL evidence."
+    },
+    "age2024": null,
+    "rookie": 2026
+  },
+  {
+    "name": "Jordyn Tyson",
+    "pos": "WR",
+    "group": "2026 rookies",
+    "evidence": "2026 draft: pick 8, New Orleans (Hall of Fame draft record).",
+    "source": "https://www.profootballhof.com/football-history/nfl-draft-history/1960/2026",
+    "window": "Rookie evidence to second-year opportunity",
+    "up": "A durable route role and catchable targets.",
+    "down": "Availability or competition prevents consistent deployment.",
+    "years": {
+      "2025": "College / pre-NFL stage in this three-season view. No 2025 NFL production should be imputed.",
+      "2026": "Year 1: pick 8 supplies an opportunity prior, not a fantasy outcome. Audit actual 2026 usage before drawing conclusions; this board does not contain a verified live 2026 stat feed.",
+      "2027": "Year 2: separate an opportunity problem from a skill problem before expecting an ascent."
+    },
+    "age2024": null,
+    "rookie": 2026
+  },
+  {
+    "name": "Fernando Mendoza",
+    "pos": "QB",
+    "group": "2026 rookies",
+    "evidence": "2026 draft: pick 1, Las Vegas (Hall of Fame draft record).",
+    "source": "https://www.profootballhof.com/football-history/nfl-draft-history/1960/2026",
+    "window": "Rookie evidence to second-year opportunity",
+    "up": "Starting reps and sustainable passing production.",
+    "down": "Job uncertainty or insufficient fantasy production without rushing.",
+    "years": {
+      "2025": "College / pre-NFL stage in this three-season view. No 2025 NFL production should be imputed.",
+      "2026": "Year 1: pick 1 supplies an opportunity prior, not a fantasy outcome. Audit actual 2026 usage before drawing conclusions; this board does not contain a verified live 2026 stat feed.",
+      "2027": "Year 2: prioritize evidence of a durable starting job. A promising passer may still be more useful in superflex than in one-QB."
+    },
+    "age2024": null,
+    "rookie": 2026
+  },
+  {
+    "name": "Kenyon Sadiq",
+    "pos": "TE",
+    "group": "2026 rookies",
+    "evidence": "2026 draft: pick 16, New York Jets (Hall of Fame draft record).",
+    "source": "https://www.profootballhof.com/football-history/nfl-draft-history/1960/2026",
+    "window": "Rookie evidence to second-year opportunity",
+    "up": "Receiving routes and targets rise together.",
+    "down": "Snaps are mostly blocking or targets remain sparse.",
+    "years": {
+      "2025": "College / pre-NFL stage in this three-season view. No 2025 NFL production should be imputed.",
+      "2026": "Year 1: pick 16 supplies an opportunity prior, not a fantasy outcome. Audit actual 2026 usage before drawing conclusions; this board does not contain a verified live 2026 stat feed.",
+      "2027": "Year 2: retain development upside if the receiving role grows. A second-year TE is not automatically a breakout candidate."
+    },
+    "age2024": null,
+    "rookie": 2026
+  },
+  {
+    "name": "Makai Lemon",
+    "pos": "WR",
+    "group": "2026 rookies",
+    "evidence": "2026 draft: pick 20, Philadelphia (Hall of Fame draft record).",
+    "source": "https://www.profootballhof.com/football-history/nfl-draft-history/1960/2026",
+    "window": "Rookie evidence to second-year opportunity",
+    "up": "Targets follow increased route participation.",
+    "down": "Target competition limits a full-time fantasy role.",
+    "years": {
+      "2025": "College / pre-NFL stage in this three-season view. No 2025 NFL production should be imputed.",
+      "2026": "Year 1: pick 20 supplies an opportunity prior, not a fantasy outcome. Audit actual 2026 usage before drawing conclusions; this board does not contain a verified live 2026 stat feed.",
+      "2027": "Year 2: assess target earning independently of team offensive quality; a good offense can still have a crowded target tree."
+    },
+    "age2024": null,
+    "rookie": 2026
+  },
+  {
+    "name": "Jadarian Price",
+    "pos": "RB",
+    "group": "2026 rookies",
+    "evidence": "2026 draft: pick 32, Seattle (Hall of Fame draft record).",
+    "source": "https://www.profootballhof.com/football-history/nfl-draft-history/1960/2026",
+    "window": "Rookie evidence to second-year opportunity",
+    "up": "An expanding share of valuable backfield touches.",
+    "down": "A limited role makes scoring touchdown-dependent.",
+    "years": {
+      "2025": "College / pre-NFL stage in this three-season view. No 2025 NFL production should be imputed.",
+      "2026": "Year 1: pick 32 supplies an opportunity prior, not a fantasy outcome. Audit actual 2026 usage before drawing conclusions; this board does not contain a verified live 2026 stat feed.",
+      "2027": "Year 2: increased opportunity could matter more than efficiency gains. Price the existing role before assuming an opening."
+    },
+    "age2024": null,
+    "rookie": 2026
+  },
+  {
+    "name": "Jeremiah Smith",
+    "pos": "WR",
+    "group": "College prospects",
+    "evidence": "Ohio State; WR1 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "Early NFL investment and immediate target earning.",
+    "down": "A crowded landing spot or weaker-than-expected draft capital.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "A priority receiving prospect to track for 2027 rookie drafts. An immediate role is plausible, but elite college standing does not guarantee a top fantasy finish. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  },
+  {
+    "name": "Charlie Becker",
+    "pos": "WR",
+    "group": "College prospects",
+    "evidence": "Indiana; WR2 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "Early draft capital and a clear route opportunity.",
+    "down": "NFL role is narrower than the college evaluation implies.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "Keep near the top of the WR research queue; test the landing spot and target competition before assigning a first-year lineup role. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  },
+  {
+    "name": "Cam Coleman",
+    "pos": "WR",
+    "group": "College prospects",
+    "evidence": "Texas; WR3 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "A full receiving role backed by meaningful investment.",
+    "down": "Routes or targets take longer to materialize.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "Treat 2027 as a possible entry year and 2028 onward as development optionality, not a guaranteed delayed breakout. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  },
+  {
+    "name": "Jadan Baugh",
+    "pos": "RB",
+    "group": "College prospects",
+    "evidence": "Florida; RB1 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "Draft investment plus targets and goal-line work.",
+    "down": "Committee allocation or weaker receiving deployment.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "A high-priority RB watch. Rookie RB relevance can arrive quickly if the opportunity is real; landing spot should change the near-term estimate. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  },
+  {
+    "name": "Kewan Lacy",
+    "pos": "RB",
+    "group": "College prospects",
+    "evidence": "Ole Miss; RB2 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "Passing-game work and an available backfield role.",
+    "down": "Limited targets or a crowded depth chart.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "Track as a meaningful RB option, with the 2027 window determined by actual draft capital and role rather than college rank alone. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  },
+  {
+    "name": "Drew Mestemaker",
+    "pos": "QB",
+    "group": "College prospects",
+    "evidence": "Oklahoma State; QB1 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "Early selection and a clear path to starts.",
+    "down": "A developmental bench year or weak fantasy rushing contribution.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "Move up the research queue in superflex. A high NFL selection can create opportunity without creating immediate one-QB fantasy value. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  },
+  {
+    "name": "CJ Carr",
+    "pos": "QB",
+    "group": "College prospects",
+    "evidence": "Notre Dame; QB2 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "Strong investment and sustainable starting opportunities.",
+    "down": "No immediate starting path.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "A superflex prospect to monitor. Keep the chance of delayed starts in the 2027 outlook rather than penciling in a full rookie season. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  },
+  {
+    "name": "Dante Moore",
+    "pos": "QB",
+    "group": "College prospects",
+    "evidence": "Oregon; QB4 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "Starter-level investment and NFL passing translation.",
+    "down": "Return to college or an extended developmental role.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "Confirm declaration first; then draft capital and competition. The 2027 fantasy window may open later than the draft date. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  },
+  {
+    "name": "Arch Manning",
+    "pos": "QB",
+    "group": "College prospects",
+    "evidence": "Texas; QB5 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "Declaration, strong investment, and a viable starting path.",
+    "down": "A famous name outruns verified role evidence.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "Do not buy certainty from name recognition. Evaluate alongside the other quarterbacks, with superflex format and actual opportunity central. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  },
+  {
+    "name": "Trey'Dez Green",
+    "pos": "TE",
+    "group": "College prospects",
+    "evidence": "LSU; TE1 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "Receiving deployment rather than blocking-only snaps.",
+    "down": "Limited routes or a slow role transition.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "A leading TE to investigate for TE-premium leagues. Expect a wide range of rookie usage outcomes; do not count developmental patience as production. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  },
+  {
+    "name": "Jamari Johnson",
+    "pos": "TE",
+    "group": "College prospects",
+    "evidence": "Oregon; TE2 (FSN, Nov. 25, 2026).",
+    "source": "https://footballsportsnews.com/draft/2027-nfl-draft-prospects/",
+    "window": "Potential 2027 entry; declaration unconfirmed",
+    "up": "Routes and target earning survive the NFL transition.",
+    "down": "Roster participation does not translate into receiving work.",
+    "years": {
+      "2025": "College stage: no NFL fantasy points. In devy, value is an uncertain future option; ordinary redraft gets no current production.",
+      "2026": "College watchlist: evaluate production, role, age, competition, and declaration news. The cited November 2026 board is later evidence, not a 2025 prediction.",
+      "2027": "Track as a receiving-role question. The 2027 entry window and eventual useful fantasy window may be different dates. Conditional on declaring, being drafted, and making the NFL roster."
+    },
+    "age2024": null,
+    "rookie": null
+  }
+]

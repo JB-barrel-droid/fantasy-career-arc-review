@@ -1,0 +1,108 @@
+{
+  "schema": "arc-vegas-research-sources/1",
+  "searchedResults": 54,
+  "researchAngles": [
+    "Forecasting and bookmaker practice",
+    "Joint pricing, risk and market information",
+    "Primary statistical research and source timing"
+  ],
+  "scope": "Publicly documented principles; no claim to recover proprietary bookmaker algorithms. Primary sources separate sport prediction from offered-price/risk adjustments.",
+  "sources": [
+    {
+      "url": "https://www.datacamp.com/podcast/data-science-gambling-and-bookmaking",
+      "title": "Pinnacle trading director Marco Blume interview",
+      "published": "2019-02-18",
+      "quality": "Primary interview with the then trading director; historical description, not proof of all current practices.",
+      "checked": "Blume describes Bayesian thinking, model/market information, uncertainty-dependent response to evidence and separate sports analysis versus ticket/risk management.",
+      "adaptation": "Discounted, partially pooled opportunity/efficiency updates; keep epistemic uncertainty visible.",
+      "limits": "Our conjugate priors and parameters are ARC adaptations, not disclosed Pinnacle formulas."
+    },
+    {
+      "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0287601",
+      "title": "Dmochowski: A statistical theory of optimal decision-making in sports betting",
+      "published": "2023-06-28",
+      "quality": "Original PLOS ONE research, open data/code, formal derivations and an NFL empirical example.",
+      "checked": "For threshold decisions with equal payouts, the conditional median identifies the preferable side; additional quantiles matter for wager selection. The paper distinguishes these targets from conditional means.",
+      "adaptation": "Treat spread/total-derived team points as market threshold features; do not substitute a prop line for mean fantasy production.",
+      "limits": "Continuous formulation simplifies away push mass; it does not prescribe an NFL player forecast algorithm."
+    },
+    {
+      "url": "https://sportradar.com/content-hub/blog/the-bet-builder-opportunity-combinability-personalisation-and-margin/",
+      "title": "Sportradar Bet Builder: combinability, personalisation and margin",
+      "published": "2026-10-01",
+      "quality": "First-party vendor account of its product; simulation/correlation description is documented, marketing performance claims are not independently verified.",
+      "checked": "Related selections from the same event require correlation modeling and simulation-based repricing.",
+      "adaptation": "A separate Gaussian-copula teammate-risk test keeps each active player marginal and paired points/games intact.",
+      "limits": "The chosen copula is our approximation; it does not conserve team opportunity budgets or validate 2027 team assignments."
+    },
+    {
+      "url": "https://sportradar.com/betting-gaming/sportsbook/trading-risk/alpha-odds/",
+      "title": "Sportradar Alpha Odds",
+      "quality": "First-party product documentation; describes pricing objectives rather than an independently validated forecasting gain.",
+      "checked": "Offered odds can be adjusted for a book's own exposure, turnover and customer behavior.",
+      "adaptation": "Separate sport forecasts from margins, demand and liability; no bookmaker markup enters DDF.",
+      "limits": "Profit uplift claims do not establish improved player scoring accuracy."
+    },
+    {
+      "url": "https://link.springer.com/article/10.1007/s10479-022-04722-3",
+      "title": "Koning and Zijm: Betting market efficiency and prediction in binary choice models",
+      "published": "2022-04-29",
+      "quality": "Original open-access statistical research comparing de-vig methods and calibration in soccer markets.",
+      "checked": "Proportional normalization removes the booksum mechanically but need not eliminate favorite/longshot bias; calibration must be assessed.",
+      "adaptation": "Two-sided American-odds normalization with explicit method label, retained booksum and quote eligibility checks.",
+      "limits": "Soccer market findings do not prove bias magnitude or a correction for NFL props."
+    },
+    {
+      "url": "https://datagolf.com/how-sharp-are-bookmakers",
+      "title": "Data Golf: How sharp are bookmakers?",
+      "quality": "First-party quantitative practitioner's empirical analysis using its collected odds; golfing results are sport-specific.",
+      "checked": "Evaluates independent information across books and its own model rather than treating calibration plots alone as proof of skill; clarifies its first/last scraped quotes are not necessarily official opening/closing lines.",
+      "adaptation": "Stronger market/context controls, incremental information tests and exact timestamp provenance.",
+      "limits": "Its bookmaker rankings and observed betting returns are not transferred to NFL forecasting."
+    },
+    {
+      "url": "https://support.pinnacle.bet/hc/en-us/articles/44854189442065-What-is-a-betting-margin",
+      "title": "Pinnacle Help: What is a betting margin?",
+      "published": "2026-03-25",
+      "quality": "First-party bookmaker definition; self-reported promotional comparison excluded.",
+      "checked": "Offered odds include bookmaker margin.",
+      "adaptation": "Keep price, de-vig approximation and model belief separate.",
+      "limits": "No claim that normalizing odds recovers exact true probabilities."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nflverse/nflreadr/1f23027a27ec565f1272345a80a208b8f529f0fc/data-raw/dictionary_schedules.csv",
+      "title": "nflreadr schedule dictionary, pinned source revision",
+      "quality": "Official version-pinned field dictionary.",
+      "checked": "A positive spread_line means the home team is favored; total_line is the game total threshold, and moneyline fields carry each side's odds.",
+      "adaptation": "Exact game-ID and team-code joins; sign-checked team-total proxy.",
+      "limits": "The retained schedule file has no quote timestamp or bookmaker identity. Its market context remains a research approximation."
+    },
+    {
+      "url": "https://github.com/nflverse/nfldata/blob/master/DATASETS.md",
+      "title": "nflverse nfldata dataset definitions",
+      "quality": "Official source dataset documentation.",
+      "checked": "Game/season/week and home/away result definitions support the retained schedule join.",
+      "adaptation": "Bound retrospective market-context features to completed origin games through Week11; no target-season lines.",
+      "limits": "Event boundaries do not recover original market publication vintages."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v80/kuleshov18a.html",
+      "title": "Kuleshov, Fenner and Ermon: Accurate Uncertainties for Deep Learning Using Calibrated Regression",
+      "published": "2018",
+      "quality": "Original ICML/PMLR paper; full paper checked.",
+      "checked": "Predictive-CDF recalibration is separate from conditional-mean accuracy; even Bayesian model uncertainty can be miscalibrated.",
+      "adaptation": "Past-only, identity-shrunk PIT recalibration with discrete-atom integration and a separate mean-restoration step.",
+      "limits": "Our discrete, dependent football adaptation and moment constraints do not inherit the paper\u2019s asymptotic calibration guarantee."
+    },
+    {
+      "url": "https://academic.oup.com/jrsssb/article/69/2/243/7109375",
+      "title": "Gneiting, Balabdaoui and Raftery: Probabilistic forecasts, calibration and sharpness",
+      "published": "2007-03-05",
+      "quality": "Original JRSSB statistical research.",
+      "checked": "Sharpness is judged subject to calibration; proper scores and multiple diagnostics are needed, since PIT agreement alone does not establish an ideal forecast.",
+      "adaptation": "Evaluate CRPS, coverage, width, zero mass, elite/low-game cohorts and mean conservation instead of claiming narrower intervals are automatically better.",
+      "limits": "Position-level retrospective calibration is not proof of calibration for each individual player."
+    }
+  ],
+  "userSteering": "Book lines do not help season-long values. Line-based branches are rejected for this product target; retain historical ablations as negative evidence only. Apply updating, calibration and joint simulation without line inputs."
+}

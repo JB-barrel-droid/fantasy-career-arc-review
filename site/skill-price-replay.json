@@ -1,0 +1,1104 @@
+{
+  "schema": "arc-skill-price-replay/1",
+  "run": "1d6e886be0fcf4cc",
+  "setting": {
+    "teams": 12,
+    "slots": {
+      "QB": 1,
+      "RB": 2,
+      "WR": 2,
+      "TE": 1
+    },
+    "flex": 1,
+    "superflex": 0,
+    "bench_per_team": 7
+  },
+  "iterations": 256,
+  "definition": "Current DDF convention applied to the same eligible veteran pool for predictions and realized normalized season outcomes. Prices are model-defined accounting targets, not observed auction prices; rookies and future breakouts outside the origin pool are excluded.",
+  "selection": "Minimize equal-weight overall and current-production elite dollar MAE on development only. Validation is diagnostic veto, never a mode runner-up.",
+  "selected": "outcome_mean",
+  "metrics": {
+    "development": {
+      "released:mean_inputs": {
+        "all": {
+          "overall": {
+            "n": 1410,
+            "mae": 6.729464376074383,
+            "bias": -1.896631000401309e-17
+          },
+          "elite": {
+            "n": 290,
+            "mae": 14.607225201076055,
+            "bias": 6.835889683668353
+          },
+          "established": {
+            "n": 171,
+            "mae": 16.27092821017893,
+            "bias": 9.75403212066725
+          }
+        },
+        "positions": {
+          "QB": {
+            "overall": {
+              "n": 195,
+              "mae": 5.630533300889033,
+              "bias": -3.3673095661043804
+            },
+            "elite": {
+              "n": 41,
+              "mae": 11.760142546289375,
+              "bias": -7.144417122660405
+            },
+            "established": {
+              "n": 19,
+              "mae": 12.106476260099056,
+              "bias": -6.432306388669528
+            }
+          },
+          "RB": {
+            "overall": {
+              "n": 434,
+              "mae": 7.804487073474962,
+              "bias": 0.5180247175476254
+            },
+            "elite": {
+              "n": 89,
+              "mae": 17.95292599633458,
+              "bias": 11.674181765041434
+            },
+            "established": {
+              "n": 52,
+              "mae": 20.08723194293898,
+              "bias": 14.527291641175065
+            }
+          },
+          "WR": {
+            "overall": {
+              "n": 566,
+              "mae": 7.3470709944192425,
+              "bias": 0.9938616796474089
+            },
+            "elite": {
+              "n": 115,
+              "mae": 14.915591137253337,
+              "bias": 9.648423141215744
+            },
+            "established": {
+              "n": 76,
+              "mae": 16.064210155131526,
+              "bias": 11.943091094098722
+            }
+          },
+          "TE": {
+            "overall": {
+              "n": 215,
+              "mae": 3.9302381574980974,
+              "bias": -0.6080142916546433
+            },
+            "elite": {
+              "n": 45,
+              "mae": 9.796134876806216,
+              "bias": 2.816850488097761
+            },
+            "established": {
+              "n": 24,
+              "mae": 11.953735090662123,
+              "bias": 5.294134396925551
+            }
+          }
+        }
+      },
+      "released:outcome_mean": {
+        "all": {
+          "overall": {
+            "n": 1410,
+            "mae": 7.265703888902454,
+            "bias": 5.221985176818467e-16
+          },
+          "elite": {
+            "n": 290,
+            "mae": 11.942250913104782,
+            "bias": -2.8854280667997982
+          },
+          "established": {
+            "n": 171,
+            "mae": 13.121134373594606,
+            "bias": -3.52151562794136
+          }
+        },
+        "positions": {
+          "QB": {
+            "overall": {
+              "n": 195,
+              "mae": 6.483777517367698,
+              "bias": -0.5710636039264267
+            },
+            "elite": {
+              "n": 41,
+              "mae": 10.926402835216818,
+              "bias": -5.113428861419451
+            },
+            "established": {
+              "n": 19,
+              "mae": 10.892296968473966,
+              "bias": -4.489511670520627
+            }
+          },
+          "RB": {
+            "overall": {
+              "n": 434,
+              "mae": 7.889935671423139,
+              "bias": 0.3142372313505748
+            },
+            "elite": {
+              "n": 89,
+              "mae": 12.79815174342076,
+              "bias": -0.5531272807021366
+            },
+            "established": {
+              "n": 52,
+              "mae": 13.65205986529571,
+              "bias": -1.3321389856700956
+            }
+          },
+          "WR": {
+            "overall": {
+              "n": 566,
+              "mae": 8.002014608726176,
+              "bias": -0.12818619415230337
+            },
+            "elite": {
+              "n": 115,
+              "mae": 12.451274947655133,
+              "bias": -4.186441118665885
+            },
+            "established": {
+              "n": 76,
+              "mae": 13.741145004357126,
+              "bias": -4.840920467745915
+            }
+          },
+          "TE": {
+            "overall": {
+              "n": 215,
+              "mae": 4.776434965251683,
+              "bias": 0.22107828023120163
+            },
+            "elite": {
+              "n": 45,
+              "mae": 9.874180542482504,
+              "bias": -2.1434333205483873
+            },
+            "established": {
+              "n": 24,
+              "mae": 11.771925089881472,
+              "bias": -3.3207194931060857
+            }
+          }
+        }
+      },
+      "candidate:mean_inputs": {
+        "all": {
+          "overall": {
+            "n": 1410,
+            "mae": 6.595931781573455,
+            "bias": 4.466285497468116e-16
+          },
+          "elite": {
+            "n": 290,
+            "mae": 14.418799688405691,
+            "bias": 6.662592161172158
+          },
+          "established": {
+            "n": 171,
+            "mae": 16.180803228860405,
+            "bias": 9.52942260151007
+          }
+        },
+        "positions": {
+          "QB": {
+            "overall": {
+              "n": 195,
+              "mae": 5.157362038917133,
+              "bias": -3.2835253306440313
+            },
+            "elite": {
+              "n": 41,
+              "mae": 10.233155601899913,
+              "bias": -6.324151572325931
+            },
+            "established": {
+              "n": 19,
+              "mae": 10.005826573136922,
+              "bias": -4.668408336039064
+            }
+          },
+          "RB": {
+            "overall": {
+              "n": 434,
+              "mae": 7.308092192108974,
+              "bias": -0.15508543906672353
+            },
+            "elite": {
+              "n": 89,
+              "mae": 16.669772298210187,
+              "bias": 8.988714417177409
+            },
+            "established": {
+              "n": 52,
+              "mae": 18.517359287101016,
+              "bias": 10.670840885959944
+            }
+          },
+          "WR": {
+            "overall": {
+              "n": 566,
+              "mae": 7.630491687242697,
+              "bias": 1.698881553483565
+            },
+            "elite": {
+              "n": 115,
+              "mae": 16.29405915915861,
+              "bias": 11.889381757478178
+            },
+            "established": {
+              "n": 76,
+              "mae": 17.797695131185076,
+              "bias": 14.606218005545824
+            }
+          },
+          "TE": {
+            "overall": {
+              "n": 215,
+              "mae": 3.739571665465475,
+              "bias": -1.1812671592611725
+            },
+            "elite": {
+              "n": 45,
+              "mae": 8.988133158129116,
+              "bias": 0.5370545770335327
+            },
+            "established": {
+              "n": 24,
+              "mae": 10.886630597758762,
+              "bias": 2.2197803646484657
+            }
+          }
+        }
+      },
+      "candidate:outcome_mean": {
+        "all": {
+          "overall": {
+            "n": 1410,
+            "mae": 7.103393302524928,
+            "bias": 8.031400603671345e-16
+          },
+          "elite": {
+            "n": 290,
+            "mae": 12.185600150842497,
+            "bias": -2.216184462712844
+          },
+          "established": {
+            "n": 171,
+            "mae": 13.378247323116943,
+            "bias": -2.637909577209209
+          }
+        },
+        "positions": {
+          "QB": {
+            "overall": {
+              "n": 195,
+              "mae": 6.155803657299049,
+              "bias": -0.6286563793780542
+            },
+            "elite": {
+              "n": 41,
+              "mae": 10.334239976904652,
+              "bias": -4.60444277021373
+            },
+            "established": {
+              "n": 19,
+              "mae": 10.104224763227275,
+              "bias": -3.740622987030663
+            }
+          },
+          "RB": {
+            "overall": {
+              "n": 434,
+              "mae": 7.831884146377137,
+              "bias": 0.3109987239140582
+            },
+            "elite": {
+              "n": 89,
+              "mae": 13.54724576014348,
+              "bias": -0.4140415790865114
+            },
+            "established": {
+              "n": 52,
+              "mae": 14.702691632447433,
+              "bias": -1.5459923322909157
+            }
+          },
+          "WR": {
+            "overall": {
+              "n": 566,
+              "mae": 7.777023048207048,
+              "bias": -0.0105728324135025
+            },
+            "elite": {
+              "n": 115,
+              "mae": 12.672660442060435,
+              "bias": -2.564236159980631
+            },
+            "established": {
+              "n": 76,
+              "mae": 13.734912063322868,
+              "bias": -2.683829421358154
+            }
+          },
+          "TE": {
+            "overall": {
+              "n": 215,
+              "mae": 4.718930598018411,
+              "bias": -0.02977315839040698
+            },
+            "elite": {
+              "n": 45,
+              "mae": 9.934652915589172,
+              "bias": -2.7149884815886605
+            },
+            "established": {
+              "n": 24,
+              "mae": 11.971114168828066,
+              "bias": -3.985335985285195
+            }
+          }
+        }
+      },
+      "persistence:mean_inputs": {
+        "all": {
+          "overall": {
+            "n": 1410,
+            "mae": 7.145827734256683,
+            "bias": 1.643356451707345e-15
+          },
+          "elite": {
+            "n": 290,
+            "mae": 16.026173678152446,
+            "bias": 9.346465111665113
+          },
+          "established": {
+            "n": 171,
+            "mae": 16.933842024974368,
+            "bias": 8.929274620930075
+          }
+        },
+        "positions": {
+          "QB": {
+            "overall": {
+              "n": 195,
+              "mae": 6.401955138419162,
+              "bias": 0.6684649641962717
+            },
+            "elite": {
+              "n": 41,
+              "mae": 16.20412480344889,
+              "bias": 11.129445165306151
+            },
+            "established": {
+              "n": 19,
+              "mae": 15.077412568794374,
+              "bias": 7.835775385358071
+            }
+          },
+          "RB": {
+            "overall": {
+              "n": 434,
+              "mae": 8.024978175066721,
+              "bias": 0.5153069221105555
+            },
+            "elite": {
+              "n": 89,
+              "mae": 18.321565937686515,
+              "bias": 12.874268316806615
+            },
+            "established": {
+              "n": 52,
+              "mae": 19.020207725598492,
+              "bias": 12.819148869036438
+            }
+          },
+          "WR": {
+            "overall": {
+              "n": 566,
+              "mae": 7.878299085022461,
+              "bias": -0.4107554608940912
+            },
+            "elite": {
+              "n": 115,
+              "mae": 16.54264678426799,
+              "bias": 8.139567219179428
+            },
+            "established": {
+              "n": 76,
+              "mae": 17.34433882267276,
+              "bias": 8.047846196995174
+            }
+          },
+          "TE": {
+            "overall": {
+              "n": 215,
+              "mae": 4.11757229399313,
+              "bias": -0.5651454946427756
+            },
+            "elite": {
+              "n": 45,
+              "mae": 10.004388912841964,
+              "bias": 3.829056004531293
+            },
+            "established": {
+              "n": 24,
+              "mae": 12.583149800386368,
+              "bias": 4.158090653988009
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "released:mean_inputs": {
+        "all": {
+          "overall": {
+            "n": 827,
+            "mae": 6.514083880165837,
+            "bias": -6.357939836305612e-16
+          },
+          "elite": {
+            "n": 172,
+            "mae": 14.241680591572628,
+            "bias": 6.230770085384144
+          },
+          "established": {
+            "n": 108,
+            "mae": 15.35636243165195,
+            "bias": 6.74724661282512
+          }
+        },
+        "positions": {
+          "QB": {
+            "overall": {
+              "n": 123,
+              "mae": 4.628260717500072,
+              "bias": -1.57165220908965
+            },
+            "elite": {
+              "n": 26,
+              "mae": 10.04063172546096,
+              "bias": 0.09859187750890173
+            },
+            "established": {
+              "n": 17,
+              "mae": 12.360844500858647,
+              "bias": -1.5252017493136287
+            }
+          },
+          "RB": {
+            "overall": {
+              "n": 250,
+              "mae": 7.5477933859748365,
+              "bias": -0.7811418171628691
+            },
+            "elite": {
+              "n": 52,
+              "mae": 15.632862623465122,
+              "bias": 6.482311685212687
+            },
+            "established": {
+              "n": 32,
+              "mae": 17.40318404881706,
+              "bias": 6.591675862194785
+            }
+          },
+          "WR": {
+            "overall": {
+              "n": 334,
+              "mae": 7.179475320209269,
+              "bias": 1.6292868644619767
+            },
+            "elite": {
+              "n": 69,
+              "mae": 16.41069580039423,
+              "bias": 10.067354982349881
+            },
+            "established": {
+              "n": 43,
+              "mae": 16.650152815856746,
+              "bias": 12.05637873639128
+            }
+          },
+          "TE": {
+            "overall": {
+              "n": 120,
+              "mae": 4.4414849766753095,
+              "bias": -1.296526139346308
+            },
+            "elite": {
+              "n": 25,
+              "mae": 9.730630809644781,
+              "bias": 1.4960545783056005
+            },
+            "established": {
+              "n": 16,
+              "mae": 10.968395341239184,
+              "bias": 1.5795719167741886
+            }
+          }
+        }
+      },
+      "released:outcome_mean": {
+        "all": {
+          "overall": {
+            "n": 827,
+            "mae": 6.974373824256341,
+            "bias": -6.658653206941689e-16
+          },
+          "elite": {
+            "n": 172,
+            "mae": 12.311281256888762,
+            "bias": -1.9893815903134113
+          },
+          "established": {
+            "n": 108,
+            "mae": 13.605463590001117,
+            "bias": -3.330920552145787
+          }
+        },
+        "positions": {
+          "QB": {
+            "overall": {
+              "n": 123,
+              "mae": 5.024049008664725,
+              "bias": 0.1740619841609408
+            },
+            "elite": {
+              "n": 26,
+              "mae": 9.105767850755758,
+              "bias": -1.6841260287890987
+            },
+            "established": {
+              "n": 17,
+              "mae": 11.294854837275034,
+              "bias": -4.513251912056252
+            }
+          },
+          "RB": {
+            "overall": {
+              "n": 250,
+              "mae": 8.385334587082868,
+              "bias": -0.7984818813618695
+            },
+            "elite": {
+              "n": 52,
+              "mae": 14.572062802812557,
+              "bias": -2.7089889526155186
+            },
+            "established": {
+              "n": 32,
+              "mae": 16.779263260795467,
+              "bias": -5.175790697624812
+            }
+          },
+          "WR": {
+            "overall": {
+              "n": 334,
+              "mae": 7.49226259718826,
+              "bias": 0.4592192989452037
+            },
+            "elite": {
+              "n": 69,
+              "mae": 13.50679506087367,
+              "bias": -1.8966535645294855
+            },
+            "established": {
+              "n": 43,
+              "mae": 13.906507760899224,
+              "bias": -1.9426022105225407
+            }
+          },
+          "TE": {
+            "overall": {
+              "n": 120,
+              "mae": 4.592498086355351,
+              "bias": 0.20693000367477452
+            },
+            "elite": {
+              "n": 25,
+              "mae": 7.642971484747254,
+              "bias": -1.0659934118739478
+            },
+            "established": {
+              "n": 16,
+              "mae": 8.903829838895268,
+              "bias": -2.1160587343953328
+            }
+          }
+        }
+      },
+      "candidate:mean_inputs": {
+        "all": {
+          "overall": {
+            "n": 827,
+            "mae": 6.447474093235025,
+            "bias": 2.1479526474005448e-16
+          },
+          "elite": {
+            "n": 172,
+            "mae": 14.714616560280053,
+            "bias": 6.905569293527443
+          },
+          "established": {
+            "n": 108,
+            "mae": 15.986500813800923,
+            "bias": 7.036186802864524
+          }
+        },
+        "positions": {
+          "QB": {
+            "overall": {
+              "n": 123,
+              "mae": 4.6215749904468835,
+              "bias": -1.5909974553657031
+            },
+            "elite": {
+              "n": 26,
+              "mae": 10.444494169839775,
+              "bias": 0.2015515443777719
+            },
+            "established": {
+              "n": 17,
+              "mae": 12.353530213124804,
+              "bias": -1.9376452018836738
+            }
+          },
+          "RB": {
+            "overall": {
+              "n": 250,
+              "mae": 7.343413101408844,
+              "bias": -1.2989271762351828
+            },
+            "elite": {
+              "n": 52,
+              "mae": 15.218343295201972,
+              "bias": 5.31362406351418
+            },
+            "established": {
+              "n": 32,
+              "mae": 17.012492467368446,
+              "bias": 3.967251005258162
+            }
+          },
+          "WR": {
+            "overall": {
+              "n": 334,
+              "mae": 7.236877448017613,
+              "bias": 2.139663322206969
+            },
+            "elite": {
+              "n": 69,
+              "mae": 18.01717466581536,
+              "bias": 13.048425958534015
+            },
+            "established": {
+              "n": 43,
+              "mae": 18.8007766394261,
+              "bias": 15.450733367754555
+            }
+          },
+          "TE": {
+            "overall": {
+              "n": 120,
+              "mae": 4.255308402419194,
+              "bias": -1.6185255712362543
+            },
+            "elite": {
+              "n": 25,
+              "mae": 8.992731866422927,
+              "bias": 0.23470943565255553
+            },
+            "established": {
+              "n": 16,
+              "mae": 10.231182488516545,
+              "bias": 0.09466100998025873
+            }
+          }
+        }
+      },
+      "candidate:outcome_mean": {
+        "all": {
+          "overall": {
+            "n": 827,
+            "mae": 6.801768293763399,
+            "bias": -4.467741506593133e-16
+          },
+          "elite": {
+            "n": 172,
+            "mae": 12.41093357155219,
+            "bias": -1.0889701646555852
+          },
+          "established": {
+            "n": 108,
+            "mae": 13.635588776527426,
+            "bias": -2.5589658355144063
+          }
+        },
+        "positions": {
+          "QB": {
+            "overall": {
+              "n": 123,
+              "mae": 5.051611411803921,
+              "bias": 0.1653651407796856
+            },
+            "elite": {
+              "n": 26,
+              "mae": 9.562056995417427,
+              "bias": -1.3782143159934352
+            },
+            "established": {
+              "n": 17,
+              "mae": 11.554423549478178,
+              "bias": -4.4552435713671406
+            }
+          },
+          "RB": {
+            "overall": {
+              "n": 250,
+              "mae": 8.303781682177988,
+              "bias": -0.9420778955593866
+            },
+            "elite": {
+              "n": 52,
+              "mae": 15.051673222266885,
+              "bias": -2.4903208974293105
+            },
+            "established": {
+              "n": 32,
+              "mae": 16.90404770463977,
+              "bias": -5.650231933485781
+            }
+          },
+          "WR": {
+            "overall": {
+              "n": 334,
+              "mae": 7.151019249666712,
+              "bias": 0.6380350153472225
+            },
+            "elite": {
+              "n": 69,
+              "mae": 13.30736362306963,
+              "bias": 0.2290618251953973
+            },
+            "established": {
+              "n": 43,
+              "mae": 13.901294316564865,
+              "bias": 0.5339830855662873
+            }
+          },
+          "TE": {
+            "overall": {
+              "n": 120,
+              "mae": 4.4944027113105784,
+              "bias": 0.0172988870664335
+            },
+            "elite": {
+              "n": 25,
+              "mae": 7.4068797950576375,
+              "bias": -1.511115015083588
+            },
+            "established": {
+              "n": 16,
+              "mae": 8.595825335191977,
+              "bias": -2.673938770632483
+            }
+          }
+        }
+      },
+      "persistence:mean_inputs": {
+        "all": {
+          "overall": {
+            "n": 827,
+            "mae": 7.15515931095634,
+            "bias": 1.0997517554690788e-15
+          },
+          "elite": {
+            "n": 172,
+            "mae": 16.892385464782407,
+            "bias": 9.015648162933974
+          },
+          "established": {
+            "n": 108,
+            "mae": 17.94291616805664,
+            "bias": 8.939746142428216
+          }
+        },
+        "positions": {
+          "QB": {
+            "overall": {
+              "n": 123,
+              "mae": 5.489214283170268,
+              "bias": 0.41950753668046714
+            },
+            "elite": {
+              "n": 26,
+              "mae": 13.170121411358947,
+              "bias": 9.411133844352506
+            },
+            "established": {
+              "n": 17,
+              "mae": 13.313898547946113,
+              "bias": 7.564858739583328
+            }
+          },
+          "RB": {
+            "overall": {
+              "n": 250,
+              "mae": 9.02041678402817,
+              "bias": 0.8975614717906791
+            },
+            "elite": {
+              "n": 52,
+              "mae": 21.59069424997015,
+              "bias": 12.853701112656656
+            },
+            "established": {
+              "n": 32,
+              "mae": 23.808204318482513,
+              "bias": 10.463796922263063
+            }
+          },
+          "WR": {
+            "overall": {
+              "n": 334,
+              "mae": 7.194599087774084,
+              "bias": -0.6981762096172862
+            },
+            "elite": {
+              "n": 69,
+              "mae": 16.56247020426397,
+              "bias": 7.336098595660479
+            },
+            "established": {
+              "n": 43,
+              "mae": 17.168341753398888,
+              "bias": 9.297354846354482
+            }
+          },
+          "TE": {
+            "overall": {
+              "n": 120,
+              "mae": 4.8670258500613475,
+              "bias": -0.3566578412266052
+            },
+            "elite": {
+              "n": 25,
+              "mae": 11.901623926183241,
+              "bias": 5.256749724510375
+            },
+            "established": {
+              "n": 16,
+              "mae": 13.212339827965064,
+              "bias": 6.391389056479367
+            }
+          }
+        }
+      }
+    }
+  },
+  "byYear": [
+    {
+      "year": 2017,
+      "players": 281,
+      "decisions": {
+        "released:mean_inputs": {
+          "selectedActualPoints": 14876.126250000001,
+          "selectedActualDdf": 1507.4455241630903
+        },
+        "released:outcome_mean": {
+          "selectedActualPoints": 14805.278750000003,
+          "selectedActualDdf": 1492.8337996369037
+        },
+        "candidate:mean_inputs": {
+          "selectedActualPoints": 15192.36875,
+          "selectedActualDdf": 1544.0504840522888
+        },
+        "candidate:outcome_mean": {
+          "selectedActualPoints": 15052.310000000001,
+          "selectedActualDdf": 1509.9229579420987
+        }
+      }
+    },
+    {
+      "year": 2018,
+      "players": 275,
+      "decisions": {
+        "released:mean_inputs": {
+          "selectedActualPoints": 13471.820000000002,
+          "selectedActualDdf": 1307.5296112846431
+        },
+        "released:outcome_mean": {
+          "selectedActualPoints": 13077.39875,
+          "selectedActualDdf": 1254.5535384865955
+        },
+        "candidate:mean_inputs": {
+          "selectedActualPoints": 13801.301250000002,
+          "selectedActualDdf": 1382.8785758907864
+        },
+        "candidate:outcome_mean": {
+          "selectedActualPoints": 13854.362500000003,
+          "selectedActualDdf": 1377.808758232822
+        }
+      }
+    },
+    {
+      "year": 2019,
+      "players": 277,
+      "decisions": {
+        "released:mean_inputs": {
+          "selectedActualPoints": 14704.171249999998,
+          "selectedActualDdf": 1489.7777651073145
+        },
+        "released:outcome_mean": {
+          "selectedActualPoints": 14351.88875,
+          "selectedActualDdf": 1413.196066479751
+        },
+        "candidate:mean_inputs": {
+          "selectedActualPoints": 15214.404999999999,
+          "selectedActualDdf": 1504.637563019748
+        },
+        "candidate:outcome_mean": {
+          "selectedActualPoints": 14904.7925,
+          "selectedActualDdf": 1445.7584342718508
+        }
+      }
+    },
+    {
+      "year": 2020,
+      "players": 285,
+      "decisions": {
+        "released:mean_inputs": {
+          "selectedActualPoints": 14886.26,
+          "selectedActualDdf": 1593.1095536627106
+        },
+        "released:outcome_mean": {
+          "selectedActualPoints": 14977.459999999997,
+          "selectedActualDdf": 1564.918258817374
+        },
+        "candidate:mean_inputs": {
+          "selectedActualPoints": 14706.58,
+          "selectedActualDdf": 1549.848410776962
+        },
+        "candidate:outcome_mean": {
+          "selectedActualPoints": 14836.979999999998,
+          "selectedActualDdf": 1531.1684959027036
+        }
+      }
+    },
+    {
+      "year": 2021,
+      "players": 292,
+      "decisions": {
+        "released:mean_inputs": {
+          "selectedActualPoints": 15131.320000000003,
+          "selectedActualDdf": 1607.4436318786447
+        },
+        "released:outcome_mean": {
+          "selectedActualPoints": 15275.02,
+          "selectedActualDdf": 1606.6254000858453
+        },
+        "candidate:mean_inputs": {
+          "selectedActualPoints": 15095.920000000002,
+          "selectedActualDdf": 1643.90158511665
+        },
+        "candidate:outcome_mean": {
+          "selectedActualPoints": 15021.720000000001,
+          "selectedActualDdf": 1586.6615045131484
+        }
+      }
+    },
+    {
+      "year": 2022,
+      "players": 271,
+      "decisions": {
+        "released:mean_inputs": {
+          "selectedActualPoints": 14494.8,
+          "selectedActualDdf": 1593.3079305964277
+        },
+        "released:outcome_mean": {
+          "selectedActualPoints": 14446.960000000001,
+          "selectedActualDdf": 1598.3221173825848
+        },
+        "candidate:mean_inputs": {
+          "selectedActualPoints": 14100.5,
+          "selectedActualDdf": 1548.1664328704107
+        },
+        "candidate:outcome_mean": {
+          "selectedActualPoints": 14263.499999999998,
+          "selectedActualDdf": 1566.737610454654
+        }
+      }
+    },
+    {
+      "year": 2023,
+      "players": 279,
+      "decisions": {
+        "released:mean_inputs": {
+          "selectedActualPoints": 14785.299999999996,
+          "selectedActualDdf": 1515.6120483945817
+        },
+        "released:outcome_mean": {
+          "selectedActualPoints": 14566.2,
+          "selectedActualDdf": 1466.2856342068185
+        },
+        "candidate:mean_inputs": {
+          "selectedActualPoints": 14820.799999999996,
+          "selectedActualDdf": 1526.732430003106
+        },
+        "candidate:outcome_mean": {
+          "selectedActualPoints": 14777.599999999999,
+          "selectedActualDdf": 1514.8544817420538
+        }
+      }
+    },
+    {
+      "year": 2024,
+      "players": 277,
+      "decisions": {
+        "released:mean_inputs": {
+          "selectedActualPoints": 14039.699999999999,
+          "selectedActualDdf": 1499.6569544329705
+        },
+        "released:outcome_mean": {
+          "selectedActualPoints": 14431.380000000001,
+          "selectedActualDdf": 1507.7929333658421
+        },
+        "candidate:mean_inputs": {
+          "selectedActualPoints": 14008.16,
+          "selectedActualDdf": 1503.0396622229089
+        },
+        "candidate:outcome_mean": {
+          "selectedActualPoints": 14162.940000000002,
+          "selectedActualDdf": 1521.0587583997037
+        }
+      }
+    }
+  ],
+  "sources": {
+    "dist/skill-final-report.json": "261084014e00557bb495039105a6d693b677b0d0739b2a313cf4253b7efffe2a",
+    "research_pipeline/runs/1d6e886be0fcf4cc/skill-evaluation-distributions.json": "a50587723e1847db82c75cc551a7910b101d786261a3264b5cdbca870b49d053",
+    "research_pipeline/skill-component-dataset.json": "4ddd5ee62a62286ea5fae7515ddbd76c4ae4c58b651f2396141846c23d7be639",
+    "research_pipeline/skill_value_audit.cjs": "51f1dfb77854a55981561947c1694f999dea7dcd0a715e4ce507b866a29b90b8",
+    "dist/ddf-simulation.js": "030f1da1746a6c25be74bc396b70733cc9e70ceafb0394229a985d1d1b1f44fb",
+    "dist/ddf-pricing.js": "292298458b0f9095ce5b980c75488c5946c8c9bf1de5fc8e136eb282f53c6ce3",
+    "dist/ddf-pricing-config.js": "1787628a95e215580c74423b2df2fe715eb4425e1ed0bcb32b10f7055b78ba96",
+    "dist/arc-ddf-engine.js": "0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "arc-ddf-engine-extension/1",
+  "upstream": "185a7d5eede184e7a6eb3780693207e2cb4659f1",
+  "upstreamEngineSha256": "7c399b9e3c03962ce8e3be4197b7c64e7838fda30ab29be440ac3c6e3121fe74",
+  "derivedEngineSha256": "0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d",
+  "generator": "research_pipeline/build_arc_ddf_engine.cjs",
+  "extension": "Optional lineup.arc_availability map, for ARC projection source only. Conditional scoring uses paired player participation once; starter vacancy rate is the mean unavailability of this allocation’s starters. Unchanged behavior with no map.",
+  "policy": "Retains DDF Normal level uncertainty, seven-player waiver band, seat allocation and positional budgets. Binomial vacancies retain the DDF equal-rate independence approximation."
+}

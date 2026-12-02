@@ -1,0 +1,187 @@
+{
+  "schema": "arc-skill-validation-summary/1",
+  "run": "1d6e886be0fcf4cc",
+  "positions": {
+    "QB": {
+      "validationPlayerClusterCrpsDifferenceCI": [
+        -1.914060845492627,
+        -0.04303841236292141
+      ],
+      "validationRows": 123,
+      "distinctPlayers": 63,
+      "perOrigin": {
+        "2022": {
+          "rows": 39,
+          "crpsDifference": -1.14283507708031
+        },
+        "2023": {
+          "rows": 41,
+          "crpsDifference": -1.5272855168388024
+        },
+        "2024": {
+          "rows": 43,
+          "crpsDifference": -0.2572446461851421
+        }
+      },
+      "roles": {
+        "position": {
+          "rows": 123,
+          "distinctPlayers": 63,
+          "crpsDifference": -0.9613885689632855
+        }
+      },
+      "decision": {
+        "selected": "position_parent",
+        "sourceRun": "21de59ca7a45d005",
+        "failures": [
+          "elite_crps_not_improved",
+          "role_gain_uncertain"
+        ],
+        "pairedRoleMinusParentCrpsCI": [
+          -3.277789920161597,
+          1.2171569518866758
+        ],
+        "rule": "Role update must improve overall/elite CRPS, avoid material bias/MAE regression, and have a player-cluster interval wholly below zero. Failure retains its fixed position parent; no runner-up."
+      }
+    },
+    "RB": {
+      "validationPlayerClusterCrpsDifferenceCI": [
+        -3.4297249264418697,
+        -0.634409922597164
+      ],
+      "validationRows": 250,
+      "distinctPlayers": 132,
+      "perOrigin": {
+        "2022": {
+          "rows": 82,
+          "crpsDifference": -0.8557849868526567
+        },
+        "2023": {
+          "rows": 86,
+          "crpsDifference": -2.4513914035194766
+        },
+        "2024": {
+          "rows": 82,
+          "crpsDifference": -2.6590620447628552
+        }
+      },
+      "roles": {
+        "carrying": {
+          "rows": 159,
+          "distinctPlayers": 98,
+          "crpsDifference": -2.174039491303989
+        },
+        "receiving": {
+          "rows": 91,
+          "distinctPlayers": 66,
+          "crpsDifference": -1.685327892063875
+        }
+      },
+      "decision": {
+        "selected": "role_update",
+        "sourceRun": "6b32f6d2c4cb1da9",
+        "failures": [],
+        "pairedRoleMinusParentCrpsCI": [
+          -2.8869761967535728,
+          -0.4793573713729673
+        ],
+        "rule": "Role update must improve overall/elite CRPS, avoid material bias/MAE regression, and have a player-cluster interval wholly below zero. Failure retains its fixed position parent; no runner-up."
+      }
+    },
+    "WR": {
+      "validationPlayerClusterCrpsDifferenceCI": [
+        -2.764630961376794,
+        -0.6121760425745224
+      ],
+      "validationRows": 334,
+      "distinctPlayers": 176,
+      "perOrigin": {
+        "2022": {
+          "rows": 111,
+          "crpsDifference": -1.674675263440724
+        },
+        "2023": {
+          "rows": 113,
+          "crpsDifference": -1.2334173958174945
+        },
+        "2024": {
+          "rows": 110,
+          "crpsDifference": -2.222528649378424
+        }
+      },
+      "roles": {
+        "downfield": {
+          "rows": 210,
+          "distinctPlayers": 126,
+          "crpsDifference": -1.9351377791265365
+        },
+        "short": {
+          "rows": 124,
+          "distinctPlayers": 84,
+          "crpsDifference": -1.317454336970574
+        }
+      },
+      "decision": {
+        "selected": "role_update",
+        "sourceRun": "6b32f6d2c4cb1da9",
+        "failures": [],
+        "pairedRoleMinusParentCrpsCI": [
+          -2.0220347805983994,
+          -0.3138765349552845
+        ],
+        "rule": "Role update must improve overall/elite CRPS, avoid material bias/MAE regression, and have a player-cluster interval wholly below zero. Failure retains its fixed position parent; no runner-up."
+      }
+    },
+    "TE": {
+      "validationPlayerClusterCrpsDifferenceCI": [
+        -0.05126763843896268,
+        0.03397946648352109
+      ],
+      "validationRows": 120,
+      "distinctPlayers": 61,
+      "perOrigin": {
+        "2022": {
+          "rows": 39,
+          "crpsDifference": -0.016684034377051286
+        },
+        "2023": {
+          "rows": 39,
+          "crpsDifference": -0.005430122789442011
+        },
+        "2024": {
+          "rows": 42,
+          "crpsDifference": -0.002476038688873435
+        }
+      },
+      "roles": {
+        "position": {
+          "rows": 120,
+          "distinctPlayers": 61,
+          "crpsDifference": -0.008053714620216024
+        }
+      },
+      "decision": {
+        "selected": "position_parent",
+        "sourceRun": "21de59ca7a45d005",
+        "failures": [
+          "overall_crps_not_improved",
+          "overall_mae_regressed",
+          "elite_crps_not_improved",
+          "elite_bias_regressed",
+          "role_gain_uncertain"
+        ],
+        "pairedRoleMinusParentCrpsCI": [
+          -0.5074487700027789,
+          0.5634670680263234
+        ],
+        "rule": "Role update must improve overall/elite CRPS, avoid material bias/MAE regression, and have a player-cluster interval wholly below zero. Failure retains its fixed position parent; no runner-up."
+      }
+    }
+  },
+  "checks": "All metrics independently recomputed with scalar sums; all predictions finite; parent/role temporal cutoffs and every source hash verified.",
+  "interpretation": "Bootstrap intervals quantify retrospective sampling variability only. The pipeline was developed using previously inspected years; these are not confirmatory significance claims. Three validation origins limit regime evidence. Price replay uses model-defined same-pool targets, not observed auction prices.",
+  "sources": {
+    "report": "261084014e00557bb495039105a6d693b677b0d0739b2a313cf4253b7efffe2a",
+    "auditScript": "f7db9d224245c9f19ec93eda952077316a86bd6f33ea8d3b1c7faa80157d9cd8"
+  }
+}

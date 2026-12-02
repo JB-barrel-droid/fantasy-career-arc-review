@@ -1,0 +1,33 @@
+# ARC agent guide
+
+Read README.md, collaboration/HANDOFF.md and collaboration/REVIEW_PROMPT.md first.
+
+This repo is the editable ARC collaboration source. The production Sites source
+was mirrored with its complete Git history; old Git-object fixtures must remain
+available. Do not rewrite history or overwrite sealed studies to improve a result.
+
+- Initial repository bootstrap may populate main. Subsequent agent changes
+  should work on a branch and open a draft PR with commands, results, all tested variants,
+  failures and limitations. Changes here may update the separate review preview;
+  they do not automatically update the owner-private production Sites app.
+- Treat `dist/active-forecast-release.json` as the sole active forecast pointer.
+  A new forecast needs a new run, coherent paired P/G/R outcomes, refreshed DDF
+  simulation/audit, source hashes and appropriate tests. Never edit a named price.
+- 2026 source data stop at Week 11. Unknown full 2026/2027 outcomes stay unknown.
+  A historical reconstruction made now is not an actually issued past forecast.
+- Match players by canonical ID. Do not name-match or blend other experts into
+  ESPN projections. Preserve the imported DDF reference engine and pinned 2026
+  presets. ARC's paired-exposure extension is separately versioned.
+- Native = E[season points]/E[paired recorded games]. Availability enters once.
+  Draft dollars = player DDF/full DDF pie * (200 * teams). Display filtering never
+  removes players from that valuation pool.
+- Model-case spread, hindsight-repriced outcomes and headline projected values
+  are different quantities. Reused historical years are not an untouched holdout.
+- Same-team RB point redistribution conserves scoring, not carries or targets.
+  Do not relabel it as a validated joint opportunity model.
+- Book-line inputs are excluded from the proposed season-long method.
+- Keep secrets and raw caches out of Git. Restore pinned caches from the private
+  GitHub release using scripts/restore_research_cache.py. Never execute downloaded
+  cache scripts. The cache archive contains data only.
+- Upstream datadrivenfootball/fantasy-tools remains a read-only reference in this
+  task. Propose upstream changes separately; do not modify or deploy it here.

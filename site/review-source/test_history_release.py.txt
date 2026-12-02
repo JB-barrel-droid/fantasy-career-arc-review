@@ -1,0 +1,31 @@
+import json,hashlib,sys,unittest,copy
+from pathlib import Path
+import numpy as np
+R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'research_pipeline'))
+from history_anchor_review import anchor,CFG,PS,FULL
+from build_history_release import fit
+read=lambda p:json.loads((R/p).read_text())
+class HistoryRelease(unittest.TestCase):
+ def test_paired_evidence_and_past_only_fits(self):
+  m=read('dist/active-forecast-release.json');r=read('dist/'+m['report']);self.assertEqual(m['run'],'history-'+r['run']);self.assertEqual(r['historicalRows'],2237)
+  for p,h in r['sources'].items():self.assertEqual(hashlib.sha256((R/p).read_bytes()).hexdigest(),h,p)
+  for y,a in r['fits']['QB'].items():
+   if a['lastOutcome'] is not None:self.assertLess(a['lastOutcome'],int(y))
+   self.assertAlmostEqual(sum(a['weights'].values()),1);self.assertTrue(all(w>=0 for w in a['weights'].values()))
+  parent=read('dist/evidence-dd873ffb10882807-data.json');now=read('dist/'+m['data']);old={p['key']:p for p in parent['players']}
+  for p in now['players']:
+   if p['rookie'] or p['pos']=='QB':continue
+   self.assertEqual(p['scoringByModel'],old[p['key']]['scoringByModel']);self.assertEqual(p['skills'],old[p['key']]['skills'])
+  for part in m['sampleParts'][1:]:self.assertEqual(m['samplePartRuns'][part],m['parentRelease'])
+ def test_future_outcomes_cannot_change_history_anchor_or_blend(self):
+  p=next(p for p in PS if p['id']=='00-0034857' and p['season']==2025);before=anchor(p);saved=FULL.get((p['id'],2026));FULL[p['id'],2026]={'points':1e20,'games':-1e20,'receptions':1e20};np.testing.assert_array_equal(before,anchor(p));
+  if saved is None:FULL.pop((p['id'],2026))
+  else:FULL[p['id'],2026]=saved
+  report=read('dist/history-anchor-review.json');rows=[p for p in read('research_pipeline/runs/'+report['run']+'/history-anchor-rows.json') if p['pos']=='QB'];before,_=fit(rows,2022);poison=copy.deepcopy(rows)
+  for p in poison:
+   if p['origin']+1>=2022:p['truth']['points']=1e20;p['truth']['games']=-1e20;p['predictions']['anchorRidge']['mean']=1e20
+  after,_=fit(poison,2022);np.testing.assert_array_equal(before,after)
+  self.assertTrue(all(p['truth'] is None for p in report['currentPlayers']))
+ def test_attribution_reconciles_without_claiming_preseason_value(self):
+  a=read('dist/value-explanations.json')['allen'];v=a['shapleyDollarChange'];self.assertAlmostEqual(v['rate']+v['participation'],v['total']);self.assertAlmostEqual(v['total'],a['fixedPoolCases']['forecast']['dollars']-a['fixedPoolCases']['recordedPace']['dollars']);self.assertTrue(all(p['truth'] is None for p in a['reconstruction']))
+if __name__=='__main__':unittest.main()

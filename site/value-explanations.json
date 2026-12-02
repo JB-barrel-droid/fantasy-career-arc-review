@@ -1,0 +1,204 @@
+{
+  "schema": "arc-value-explanation/1",
+  "release": "history-69f3ca6d27267c30",
+  "setting": {
+    "teams": 12,
+    "slots": {
+      "QB": 1,
+      "RB": 2,
+      "WR": 2,
+      "TE": 1
+    },
+    "flex": 1,
+    "superflex": 0,
+    "bench_per_team": 7
+  },
+  "scoring": "ppr",
+  "allen": {
+    "key": "00-0034857:2026:partial",
+    "rankAmongQbs": 1,
+    "current": {
+      "native": 18.983420708117514,
+      "games": 13.289505591054546,
+      "points": 252.28027563786836,
+      "ddf": 18.82386335447861,
+      "dollars": 19.208023831100626
+    },
+    "previous": 15.176876147435063,
+    "frozen2026Composite": 33.614848823930345,
+    "comparisonPolicy": "The November-30 2026 composite is an in-season source composite; it is not a preseason 2026 ARC forecast. Do not describe its difference from the 2027 forecast as a measured year-over-year decline.",
+    "controlledBridge": {
+      "key": "00-0034857:2026:partial",
+      "name": "Josh Allen",
+      "points": 252.28027563786833,
+      "games": 13.289505591054546,
+      "projectedDdf": 18.82386335447859,
+      "projectedDraftValue": 19.2080238311006,
+      "modelCaseLow": 12.879049249276177,
+      "modelCaseHigh": 34.44010978913859,
+      "modelCases": [
+        {
+          "model": "retained",
+          "label": "Earlier skill forecast",
+          "value": 14.615286598494475,
+          "draftValue": 14.91355775356579
+        },
+        {
+          "model": "paired_repair",
+          "label": "Paired mean repair",
+          "value": 12.621468264290653,
+          "draftValue": 12.879049249276177
+        },
+        {
+          "model": "season_workload",
+          "label": "Season workload mean",
+          "value": 27.59105248722749,
+          "draftValue": 28.154135191048457
+        },
+        {
+          "model": "persistence",
+          "label": "Hold recorded production and participation",
+          "value": 33.75130759335582,
+          "draftValue": 34.44010978913859
+        },
+        {
+          "model": "previous",
+          "label": "Previous active forecast",
+          "value": 14.873338624486362,
+          "draftValue": 15.176876147435063
+        },
+        {
+          "model": "levelRidge",
+          "label": "Season-total level model",
+          "value": 17.824300503405155,
+          "draftValue": 18.188061738168525
+        },
+        {
+          "model": "anchorRidge",
+          "label": "Own-history residual model",
+          "value": 31.715604716980334,
+          "draftValue": 32.36286195610238
+        }
+      ],
+      "outcomeMeanDraftValue": 13.078525960744003,
+      "outcomeMedian": 7.182560920043297,
+      "outcomeP10": 0,
+      "outcomeP90": 37.046257639702226,
+      "observedDrawsAbove100": 0.00390625,
+      "pointsAt2026Pace": 399.806,
+      "sameVeteranPool2026PaceValue": 31.971571226930553,
+      "sameVeteranPool2027ProjectedValue": 18.077038936229886,
+      "frozen2026CompositeDdf": 32.94255184745174,
+      "frozen2026CompositeDraftValue": 33.614848823930345,
+      "skills": {
+        "current": {
+          "passing": 13.908000000000001,
+          "rushing": 9.5,
+          "air": -0.08,
+          "short": 0.19,
+          "finish": 0,
+          "misc": -7.105427357601002e-16
+        },
+        "projectedConditional": {
+          "passing": 15.273293182904311,
+          "rushing": 3.506383048492634,
+          "air": 0.0019859716292329084,
+          "short": 0.00966361735549948,
+          "finish": 0.023176895015178153,
+          "misc": -3.456837407856911e-16
+        },
+        "modelWeights": {
+          "previous": 0.7322249931697877,
+          "levelRidge": 0.0730897266486382,
+          "anchorRidge": 0.194685280181574
+        },
+        "measuredRole": "Position-wide past-error blend; paired support retained",
+        "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+        "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+      }
+    },
+    "fixedPoolCases": {
+      "recordedPace": {
+        "native": 23.518,
+        "games": 17,
+        "points": 399.80600000000004,
+        "ddf": 61.084293513518304,
+        "dollars": 62.33091174848806
+      },
+      "forecastRateOnly": {
+        "native": 18.983420708117514,
+        "games": 17,
+        "points": 322.71815203799775,
+        "ddf": 23.965961408518325,
+        "dollars": 24.455062661753395
+      },
+      "forecastGamesOnly": {
+        "native": 23.518,
+        "games": 13.289505591054546,
+        "points": 312.5425924904208,
+        "ddf": 48.026285520349276,
+        "dollars": 49.00641379627478
+      },
+      "forecast": {
+        "native": 18.983420708117514,
+        "games": 13.289505591054546,
+        "points": 252.28027563786836,
+        "ddf": 18.82386335447861,
+        "dollars": 19.208023831100626
+      }
+    },
+    "shapleyDollarChange": {
+      "rate": -33.83711952595441,
+      "participation": -9.285768391433027,
+      "total": -43.12288791738743,
+      "method": "Average each factor’s marginal dollar effect over both possible orders. Only Allen changes; every other 2027 mean input, selected rookie and league setting stays fixed. These are deterministic sensitivities, not causal or probability estimates."
+    },
+    "reconstruction": [
+      {
+        "origin": 2025,
+        "outcome": 2026,
+        "truth": null,
+        "inputCutoff": "2025 Week 11",
+        "anchorRidge": {
+          "mean": 312.8739498398927,
+          "games": 14.557590153125506,
+          "receptions": 0.13179285193363888
+        },
+        "levelRidge": {
+          "mean": 287.6327869247126,
+          "games": 14.682674990152051,
+          "receptions": 0.17119033492475844
+        },
+        "limit": "Current design reconstructed on revised older extracts. Not an actually issued historical prediction; not a preseason valuation or a completed-season accuracy test."
+      },
+      {
+        "origin": 2026,
+        "outcome": 2027,
+        "truth": null,
+        "inputCutoff": "2026 Week 11",
+        "anchorRidge": {
+          "mean": 286.83824164039805,
+          "games": 13.536095734111132,
+          "receptions": 0.013679877471686752
+        },
+        "levelRidge": {
+          "mean": 262.9775312546096,
+          "games": 13.5815836780764,
+          "receptions": 0.06839255603076345
+        },
+        "limit": "Current design reconstructed on revised older extracts. Not an actually issued historical prediction; not a preseason valuation or a completed-season accuracy test."
+      }
+    ]
+  },
+  "sources": {
+    "dist/active-forecast-release.json": "b2843ef1028b0f85355d26e40d51ead140ed5f1729c716bdd733c148c378201c",
+    "dist/history-69f3ca6d27267c30-data.json": "34d8ae0ebd812f153a75faf22808a614a7e51e216af04da891cd117ebcd8e5e0",
+    "dist/history-69f3ca6d27267c30-report.json": "b28df3a5a315a248888a94c2a43f7d192989d35f40cdddfb845a63a00524f77f",
+    "dist/history-69f3ca6d27267c30-ddf-audit.json": "8a071294cd89e7c64fc4f9630bbbfed09d6656d4f7f347afe6140fc3560c0826",
+    "dist/history-anchor-review.json": "b400c59b47edd22af9778d9ed9cd10fb3462f8cbec301e298ed3dc8ba72bae73",
+    "dist/draft-value-engine.js": "a8451930f6065cdd6adbc3658c2e5e7ef79dd3df2a39b175c97a10829ffa2352",
+    "dist/ddf-pricing.js": "e78273a28d90c04e3fedf148ba458d5d512def8a81fea2de24b242c4c0124665",
+    "dist/arc-ddf-engine.js": "0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d",
+    "research_pipeline/build_value_explanations.cjs": "465fc695fefb7e60b5f0b2b03306b6c5616c4e121de14f4ffd446caf2ecf8ae4"
+  }
+}

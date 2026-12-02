@@ -1,0 +1,85 @@
+"""Conservative prequential mean update on immutable paired outcome support.
+No raw-stat refresh, bookmaker inputs, player overrides, or distribution scaling.
+"""
+from pathlib import Path
+import base64,copy,gzip,hashlib,json,struct
+import numpy as np
+from scipy.optimize import minimize
+from scipy.special import logsumexp
+from player_state_review import distribution_score,metric
+R=Path(__file__).resolve().parents[1];D=R/'dist';H=R/'research_pipeline'
+read=lambda p:json.loads(p.read_text())
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def dump(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,separators=(',',':'),ensure_ascii=False,allow_nan=False)+'\n')
+def decode(s):return np.frombuffer(base64.b64decode(s),dtype='<f8').copy()
+def dot(a,b):return np.einsum('i,i->',a,b,optimize=False)
+def mv(a,b):return np.einsum('ij,j->i',a,b,optimize=False)
+def vm(a,b):return np.einsum('i,ij->j',a,b,optimize=False)
+def encode(v):return base64.b64encode(np.asarray(v,dtype='<f8').tobytes()).decode()
+BASE='skill-1d6e886be0fcf4cc'
+CFG={'schema':'arc-evidence-update/1','base':BASE,'members':['retained','pairedRepair','seasonWorkload'],'weightLoss':'equal mean of squared point error / historical point variance and squared game error / historical game variance; no elite oversampling','penalty':.05,'prior':[1,0,0],'coldStartResolvedOrigins':2,'timing':'Training origin + 1 < forecast origin; current fit uses resolved 2017–2024 origins only.','support':'Regularized entropy reweighting of entire retained paired support; no draw values changed. Historical targets: points/games. Current also receptions.','tiltScales':[100,5,50],'tiltRidge':.001,'tiltBounds':[-30,30],'selection':'One fixed conservative rule across all positions; provisional promotion after full-distribution retrospective review. No player-specific target.','limits':['Previously inspected origins were reused; this is research evidence, not an untouched holdout.','Current three-moment scoring reconciliation has only PPR/games historical validation because archived reception draws are incomplete.','Statistical inputs remain 2026 Week 11; no newer raw projections were verified.','272 original veteran IDs; 640 broader returning-player candidates remain shadow forecasts.','Team opportunity conservation, future injuries/roles and individual rookie models remain unresolved.','Book-line inputs and hand-set player prices/ranks are excluded.']}
+
+def learn(rows,year,role):
+ tr=[r for r in rows if r['origin']+1<year];prior=np.array(CFG['prior'],float)
+ if len({r['origin'] for r in tr})<2:return prior,{'rows':len(tr),'lastOutcome':max([r['origin']+1 for r in tr],default=None),'coldStart':True}
+ xp=np.array([[r['predictions']['active']['mean'],r['predictions']['pairedMeanRepair']['mean'],role[r['key']]['predictions']['roleMixture']['mean']] for r in tr]);xg=np.array([[r['predictions']['active']['games'],r['predictions']['pairedMeanRepair']['games'],role[r['key']]['predictions']['roleMixture']['games']] for r in tr]);tp=np.array([r['truth']['points'] for r in tr]);tg=np.array([r['truth']['games'] for r in tr]);sp=max(1,float(tp.std()));sg=max(1,float(tg.std()));ep=(xp-tp[:,None])/sp;eg=(xg-tg[:,None])/sg;gram=(np.einsum('ij,ik->jk',ep,ep,optimize=False)+np.einsum('ij,ik->jk',eg,eg,optimize=False))/(2*len(tr))
+ res=minimize(lambda w:float(dot(w,mv(gram,w))+CFG['penalty']*np.sum((w-prior)**2)),prior,method='SLSQP',bounds=[(0,1)]*3,constraints={'type':'eq','fun':lambda w:float(w.sum()-1)},options={'ftol':1e-11,'maxiter':1000});assert res.success and abs(res.x.sum()-1)<1e-8
+ return res.x,{'rows':len(tr),'lastOutcome':max(r['origin']+1 for r in tr),'coldStart':False,'pointScale':sp,'gameScale':sg}
+
+def tilt(values,q,target):
+ scales=np.array(CFG['tiltScales'][:len(target)]);x=np.column_stack(values)/scales;t=np.array(target)/scales;q=q/q.sum();assert np.isfinite(x).all() and np.isfinite(t).all() and np.isfinite(q).all();keep=q>0;xk=x[keep];lq=np.log(q[keep]);ridge=CFG['tiltRidge']
+ def calc(z):
+  logits=lq+mv(xk,z);logz=logsumexp(logits);w=np.exp(logits-logz);return float(logz-dot(t,z)+.5*ridge*(dot(z,z))),vm(w,xk)-t+ridge*z,w
+ res=minimize(lambda z:calc(z)[0],np.zeros(len(target)),jac=lambda z:calc(z)[1],method='L-BFGS-B',bounds=[tuple(CFG['tiltBounds'])]*len(target),options={'ftol':1e-13,'gtol':1e-9,'maxiter':1000});gr=calc(res.x)[1];pg=gr.copy();pg[(res.x<=-30+1e-6)&(gr>0)]=0;pg[(res.x>=30-1e-6)&(gr<0)]=0;ok=np.isfinite(res.x).all() and (res.success or max(abs(pg))<=1e-6);assert ok,(res.message,pg)
+ w=np.zeros(len(q));w[keep]=calc(res.x)[2];w/=w.sum();ach=vm(w,np.column_stack(values))
+ return w,{'theta':res.x.tolist(),'target':list(map(float,target)),'achieved':ach.tolist(),'miss':(ach-target).tolist(),'projectedGradient':float(max(abs(pg))),'boundReached':bool(any(abs(res.x)>29.999)),'solverSuccess':bool(res.success),'effectiveSamples':float(1/(dot(w,w))),'zeroMass':float(w[np.asarray(values[1])==0].sum())}
+
+def quant(v,w,q):
+ ix=np.argsort(v,kind='stable');return float(v[ix[min(np.searchsorted(np.cumsum(w[ix]),q),len(v)-1)]])
+def stats(v,g,w):
+ a=g>=4;cw=w[a];pg=v[a]/g[a];m=float(dot(w,v));return {'mean':m,'games':float(dot(w,g)),'ppg':float(dot(cw,pg)/cw.sum()) if cw.sum() else 0,'range':[quant(v,w,.1),quant(v,w,.9)],'median':quant(v,w,.5),'sd':float(np.sqrt(dot(w,(v-m)**2))),'n':len(v),'effective_n':float(1/(dot(w,w))),'ppgN':int(a.sum()),'ppgQ10':quant(pg,cw/cw.sum(),.1) if cw.sum() else None,'ppgQ90':quant(pg,cw/cw.sum(),.9) if cw.sum() else None}
+
+def main():
+ paired=read(D/'accuracy-paired-repair-review.json');roleReport=read(D/'season-role-transition-review.json');a=read(H/'runs'/paired['run']/'accuracy-paired-repair-rows.json');role={r['key']:r for r in read(H/'runs'/roleReport['run']/'season-role-transition-rows.json')};role.update({r['key']:r for r in roleReport['currentPlayers']});repairCurrent={r['key']:r for r in paired['currentPlayers']};rp=json.loads(gzip.decompress((R/paired['currentWeightsArchive']['path']).read_bytes()));assert sha(R/paired['currentWeightsArchive']['path'])==paired['currentWeightsArchive']['sha256']
+ histPath=R/'.cache/skill-archives/1d6e886be0fcf4cc/skill-evaluation-distributions.json.gz';pin=next(p for p in read(H/'skill-archive-index.json') if p.get('localArchive')==str(histPath.relative_to(R)));assert sha(histPath)==pin['archiveSha256'];raw=gzip.decompress(histPath.read_bytes());assert hashlib.sha256(raw).hexdigest()==pin['logicalSha256'];hist=json.loads(raw)
+ sourcePaths=[Path(__file__),D/'skill-draft-values.json',D/'skill-forecasts.json',D/'skill-final-report.json',D/'accuracy-paired-repair-review.json',D/'season-role-transition-review.json',H/'runs'/paired['run']/'accuracy-paired-repair-rows.json',H/'runs'/roleReport['run']/'season-role-transition-rows.json',H/'skill-archive-index.json',*[D/('skill-samples-'+p+'.json') for p in ['QB','RB','WR','TE']],H/'player_state_review.py',H/'build_evidence_release.py'];sources={str(p.relative_to(R)):sha(p) for p in sourcePaths};run=hashlib.sha256(json.dumps({'sources':sources,'protocol':CFG},sort_keys=True).encode()).hexdigest()[:16];version='evidence-'+run;prefix=version
+ rows=[];audits=[];fits={}
+ for pos in ['QB','RB','WR','TE']:
+  rr=[r for r in a if r['pos']==pos];fits[pos]={}
+  for year in list(range(2017,2025))+[2026]:
+   weights,fit=learn(rr,year,role);fits[pos][str(year)]={**fit,'weights':dict(zip(CFG['members'],weights.tolist()))}
+   for r in rr:
+    if r['origin']!=year:continue
+    s=hist[str(year)][r['key']]['candidate'];p=np.array(s['points']);g=np.array(s['games']);q=np.array(s['weights']);q/=q.sum();ps=r['predictions'];target=vm(weights,np.array([[ps['active']['mean'],ps['active']['games']],[ps['pairedMeanRepair']['mean'],ps['pairedMeanRepair']['games']],[role[r['key']]['predictions']['roleMixture']['mean'],role[r['key']]['predictions']['roleMixture']['games']]]))
+    w,audit=tilt([p,g],q,target);audits.append({**audit,'key':r['key'],'origin':year,'pos':pos});rows.append({**{k:r[k] for k in ['id','key','name','origin','pos','truth','elite','veteranGroup']},'predictions':{'active':distribution_score(p,g,q,r['truth']),'evidenceUpdate':distribution_score(p,g,w,r['truth'])}})
+ metrics={pos:{split:{m:{group:metric([r for r in rows if r['pos']==pos and r['origin'] in years and (group=='overall' or r['elite'])],m) for group in ['overall','elite']} for m in ['active','evidenceUpdate']} for split,years in [('development',range(2017,2022)),('diagnostic',range(2022,2025))]} for pos in ['QB','RB','WR','TE']}
+ data=read(D/'skill-draft-values.json');forecasts=read(D/'skill-forecasts.json');data['run']=forecasts['run']=version;data['sourceExperiment']=version;data['sources']=sources;data['protocol'].update(version='ARC-evidence-update-1',rule=CFG['selection'],review='Provisional update: retrospective reused-year evidence; no claim of calibrated individual prices.',inputCutoff='2026 Week 11',releaseEvidence=prefix+'-report.json');currentAudits=[];currentRows=[];fp=forecasts['forecasts'];dataPlayers={p['key']:p for p in data['players']};profiles={(p['id'],p['season']):p for p in read(H/'skill-component-dataset.json')['profiles']}
+ channels=['passing','rushing','air','short','finish','misc']
+ for pos in ['QB','RB','WR','TE']:
+  packed=read(D/('skill-samples-'+pos+'.json'));unpacked=read(R/'.cache/skill-unpacked'/('skill-samples-'+pos+'.json'));packed['candidateRun']=version;packed['definition']='Unchanged paired source points/games/receptions, conservatively reweighted toward past-error season means. Historical source seasons and transported residual cases retain their labels.'
+  for key,s in packed['players'].items():
+   if s.get('rookie'):continue
+   p=dataPlayers[key];old=copy.deepcopy(p['scoringByModel']['working']);arrays=s['arrays'];v=decode(arrays['ppr'])*17;g=decode(arrays['games']);rec=decode(arrays['receptions'])*17;q=decode(arrays['weights']);q/=q.sum();u=unpacked['players'][key];assert np.max(abs(np.array(u['samples']['ppr'])*17-v))<1e-7 and np.max(abs(np.array(u['weights'])-q))<1e-12
+   wr=np.array(rp[key]['weights']);assert len(wr)==len(v);repairRec=float(dot(wr,rec));roleMean=role[key]['predictions']['roleMixture'];fit=fits[pos]['2026'];mix=np.array(list(fit['weights'].values()));target=vm(mix,np.array([[dot(q,v),dot(q,g),dot(q,rec)],[dot(wr,v),dot(wr,g),repairRec],[roleMean['mean'],roleMean['games'],roleMean['receptions']]]))
+   w,audit=tilt([v,g,rec],q,target);currentAudits.append({**audit,'key':key,'pos':pos,'origin':2026});arrays['weights']=encode(w);working={sc:stats(v-m*rec,g,w) for sc,m in [('ppr',0),('half_ppr',.5),('standard',1)]};f=working['ppr'];families={'retained':old,'paired_repair':{sc:stats(v-m*rec,g,wr) for sc,m in [('ppr',0),('half_ppr',.5),('standard',1)]},'season_workload':{sc:{'mean':roleMean['mean']-m*roleMean['receptions'],'games':roleMean['games'],'ppg':(roleMean['mean']-m*roleMean['receptions'])/roleMean['games'] if roleMean['games'] else 0,'range':[roleMean['mean']-m*roleMean['receptions']]*2} for sc,m in [('ppr',0),('half_ppr',.5),('standard',1)]},'persistence':p['familyMeans']['persistence']}
+   comp=np.array(u['components']);assert comp.shape==(len(v),6) and np.max(abs(comp.sum(axis=1)-v))<1e-6;good=g>=4;cw=w[good];future={c:float(dot(cw,comp[good,i]/g[good])/cw.sum()) if cw.sum() else 0 for i,c in enumerate(channels)};skills={**p['skills'],'projectedConditional':future,'modelWeights':fit['weights'],'measuredRole':'Position-wide past-error blend; paired support retained','definition':'Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.'}
+   p.update(mean=f['mean'],games=f['games'],ppg=f['ppg'],range=f['range'],model='Conservative evidence blend',oldMean=old['ppr']['mean'],oldPPG=old['ppr']['ppg'],newMean=f['mean'],newPPG=f['ppg'],valuationGames={'working':f['games'],'old':old['ppr']['games'],'next':f['games']},scoringByModel={'working':working,'old':old,'next':working},familyMeans=families,skills=skills,ratios={sc:s['mean']/f['mean'] if f['mean'] else 1 for sc,s in working.items()})
+   # Reaggregate the displayed source cases with the exact newly released weights.
+   grouped={};idWeights={}
+   for i,member in enumerate(u['members']):
+    if w[i]<=0:continue
+    ident=(member['id'],member['originSeason']);z=grouped.setdefault(ident,{'id':ident[0],'origin':ident[1],'outcome_year':member['outcomeSeason'],'weight':0.,'points':0.,'games':0.,'observedPoints':member['observedPoints'],'transported':False});z['weight']+=float(w[i]);z['points']+=float(w[i]*v[i]);z['games']+=float(w[i]*g[i]);z['transported']|=bool(member['transported']);idWeights[ident[0]]=idWeights.get(ident[0],0)+float(w[i])
+   comps=[]
+   for ident,z in grouped.items():
+    pr=profiles[ident];z['points']/=z['weight'];z['games']/=z['weight'];z.update(name=pr['name'],profile={'age':pr['age'],'ppg':pr['ppg']},outcome={'relevant':False});comps.append(z)
+   comps.sort(key=lambda z:-z['weight']);fp[key].update(**f,q10=f['range'][0],q25=quant(v,w,.25),q75=quant(v,w,.75),q90=f['range'][1],perTeamGame=f['mean']/17,width=f['range'][1]-f['range'][0],comparables=comps[:40],shownComparisonWeight=sum(z['weight'] for z in comps[:40]),distinct_players=len(idWeights),effective_players=1/sum(z*z for z in idWeights.values()),skills=skills);currentRows.append({'key':key,'name':p['name'],'pos':pos,'truth':None,'mean':f['mean'],'games':f['games'],'receptions':float(dot(w,rec)),'previousMean':old['ppr']['mean'],'previousGames':old['ppr']['games']})
+  dump(D/(prefix+'-samples-'+pos+'.json'),packed)
+  dm=data['positions'][pos];dm.update(model='Conservative evidence blend',metrics=metrics[pos]['diagnostic']['evidenceUpdate'],baseline=metrics[pos]['diagnostic']['active'],range_coverage=metrics[pos]['diagnostic']['evidenceUpdate']['overall']['coverage80'],elite_range_coverage=metrics[pos]['diagnostic']['evidenceUpdate']['elite']['coverage80'],research={'weights':fits[pos]['2026']['weights'],'latestWeightOutcome':fits[pos]['2026']['lastOutcome'],'penalty':.05,'rule':CFG['selection']},reason=CFG['selection'])
+ report={'schema':'arc-evidence-release/1','run':run,'active':True,'protocol':{**CFG,'selection':CFG['selection']},'sources':sources,'positions':copy.deepcopy(data['positions']),'metrics':metrics,'fits':fits,'decisions':{p:{'active':True,'status':'provisional review decision; historical gates from earlier studies are not retroactively passed'} for p in fits},'limits':CFG['limits'],'historicalRows':len(rows),'momentAudit':{'historical':audits,'current':currentAudits},'currentPlayers':currentRows,'legacyReconstructionMaxError':read(D/'skill-final-report.json')['legacyReconstructionMaxError'],'reviewDecision':'User requested current best forecasts. Activate one conservative, position-wide rule with full paired distributions. Reused-year error gains support a provisional update, not a claim of conclusive superiority.'}
+ dump(D/(prefix+'-data.json'),data);dump(D/(prefix+'-forecasts.json'),forecasts);dump(D/(prefix+'-report.json'),report);dump(H/'runs'/run/'evidence-evaluation-rows.json',rows);dump(H/'runs'/run/'prospective-2027.json',{'run':run,'truth':None,'origin':2026,'outcome':2027,'protocol':CFG,'players':currentRows})
+ oldPath=H/'releases'/BASE/'active-forecast-release.json';oldManifest=read(oldPath) if oldPath.exists() else read(D/'active-forecast-release.json');assert oldManifest['run']==BASE
+ # Preserve the exact original bytes used by sealed historical reports.
+ if not oldPath.exists():oldPath.parent.mkdir(parents=True,exist_ok=True);oldPath.write_bytes((D/'active-forecast-release.json').read_bytes())
+ dump(D/'active-forecast-release.json',{**oldManifest,'run':version,'data':prefix+'-data.json','forecasts':prefix+'-forecasts.json','report':prefix+'-report.json','sampleParts':[prefix+'-samples-'+p+'.json' for p in ['QB','RB','WR','TE']],'defaultSimulation':prefix+'-ddf-default.json','pricingAudit':prefix+'-ddf-audit.json','method':'forecast-update.html','previousRelease':BASE})
+ print(json.dumps({'run':run,'rows':len(rows),'weights':{p:fits[p]['2026']['weights'] for p in fits},'metrics':{p:{s:{m:{k:metrics[p][s][m]['overall'][k] for k in ['rmse','gamesRmse','crps','coverage80','zeroBrier']} for m in ['active','evidenceUpdate']} for s in ['development','diagnostic']} for p in fits}},indent=2))
+if __name__=='__main__':main()

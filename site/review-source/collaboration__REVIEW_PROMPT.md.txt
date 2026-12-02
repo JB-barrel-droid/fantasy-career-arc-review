@@ -1,0 +1,40 @@
+# Prompt for Claude or Muse
+
+You are reviewing and improving Fantasy Career ARC. Clone the canonical repo:
+https://github.com/JB-barrel-droid/fantasy-career-arc
+
+Read AGENTS.md, README.md and collaboration/HANDOFF.md. Identify the active release
+from dist/active-forecast-release.json; do not assume an older `skill-*` artifact
+is current. Run scripts/check_current_release.py before editing. Restore the
+pinned private research cache for full historical reproduction.
+
+Red-team the current method before implementing a change:
+
+1. Audit the estimand: source-pure 2026 DDF reference, 2027 expected scoring,
+   E[P]/E[G] native rate, paired participation and $200-per-roster conversion.
+   Distinguish source/horizon/pool changes from a claimed player decline.
+2. Audit the QB own-history correction and all retained controls. Inspect elite,
+   intermittent, sustained-role and low/zero outcomes; both historical periods;
+   point/game loss, CRPS, zero mass, coverage, widths and bias. Previously reused
+   years cannot validate a newly chosen idea as if they were untouched.
+3. Develop a defensible joint team opportunity model: carry/target budgets,
+   incumbent departures, rookies, replacements and correlated role/availability
+   outcomes. Team departure is not departure from the NFL. Avoid allocating the
+   same future opportunity to several players. Compare with strong simple controls.
+4. Audit player coverage and the waiver baseline. The active pool has 272 veterans
+   plus assumed rookies; the broader 912-returner universe is shadow research.
+   Missing forecasts are not zero values, and old observed players are not all
+   current roster candidates. Do not silently expand the pool with retired players.
+5. Improve the product only where it aids diagnosis: team filters, stable mobile
+   scrolling, fixed names/headings, clear source dates and readable RB explanations.
+
+No named-player price targets, forced QB1 ranking, arbitrary dollar caps/floors,
+book-line features, invented medical/job probabilities, or expert blending into
+ESPN. Match by ID. Preserve known failures and publish every attempted variant.
+
+Produce a draft PR containing: the concrete issue; checked evidence versus
+inference; a fixed experiment protocol; baseline and challenger comparisons;
+source/cutoff and identity audit; paired P/G/R reconciliation; full league-budget
+checks; relevant tests; mobile evidence for UI changes; and an honest release
+recommendation. A useful negative result is acceptable. Do not overwrite sealed
+historical evidence, change unknown future truth, or deploy the upstream DDF app.

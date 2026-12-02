@@ -1,0 +1,17 @@
+{
+  "schema": "arc-cache-release/1",
+  "repository": "JB-barrel-droid/fantasy-career-arc",
+  "tag": "arc-research-cache-2026-12-01",
+  "manifest": {
+    "name": "cache-manifest.json",
+    "sha256": "90455b020edd53162d814dda5f0033dbcf930bceea898d1cc6fc00d021c62b8b"
+  },
+  "archive": {
+    "name": "arc-research-cache.tar.gz",
+    "bytes": 826602109,
+    "sha256": "c90d3fcd0cf03c1d507b37f487daa4484060f8fea113f4936b5ea59072df311d"
+  },
+  "files": 176,
+  "unpackedBytes": 1216526017,
+  "sourceCommit": "66ad442399e4fda37d7137a1d41349f092d27cc8"
+}

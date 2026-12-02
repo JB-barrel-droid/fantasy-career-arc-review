@@ -1,0 +1,1372 @@
+{
+  "schema": "arc-ddf-identity/1",
+  "source": {
+    "repository": "datadrivenfootball/fantasy-tools",
+    "commit": "185a7d5eede184e7a6eb3780693207e2cb4659f1",
+    "path": "data/inputs/players_identity_snapshot.json",
+    "sha256": "e1ff38fc9aa662451bd8f1d70dba0d02f8402283d56716c4c6910aa191a1f362"
+  },
+  "method": "Exact GSIS ID and position; no name matching. Unregistered 2027 rookies retain namespaced ARC IDs.",
+  "byArcKey": {
+    "00-0036358:2026:partial": {
+      "gsisId": "00-0036358",
+      "playerKey": 303,
+      "pos": "WR"
+    },
+    "00-0038543:2026:partial": {
+      "gsisId": "00-0038543",
+      "playerKey": 3247,
+      "pos": "WR"
+    },
+    "00-0036900:2026:partial": {
+      "gsisId": "00-0036900",
+      "playerKey": 2730,
+      "pos": "WR"
+    },
+    "00-0036442:2026:partial": {
+      "gsisId": "00-0036442",
+      "playerKey": 1311,
+      "pos": "QB"
+    },
+    "00-0034857:2026:partial": {
+      "gsisId": "00-0034857",
+      "playerKey": 869,
+      "pos": "QB"
+    },
+    "00-0038542:2026:partial": {
+      "gsisId": "00-0038542",
+      "playerKey": 217,
+      "pos": "RB"
+    },
+    "00-0036971:2026:partial": {
+      "gsisId": "00-0036971",
+      "playerKey": 3225,
+      "pos": "QB"
+    },
+    "00-0037834:2026:partial": {
+      "gsisId": "00-0037834",
+      "playerKey": 4561,
+      "pos": "QB"
+    },
+    "00-0033537:2026:partial": {
+      "gsisId": "00-0033537",
+      "playerKey": 4203,
+      "pos": "QB"
+    },
+    "00-0033873:2026:partial": {
+      "gsisId": "00-0033873",
+      "playerKey": 3594,
+      "pos": "QB"
+    },
+    "00-0036963:2026:partial": {
+      "gsisId": "00-0036963",
+      "playerKey": 3289,
+      "pos": "WR"
+    },
+    "00-0039851:2026:partial": {
+      "gsisId": "00-0039851",
+      "playerKey": 1730,
+      "pos": "QB"
+    },
+    "00-0037238:2026:partial": {
+      "gsisId": "00-0037238",
+      "playerKey": 471,
+      "pos": "WR"
+    },
+    "00-0038606:2026:partial": {
+      "gsisId": "00-0038606",
+      "playerKey": 243,
+      "pos": "WR"
+    },
+    "00-0039337:2026:partial": {
+      "gsisId": "00-0039337",
+      "playerKey": 2279,
+      "pos": "WR"
+    },
+    "00-0036410:2026:partial": {
+      "gsisId": "00-0036410",
+      "playerKey": 4474,
+      "pos": "WR"
+    },
+    "00-0038124:2026:partial": {
+      "gsisId": "00-0038124",
+      "playerKey": 3843,
+      "pos": "WR"
+    },
+    "00-0039163:2026:partial": {
+      "gsisId": "00-0039163",
+      "playerKey": 4158,
+      "pos": "QB"
+    },
+    "00-0036264:2026:partial": {
+      "gsisId": "00-0036264",
+      "playerKey": 3442,
+      "pos": "QB"
+    },
+    "00-0039139:2026:partial": {
+      "gsisId": "00-0039139",
+      "playerKey": 2227,
+      "pos": "RB"
+    },
+    "00-0037239:2026:partial": {
+      "gsisId": "00-0037239",
+      "playerKey": 3993,
+      "pos": "WR"
+    },
+    "00-0039075:2026:partial": {
+      "gsisId": "00-0039075",
+      "playerKey": 1370,
+      "pos": "WR"
+    },
+    "00-0040122:2026:partial": {
+      "gsisId": "00-0040122",
+      "playerKey": 3364,
+      "pos": "RB"
+    },
+    "00-0037247:2026:partial": {
+      "gsisId": "00-0037247",
+      "playerKey": 885,
+      "pos": "WR"
+    },
+    "00-0040124:2026:partial": {
+      "gsisId": "00-0040124",
+      "playerKey": 4573,
+      "pos": "WR"
+    },
+    "00-0038559:2026:partial": {
+      "gsisId": "00-0038559",
+      "playerKey": 1205,
+      "pos": "WR"
+    },
+    "00-0038134:2026:partial": {
+      "gsisId": "00-0038134",
+      "playerKey": 1095,
+      "pos": "RB"
+    },
+    "00-0033106:2026:partial": {
+      "gsisId": "00-0033106",
+      "playerKey": 306,
+      "pos": "QB"
+    },
+    "00-0039064:2026:partial": {
+      "gsisId": "00-0039064",
+      "playerKey": 1381,
+      "pos": "WR"
+    },
+    "00-0033077:2026:partial": {
+      "gsisId": "00-0033077",
+      "playerKey": 1285,
+      "pos": "QB"
+    },
+    "00-0039910:2026:partial": {
+      "gsisId": "00-0039910",
+      "playerKey": 1761,
+      "pos": "QB"
+    },
+    "00-0039150:2026:partial": {
+      "gsisId": "00-0039150",
+      "playerKey": 3965,
+      "pos": "QB"
+    },
+    "00-0036355:2026:partial": {
+      "gsisId": "00-0036355",
+      "playerKey": 3651,
+      "pos": "QB"
+    },
+    "00-0037248:2026:partial": {
+      "gsisId": "00-0037248",
+      "playerKey": 1110,
+      "pos": "RB"
+    },
+    "00-0040735:2026:partial": {
+      "gsisId": "00-0040735",
+      "playerKey": 2140,
+      "pos": "WR"
+    },
+    "00-0036555:2026:partial": {
+      "gsisId": "00-0036555",
+      "playerKey": 4048,
+      "pos": "RB"
+    },
+    "00-0039732:2026:partial": {
+      "gsisId": "00-0039732",
+      "playerKey": 1666,
+      "pos": "QB"
+    },
+    "00-0041037:2026:partial": {
+      "gsisId": "00-0041037",
+      "playerKey": 2275,
+      "pos": "WR"
+    },
+    "00-0039361:2026:partial": {
+      "gsisId": "00-0039361",
+      "playerKey": 337,
+      "pos": "RB"
+    },
+    "00-0041438:2026:partial": {
+      "gsisId": "00-0041438",
+      "playerKey": 4035,
+      "pos": "WR"
+    },
+    "00-0039918:2026:partial": {
+      "gsisId": "00-0039918",
+      "playerKey": 1760,
+      "pos": "QB"
+    },
+    "00-0036223:2026:partial": {
+      "gsisId": "00-0036223",
+      "playerKey": 547,
+      "pos": "RB"
+    },
+    "00-0041547:2026:partial": {
+      "gsisId": "00-0041547",
+      "playerKey": 2468,
+      "pos": "WR"
+    },
+    "00-0040743:2026:partial": {
+      "gsisId": "00-0040743",
+      "playerKey": 3803,
+      "pos": "QB"
+    },
+    "00-0039067:2026:partial": {
+      "gsisId": "00-0039067",
+      "playerKey": 3716,
+      "pos": "WR"
+    },
+    "00-0033280:2026:partial": {
+      "gsisId": "00-0033280",
+      "playerKey": 3189,
+      "pos": "RB"
+    },
+    "00-0040667:2026:partial": {
+      "gsisId": "00-0040667",
+      "playerKey": 2126,
+      "pos": "WR"
+    },
+    "00-0033119:2026:partial": {
+      "gsisId": "00-0033119",
+      "playerKey": 311,
+      "pos": "QB"
+    },
+    "00-0038597:2026:partial": {
+      "gsisId": "00-0038597",
+      "playerKey": 3862,
+      "pos": "RB"
+    },
+    "00-0036554:2026:partial": {
+      "gsisId": "00-0036554",
+      "playerKey": 4493,
+      "pos": "WR"
+    },
+    "00-0037240:2026:partial": {
+      "gsisId": "00-0037240",
+      "playerKey": 2756,
+      "pos": "WR"
+    },
+    "00-0036997:2026:partial": {
+      "gsisId": "00-0036997",
+      "playerKey": 807,
+      "pos": "RB"
+    },
+    "00-0040676:2026:partial": {
+      "gsisId": "00-0040676",
+      "playerKey": 697,
+      "pos": "QB"
+    },
+    "00-0037740:2026:partial": {
+      "gsisId": "00-0037740",
+      "playerKey": 2862,
+      "pos": "WR"
+    },
+    "00-0040715:2026:partial": {
+      "gsisId": "00-0040715",
+      "playerKey": 3664,
+      "pos": "RB"
+    },
+    "00-0041040:2026:partial": {
+      "gsisId": "00-0041040",
+      "playerKey": 1338,
+      "pos": "WR"
+    },
+    "00-0037228:2026:partial": {
+      "gsisId": "00-0037228",
+      "playerKey": 4589,
+      "pos": "RB"
+    },
+    "00-0026498:2026:partial": {
+      "gsisId": "00-0026498",
+      "playerKey": 2534,
+      "pos": "QB"
+    },
+    "00-0030565:2026:partial": {
+      "gsisId": "00-0030565",
+      "playerKey": 2608,
+      "pos": "QB"
+    },
+    "00-0037840:2026:partial": {
+      "gsisId": "00-0037840",
+      "playerKey": 1063,
+      "pos": "RB"
+    },
+    "00-0040663:2026:partial": {
+      "gsisId": "00-0040663",
+      "playerKey": 2113,
+      "pos": "TE"
+    },
+    "00-0041013:2026:partial": {
+      "gsisId": "00-0041013",
+      "playerKey": 3536,
+      "pos": "RB"
+    },
+    "00-0035710:2026:partial": {
+      "gsisId": "00-0035710",
+      "playerKey": 4450,
+      "pos": "QB"
+    },
+    "00-0036275:2026:partial": {
+      "gsisId": "00-0036275",
+      "playerKey": 2606,
+      "pos": "RB"
+    },
+    "00-0038120:2026:partial": {
+      "gsisId": "00-0038120",
+      "playerKey": 1107,
+      "pos": "RB"
+    },
+    "00-0040784:2026:partial": {
+      "gsisId": "00-0040784",
+      "playerKey": 3167,
+      "pos": "RB"
+    },
+    "00-0036322:2026:partial": {
+      "gsisId": "00-0036322",
+      "playerKey": 3892,
+      "pos": "WR"
+    },
+    "00-0040719:2026:partial": {
+      "gsisId": "00-0040719",
+      "playerKey": 319,
+      "pos": "RB"
+    },
+    "00-0039065:2026:partial": {
+      "gsisId": "00-0039065",
+      "playerKey": 3672,
+      "pos": "TE"
+    },
+    "00-0033288:2026:partial": {
+      "gsisId": "00-0033288",
+      "playerKey": 2795,
+      "pos": "TE"
+    },
+    "00-0039919:2026:partial": {
+      "gsisId": "00-0039919",
+      "playerKey": 2677,
+      "pos": "WR"
+    },
+    "00-0039338:2026:partial": {
+      "gsisId": "00-0039338",
+      "playerKey": 51,
+      "pos": "TE"
+    },
+    "00-0040867:2026:partial": {
+      "gsisId": "00-0040867",
+      "playerKey": 4437,
+      "pos": "WR"
+    },
+    "00-0036613:2026:partial": {
+      "gsisId": "00-0036613",
+      "playerKey": 3253,
+      "pos": "WR"
+    },
+    "00-0040129:2026:partial": {
+      "gsisId": "00-0040129",
+      "playerKey": 3942,
+      "pos": "WR"
+    },
+    "00-0031381:2026:partial": {
+      "gsisId": "00-0031381",
+      "playerKey": 66,
+      "pos": "WR"
+    },
+    "00-0038933:2026:partial": {
+      "gsisId": "00-0038933",
+      "playerKey": 3279,
+      "pos": "TE"
+    },
+    "00-0040126:2026:partial": {
+      "gsisId": "00-0040126",
+      "playerKey": 3871,
+      "pos": "TE"
+    },
+    "00-0041489:2026:partial": {
+      "gsisId": "00-0041489",
+      "playerKey": 2463,
+      "pos": "WR"
+    },
+    "00-0037838:2026:partial": {
+      "gsisId": "00-0037838",
+      "playerKey": 3593,
+      "pos": "TE"
+    },
+    "00-0038996:2026:partial": {
+      "gsisId": "00-0038996",
+      "playerKey": 1354,
+      "pos": "TE"
+    },
+    "00-0031408:2026:partial": {
+      "gsisId": "00-0031408",
+      "playerKey": 3082,
+      "pos": "WR"
+    },
+    "00-0034869:2026:partial": {
+      "gsisId": "00-0034869",
+      "playerKey": 2060,
+      "pos": "QB"
+    },
+    "00-0037744:2026:partial": {
+      "gsisId": "00-0037744",
+      "playerKey": 3133,
+      "pos": "TE"
+    },
+    "00-0041523:2026:partial": {
+      "gsisId": "00-0041523",
+      "playerKey": 2457,
+      "pos": "WR"
+    },
+    "00-0035261:2026:partial": {
+      "gsisId": "00-0035261",
+      "playerKey": 3070,
+      "pos": "RB"
+    },
+    "00-0041496:2026:partial": {
+      "gsisId": "00-0041496",
+      "playerKey": 4023,
+      "pos": "RB"
+    },
+    "00-0038128:2026:partial": {
+      "gsisId": "00-0038128",
+      "playerKey": 1106,
+      "pos": "QB"
+    },
+    "00-0035228:2026:partial": {
+      "gsisId": "00-0035228",
+      "playerKey": 370,
+      "pos": "QB"
+    },
+    "00-0037261:2026:partial": {
+      "gsisId": "00-0037261",
+      "playerKey": 2028,
+      "pos": "WR"
+    },
+    "00-0040730:2026:partial": {
+      "gsisId": "00-0040730",
+      "playerKey": 2945,
+      "pos": "RB"
+    },
+    "00-0038563:2026:partial": {
+      "gsisId": "00-0038563",
+      "playerKey": 3116,
+      "pos": "WR"
+    },
+    "00-0041042:2026:partial": {
+      "gsisId": "00-0041042",
+      "playerKey": 3315,
+      "pos": "WR"
+    },
+    "00-0038544:2026:partial": {
+      "gsisId": "00-0038544",
+      "playerKey": 3945,
+      "pos": "WR"
+    },
+    "00-0031503:2026:partial": {
+      "gsisId": "00-0031503",
+      "playerKey": 69,
+      "pos": "QB"
+    },
+    "00-0040666:2026:partial": {
+      "gsisId": "00-0040666",
+      "playerKey": 2105,
+      "pos": "RB"
+    },
+    "00-0029604:2026:partial": {
+      "gsisId": "00-0029604",
+      "playerKey": 3541,
+      "pos": "QB"
+    },
+    "00-0036389:2026:partial": {
+      "gsisId": "00-0036389",
+      "playerKey": 625,
+      "pos": "QB"
+    },
+    "00-0039917:2026:partial": {
+      "gsisId": "00-0039917",
+      "playerKey": 1765,
+      "pos": "QB"
+    },
+    "00-0040128:2026:partial": {
+      "gsisId": "00-0040128",
+      "playerKey": 1860,
+      "pos": "TE"
+    },
+    "00-0023459:2026:partial": {
+      "gsisId": "00-0023459",
+      "playerKey": 28,
+      "pos": "QB"
+    },
+    "00-0041100:2026:partial": {
+      "gsisId": "00-0041100",
+      "playerKey": 3021,
+      "pos": "WR"
+    },
+    "00-0039880:2026:partial": {
+      "gsisId": "00-0039880",
+      "playerKey": 1833,
+      "pos": "WR"
+    },
+    "00-0035719:2026:partial": {
+      "gsisId": "00-0035719",
+      "playerKey": 480,
+      "pos": "WR"
+    },
+    "00-0039901:2026:partial": {
+      "gsisId": "00-0039901",
+      "playerKey": 3835,
+      "pos": "WR"
+    },
+    "00-0038935:2026:partial": {
+      "gsisId": "00-0038935",
+      "playerKey": 3802,
+      "pos": "TE"
+    },
+    "00-0041048:2026:partial": {
+      "gsisId": "00-0041048",
+      "playerKey": 2259,
+      "pos": "WR"
+    },
+    "00-0034796:2026:partial": {
+      "gsisId": "00-0034796",
+      "playerKey": 506,
+      "pos": "QB"
+    },
+    "00-0036912:2026:partial": {
+      "gsisId": "00-0036912",
+      "playerKey": 764,
+      "pos": "WR"
+    },
+    "00-0035640:2026:partial": {
+      "gsisId": "00-0035640",
+      "playerKey": 4379,
+      "pos": "WR"
+    },
+    "00-0036970:2026:partial": {
+      "gsisId": "00-0036970",
+      "playerKey": 1970,
+      "pos": "TE"
+    },
+    "00-0032764:2026:partial": {
+      "gsisId": "00-0032764",
+      "playerKey": 560,
+      "pos": "RB"
+    },
+    "00-0031588:2026:partial": {
+      "gsisId": "00-0031588",
+      "playerKey": 71,
+      "pos": "WR"
+    },
+    "00-0038997:2026:partial": {
+      "gsisId": "00-0038997",
+      "playerKey": 1342,
+      "pos": "WR"
+    },
+    "00-0034960:2026:partial": {
+      "gsisId": "00-0034960",
+      "playerKey": 3874,
+      "pos": "WR"
+    },
+    "00-0039738:2026:partial": {
+      "gsisId": "00-0039738",
+      "playerKey": 1663,
+      "pos": "RB"
+    },
+    "00-0041511:2026:partial": {
+      "gsisId": "00-0041511",
+      "playerKey": 2467,
+      "pos": "WR"
+    },
+    "00-0034351:2026:partial": {
+      "gsisId": "00-0034351",
+      "playerKey": 4485,
+      "pos": "TE"
+    },
+    "00-0039794:2026:partial": {
+      "gsisId": "00-0039794",
+      "playerKey": 2853,
+      "pos": "RB"
+    },
+    "00-0034844:2026:partial": {
+      "gsisId": "00-0034844",
+      "playerKey": 313,
+      "pos": "RB"
+    },
+    "00-0039915:2026:partial": {
+      "gsisId": "00-0039915",
+      "playerKey": 2634,
+      "pos": "WR"
+    },
+    "00-0040198:2026:partial": {
+      "gsisId": "00-0040198",
+      "playerKey": 1891,
+      "pos": "RB"
+    },
+    "00-0041052:2026:partial": {
+      "gsisId": "00-0041052",
+      "playerKey": 2261,
+      "pos": "RB"
+    },
+    "00-0036875:2026:partial": {
+      "gsisId": "00-0036875",
+      "playerKey": 751,
+      "pos": "RB"
+    },
+    "00-0041032:2026:partial": {
+      "gsisId": "00-0041032",
+      "playerKey": 2250,
+      "pos": "TE"
+    },
+    "00-0041251:2026:partial": {
+      "gsisId": "00-0041251",
+      "playerKey": 2351,
+      "pos": "QB"
+    },
+    "00-0040236:2026:partial": {
+      "gsisId": "00-0040236",
+      "playerKey": 3482,
+      "pos": "RB"
+    },
+    "00-0039894:2026:partial": {
+      "gsisId": "00-0039894",
+      "playerKey": 1121,
+      "pos": "WR"
+    },
+    "00-0040563:2026:partial": {
+      "gsisId": "00-0040563",
+      "playerKey": 2057,
+      "pos": "WR"
+    },
+    "00-0038608:2026:partial": {
+      "gsisId": "00-0038608",
+      "playerKey": 1221,
+      "pos": "WR"
+    },
+    "00-0038117:2026:partial": {
+      "gsisId": "00-0038117",
+      "playerKey": 4021,
+      "pos": "WR"
+    },
+    "00-0037263:2026:partial": {
+      "gsisId": "00-0037263",
+      "playerKey": 917,
+      "pos": "RB"
+    },
+    "00-0034827:2026:partial": {
+      "gsisId": "00-0034827",
+      "playerKey": 325,
+      "pos": "WR"
+    },
+    "00-0040170:2026:partial": {
+      "gsisId": "00-0040170",
+      "playerKey": 1541,
+      "pos": "WR"
+    },
+    "00-0041067:2026:partial": {
+      "gsisId": "00-0041067",
+      "playerKey": 3162,
+      "pos": "WR"
+    },
+    "00-0034855:2026:partial": {
+      "gsisId": "00-0034855",
+      "playerKey": 327,
+      "pos": "QB"
+    },
+    "00-0036894:2026:partial": {
+      "gsisId": "00-0036894",
+      "playerKey": 786,
+      "pos": "TE"
+    },
+    "00-0041125:2026:partial": {
+      "gsisId": "00-0041125",
+      "playerKey": 3242,
+      "pos": "RB"
+    },
+    "00-0041525:2026:partial": {
+      "gsisId": "00-0041525",
+      "playerKey": 3990,
+      "pos": "WR"
+    },
+    "00-0036919:2026:partial": {
+      "gsisId": "00-0036919",
+      "playerKey": 785,
+      "pos": "RB"
+    },
+    "00-0036973:2026:partial": {
+      "gsisId": "00-0036973",
+      "playerKey": 810,
+      "pos": "RB"
+    },
+    "00-0040785:2026:partial": {
+      "gsisId": "00-0040785",
+      "playerKey": 2190,
+      "pos": "WR"
+    },
+    "00-0039491:2026:partial": {
+      "gsisId": "00-0039491",
+      "playerKey": 4581,
+      "pos": "WR"
+    },
+    "00-0040583:2026:partial": {
+      "gsisId": "00-0040583",
+      "playerKey": 2901,
+      "pos": "RB"
+    },
+    "00-0038621:2026:partial": {
+      "gsisId": "00-0038621",
+      "playerKey": 1214,
+      "pos": "WR"
+    },
+    "00-0041395:2026:partial": {
+      "gsisId": "00-0041395",
+      "playerKey": 2837,
+      "pos": "TE"
+    },
+    "00-0030506:2026:partial": {
+      "gsisId": "00-0030506",
+      "playerKey": 4192,
+      "pos": "TE"
+    },
+    "00-0040878:2026:partial": {
+      "gsisId": "00-0040878",
+      "playerKey": 2181,
+      "pos": "RB"
+    },
+    "00-0039893:2026:partial": {
+      "gsisId": "00-0039893",
+      "playerKey": 1749,
+      "pos": "WR"
+    },
+    "00-0039424:2026:partial": {
+      "gsisId": "00-0039424",
+      "playerKey": 1513,
+      "pos": "WR"
+    },
+    "00-0035229:2026:partial": {
+      "gsisId": "00-0035229",
+      "playerKey": 2575,
+      "pos": "TE"
+    },
+    "00-0039066:2026:partial": {
+      "gsisId": "00-0039066",
+      "playerKey": 1382,
+      "pos": "TE"
+    },
+    "00-0039811:2026:partial": {
+      "gsisId": "00-0039811",
+      "playerKey": 3376,
+      "pos": "RB"
+    },
+    "00-0038994:2026:partial": {
+      "gsisId": "00-0038994",
+      "playerKey": 1344,
+      "pos": "WR"
+    },
+    "00-0041027:2026:partial": {
+      "gsisId": "00-0041027",
+      "playerKey": 171,
+      "pos": "RB"
+    },
+    "00-0039793:2026:partial": {
+      "gsisId": "00-0039793",
+      "playerKey": 1699,
+      "pos": "TE"
+    },
+    "00-0041529:2026:partial": {
+      "gsisId": "00-0041529",
+      "playerKey": 2476,
+      "pos": "WR"
+    },
+    "00-0040669:2026:partial": {
+      "gsisId": "00-0040669",
+      "playerKey": 2130,
+      "pos": "WR"
+    },
+    "00-0040024:2026:partial": {
+      "gsisId": "00-0040024",
+      "playerKey": 3561,
+      "pos": "WR"
+    },
+    "00-0039410:2026:partial": {
+      "gsisId": "00-0039410",
+      "playerKey": 1502,
+      "pos": "WR"
+    },
+    "00-0037816:2026:partial": {
+      "gsisId": "00-0037816",
+      "playerKey": 3790,
+      "pos": "WR"
+    },
+    "00-0039923:2026:partial": {
+      "gsisId": "00-0039923",
+      "playerKey": 1743,
+      "pos": "QB"
+    },
+    "00-0036040:2026:partial": {
+      "gsisId": "00-0036040",
+      "playerKey": 4368,
+      "pos": "TE"
+    },
+    "00-0037741:2026:partial": {
+      "gsisId": "00-0037741",
+      "playerKey": 4305,
+      "pos": "WR"
+    },
+    "00-0036158:2026:partial": {
+      "gsisId": "00-0036158",
+      "playerKey": 535,
+      "pos": "RB"
+    },
+    "00-0040134:2026:partial": {
+      "gsisId": "00-0040134",
+      "playerKey": 4571,
+      "pos": "WR"
+    },
+    "00-0039890:2026:partial": {
+      "gsisId": "00-0039890",
+      "playerKey": 1742,
+      "pos": "WR"
+    },
+    "00-0038611:2026:partial": {
+      "gsisId": "00-0038611",
+      "playerKey": 1218,
+      "pos": "RB"
+    },
+    "00-0040237:2026:partial": {
+      "gsisId": "00-0040237",
+      "playerKey": 4369,
+      "pos": "WR"
+    },
+    "00-0034829:2026:partial": {
+      "gsisId": "00-0034829",
+      "playerKey": 2791,
+      "pos": "TE"
+    },
+    "00-0034383:2026:partial": {
+      "gsisId": "00-0034383",
+      "playerKey": 260,
+      "pos": "TE"
+    },
+    "00-0038558:2026:partial": {
+      "gsisId": "00-0038558",
+      "playerKey": 4094,
+      "pos": "TE"
+    },
+    "00-0040189:2026:partial": {
+      "gsisId": "00-0040189",
+      "playerKey": 1885,
+      "pos": "TE"
+    },
+    "00-0040727:2026:partial": {
+      "gsisId": "00-0040727",
+      "playerKey": 3855,
+      "pos": "WR"
+    },
+    "00-0040729:2026:partial": {
+      "gsisId": "00-0040729",
+      "playerKey": 4551,
+      "pos": "WR"
+    },
+    "00-0037252:2026:partial": {
+      "gsisId": "00-0037252",
+      "playerKey": 890,
+      "pos": "TE"
+    },
+    "00-0041512:2026:partial": {
+      "gsisId": "00-0041512",
+      "playerKey": 2461,
+      "pos": "RB"
+    },
+    "00-0031610:2026:partial": {
+      "gsisId": "00-0031610",
+      "playerKey": 4222,
+      "pos": "TE"
+    },
+    "00-0037809:2026:partial": {
+      "gsisId": "00-0037809",
+      "playerKey": 4247,
+      "pos": "TE"
+    },
+    "00-0038797:2026:partial": {
+      "gsisId": "00-0038797",
+      "playerKey": 4152,
+      "pos": "RB"
+    },
+    "00-0039391:2026:partial": {
+      "gsisId": "00-0039391",
+      "playerKey": 3196,
+      "pos": "RB"
+    },
+    "00-0036550:2026:partial": {
+      "gsisId": "00-0036550",
+      "playerKey": 3606,
+      "pos": "WR"
+    },
+    "00-0039451:2026:partial": {
+      "gsisId": "00-0039451",
+      "playerKey": 3615,
+      "pos": "WR"
+    },
+    "00-0038977:2026:partial": {
+      "gsisId": "00-0038977",
+      "playerKey": 4181,
+      "pos": "WR"
+    },
+    "00-0035704:2026:partial": {
+      "gsisId": "00-0035704",
+      "playerKey": 1028,
+      "pos": "QB"
+    },
+    "00-0038041:2026:partial": {
+      "gsisId": "00-0038041",
+      "playerKey": 3550,
+      "pos": "TE"
+    },
+    "00-0040138:2026:partial": {
+      "gsisId": "00-0040138",
+      "playerKey": 3399,
+      "pos": "WR"
+    },
+    "00-0038454:2026:partial": {
+      "gsisId": "00-0038454",
+      "playerKey": 1164,
+      "pos": "RB"
+    },
+    "00-0040009:2026:partial": {
+      "gsisId": "00-0040009",
+      "playerKey": 35,
+      "pos": "WR"
+    },
+    "00-0035993:2026:partial": {
+      "gsisId": "00-0035993",
+      "playerKey": 508,
+      "pos": "QB"
+    },
+    "00-0033293:2026:partial": {
+      "gsisId": "00-0033293",
+      "playerKey": 164,
+      "pos": "RB"
+    },
+    "00-0040187:2026:partial": {
+      "gsisId": "00-0040187",
+      "playerKey": 1866,
+      "pos": "TE"
+    },
+    "00-0038393:2026:partial": {
+      "gsisId": "00-0038393",
+      "playerKey": 2772,
+      "pos": "WR"
+    },
+    "00-0033090:2026:partial": {
+      "gsisId": "00-0033090",
+      "playerKey": 3139,
+      "pos": "TE"
+    },
+    "00-0034348:2026:partial": {
+      "gsisId": "00-0034348",
+      "playerKey": 270,
+      "pos": "WR"
+    },
+    "00-0032950:2026:partial": {
+      "gsisId": "00-0032950",
+      "playerKey": 3792,
+      "pos": "QB"
+    },
+    "00-0037005:2026:partial": {
+      "gsisId": "00-0037005",
+      "playerKey": 2843,
+      "pos": "TE"
+    },
+    "00-0036139:2026:partial": {
+      "gsisId": "00-0036139",
+      "playerKey": 536,
+      "pos": "RB"
+    },
+    "00-0036407:2026:partial": {
+      "gsisId": "00-0036407",
+      "playerKey": 373,
+      "pos": "WR"
+    },
+    "00-0030279:2026:partial": {
+      "gsisId": "00-0030279",
+      "playerKey": 2807,
+      "pos": "WR"
+    },
+    "00-0040705:2026:partial": {
+      "gsisId": "00-0040705",
+      "playerKey": 3258,
+      "pos": "WR"
+    },
+    "00-0040734:2026:partial": {
+      "gsisId": "00-0040734",
+      "playerKey": 2580,
+      "pos": "RB"
+    },
+    "00-0040242:2026:partial": {
+      "gsisId": "00-0040242",
+      "playerKey": 1921,
+      "pos": "RB"
+    },
+    "00-0035659:2026:partial": {
+      "gsisId": "00-0035659",
+      "playerKey": 473,
+      "pos": "WR"
+    },
+    "00-0035676:2026:partial": {
+      "gsisId": "00-0035676",
+      "playerKey": 468,
+      "pos": "WR"
+    },
+    "00-0037545:2026:partial": {
+      "gsisId": "00-0037545",
+      "playerKey": 992,
+      "pos": "WR"
+    },
+    "00-0038129:2026:partial": {
+      "gsisId": "00-0038129",
+      "playerKey": 3127,
+      "pos": "TE"
+    },
+    "00-0034753:2026:partial": {
+      "gsisId": "00-0034753",
+      "playerKey": 324,
+      "pos": "TE"
+    },
+    "00-0040584:2026:partial": {
+      "gsisId": "00-0040584",
+      "playerKey": 3605,
+      "pos": "TE"
+    },
+    "00-0040556:2026:partial": {
+      "gsisId": "00-0040556",
+      "playerKey": 2609,
+      "pos": "RB"
+    },
+    "00-0040736:2026:partial": {
+      "gsisId": "00-0040736",
+      "playerKey": 3662,
+      "pos": "TE"
+    },
+    "00-0034975:2026:partial": {
+      "gsisId": "00-0034975",
+      "playerKey": 1516,
+      "pos": "RB"
+    },
+    "00-0038618:2026:partial": {
+      "gsisId": "00-0038618",
+      "playerKey": 1234,
+      "pos": "WR"
+    },
+    "00-0039849:2026:partial": {
+      "gsisId": "00-0039849",
+      "playerKey": 1726,
+      "pos": "WR"
+    },
+    "00-0040590:2026:partial": {
+      "gsisId": "00-0040590",
+      "playerKey": 2075,
+      "pos": "WR"
+    },
+    "00-0039739:2026:partial": {
+      "gsisId": "00-0039739",
+      "playerKey": 4496,
+      "pos": "WR"
+    },
+    "00-0033921:2026:partial": {
+      "gsisId": "00-0033921",
+      "playerKey": 213,
+      "pos": "WR"
+    },
+    "00-0041326:2026:partial": {
+      "gsisId": "00-0041326",
+      "playerKey": 2365,
+      "pos": "RB"
+    },
+    "00-0039530:2026:partial": {
+      "gsisId": "00-0039530",
+      "playerKey": 3166,
+      "pos": "TE"
+    },
+    "00-0038046:2026:partial": {
+      "gsisId": "00-0038046",
+      "playerKey": 1094,
+      "pos": "TE"
+    },
+    "00-0032951:2026:partial": {
+      "gsisId": "00-0032951",
+      "playerKey": 4106,
+      "pos": "WR"
+    },
+    "00-0037742:2026:partial": {
+      "gsisId": "00-0037742",
+      "playerKey": 1029,
+      "pos": "WR"
+    },
+    "00-0039364:2026:partial": {
+      "gsisId": "00-0039364",
+      "playerKey": 1469,
+      "pos": "RB"
+    },
+    "00-0033906:2026:partial": {
+      "gsisId": "00-0033906",
+      "playerKey": 203,
+      "pos": "RB"
+    },
+    "00-0037256:2026:partial": {
+      "gsisId": "00-0037256",
+      "playerKey": 1934,
+      "pos": "RB"
+    },
+    "00-0038976:2026:partial": {
+      "gsisId": "00-0038976",
+      "playerKey": 1335,
+      "pos": "WR"
+    },
+    "00-0039041:2026:partial": {
+      "gsisId": "00-0039041",
+      "playerKey": 1352,
+      "pos": "TE"
+    },
+    "00-0040870:2026:partial": {
+      "gsisId": "00-0040870",
+      "playerKey": 4026,
+      "pos": "WR"
+    },
+    "00-0035685:2026:partial": {
+      "gsisId": "00-0035685",
+      "playerKey": 482,
+      "pos": "RB"
+    },
+    "00-0039032:2026:partial": {
+      "gsisId": "00-0039032",
+      "playerKey": 3459,
+      "pos": "RB"
+    },
+    "00-0040142:2026:partial": {
+      "gsisId": "00-0040142",
+      "playerKey": 65,
+      "pos": "RB"
+    },
+    "00-0033526:2026:partial": {
+      "gsisId": "00-0033526",
+      "playerKey": 187,
+      "pos": "RB"
+    },
+    "00-0033908:2026:partial": {
+      "gsisId": "00-0033908",
+      "playerKey": 2929,
+      "pos": "WR"
+    },
+    "00-0037746:2026:partial": {
+      "gsisId": "00-0037746",
+      "playerKey": 1032,
+      "pos": "RB"
+    },
+    "00-0032464:2026:partial": {
+      "gsisId": "00-0032464",
+      "playerKey": 142,
+      "pos": "WR"
+    },
+    "00-0036637:2026:partial": {
+      "gsisId": "00-0036637",
+      "playerKey": 1813,
+      "pos": "TE"
+    },
+    "00-0035689:2026:partial": {
+      "gsisId": "00-0035689",
+      "playerKey": 487,
+      "pos": "TE"
+    },
+    "00-0035891:2026:partial": {
+      "gsisId": "00-0035891",
+      "playerKey": 490,
+      "pos": "WR"
+    },
+    "00-0037525:2026:partial": {
+      "gsisId": "00-0037525",
+      "playerKey": 2821,
+      "pos": "RB"
+    },
+    "00-0033881:2026:partial": {
+      "gsisId": "00-0033881",
+      "playerKey": 3259,
+      "pos": "TE"
+    },
+    "00-0040162:2026:partial": {
+      "gsisId": "00-0040162",
+      "playerKey": 3580,
+      "pos": "RB"
+    },
+    "00-0033110:2026:partial": {
+      "gsisId": "00-0033110",
+      "playerKey": 168,
+      "pos": "TE"
+    },
+    "00-0038551:2026:partial": {
+      "gsisId": "00-0038551",
+      "playerKey": 1200,
+      "pos": "RB"
+    },
+    "00-0035644:2026:partial": {
+      "gsisId": "00-0035644",
+      "playerKey": 440,
+      "pos": "TE"
+    },
+    "00-0036244:2026:partial": {
+      "gsisId": "00-0036244",
+      "playerKey": 557,
+      "pos": "TE"
+    },
+    "00-0037614:2026:partial": {
+      "gsisId": "00-0037614",
+      "playerKey": 999,
+      "pos": "WR"
+    },
+    "00-0038098:2026:partial": {
+      "gsisId": "00-0038098",
+      "playerKey": 1076,
+      "pos": "RB"
+    },
+    "00-0040154:2026:partial": {
+      "gsisId": "00-0040154",
+      "playerKey": 1889,
+      "pos": "WR"
+    },
+    "00-0039875:2026:partial": {
+      "gsisId": "00-0039875",
+      "playerKey": 1768,
+      "pos": "RB"
+    },
+    "00-0037291:2026:partial": {
+      "gsisId": "00-0037291",
+      "playerKey": 902,
+      "pos": "WR"
+    },
+    "00-0037120:2026:partial": {
+      "gsisId": "00-0037120",
+      "playerKey": 843,
+      "pos": "RB"
+    },
+    "00-0039299:2026:partial": {
+      "gsisId": "00-0039299",
+      "playerKey": 2587,
+      "pos": "RB"
+    },
+    "00-0040466:2026:partial": {
+      "gsisId": "00-0040466",
+      "playerKey": 2030,
+      "pos": "RB"
+    },
+    "00-0037157:2026:partial": {
+      "gsisId": "00-0037157",
+      "playerKey": 868,
+      "pos": "RB"
+    },
+    "00-0036309:2026:partial": {
+      "gsisId": "00-0036309",
+      "playerKey": 600,
+      "pos": "WR"
+    },
+    "00-0039384:2026:partial": {
+      "gsisId": "00-0039384",
+      "playerKey": 1483,
+      "pos": "RB"
+    },
+    "00-0038555:2026:partial": {
+      "gsisId": "00-0038555",
+      "playerKey": 1198,
+      "pos": "RB"
+    },
+    "00-0033555:2026:partial": {
+      "gsisId": "00-0033555",
+      "playerKey": 525,
+      "pos": "WR"
+    },
+    "00-0039746:2026:partial": {
+      "gsisId": "00-0039746",
+      "playerKey": 4103,
+      "pos": "RB"
+    },
+    "00-0040644:2026:partial": {
+      "gsisId": "00-0040644",
+      "playerKey": 3024,
+      "pos": "RB"
+    },
+    "00-0038705:2026:partial": {
+      "gsisId": "00-0038705",
+      "playerKey": 1242,
+      "pos": "RB"
+    },
+    "00-0039874:2026:partial": {
+      "gsisId": "00-0039874",
+      "playerKey": 1728,
+      "pos": "RB"
+    },
+    "00-0038685:2026:partial": {
+      "gsisId": "00-0038685",
+      "playerKey": 2515,
+      "pos": "RB"
+    },
+    "00-0039021:2026:partial": {
+      "gsisId": "00-0039021",
+      "playerKey": 4099,
+      "pos": "RB"
+    },
+    "00-0035208:2026:partial": {
+      "gsisId": "00-0035208",
+      "playerKey": 374,
+      "pos": "WR"
+    },
+    "00-0035537:2026:partial": {
+      "gsisId": "00-0035537",
+      "playerKey": 4602,
+      "pos": "RB"
+    },
+    "00-0033699:2026:partial": {
+      "gsisId": "00-0033699",
+      "playerKey": 2866,
+      "pos": "RB"
+    },
+    "00-0039798:2026:partial": {
+      "gsisId": "00-0039798",
+      "playerKey": 3251,
+      "pos": "RB"
+    },
+    "00-0032104:2026:partial": {
+      "gsisId": "00-0032104",
+      "playerKey": 1439,
+      "pos": "RB"
+    },
+    "00-0036893:2026:partial": {
+      "gsisId": "00-0036893",
+      "playerKey": 767,
+      "pos": "RB"
+    },
+    "00-0033307:2026:partial": {
+      "gsisId": "00-0033307",
+      "playerKey": 3659,
+      "pos": "WR"
+    },
+    "00-0035250:2026:partial": {
+      "gsisId": "00-0035250",
+      "playerKey": 2614,
+      "pos": "RB"
+    }
+  }
+}

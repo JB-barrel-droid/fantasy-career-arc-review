@@ -1,0 +1,693 @@
+{
+  "schema": "arc-skill-ddf-audit/1",
+  "run": "history-69f3ca6d27267c30",
+  "setting": {
+    "teams": 12,
+    "slots": {
+      "QB": 1,
+      "RB": 2,
+      "WR": 2,
+      "TE": 1
+    },
+    "flex": 1,
+    "superflex": 0,
+    "bench_per_team": 7
+  },
+  "pool": {
+    "players": 352,
+    "rookies": 80,
+    "policy": "balanced"
+  },
+  "headline": "DDF of mean forecast scoring and paired participation, converted by player DDF / total pie * (200 * teams). This is the requested projection estimand, not the price after simulated full-season outcomes are known.",
+  "diagnostics": "Hindsight outcome prices recompute allocations and waiver lines for each realized season draw. Their mean, median and quantiles are research diagnostics, not ex ante returns, recommended bids or bid intervals. Model-case prices reprice the whole pool under each forecast family; their spread is specification sensitivity, not a probability interval.",
+  "budget": {
+    "perRoster": 200,
+    "teams": 12,
+    "total": 2400,
+    "pie": 2352,
+    "factor": 1.0204081632653061,
+    "formula": "player DDF / total DDF pie * (200 * teams)",
+    "currency": "USD"
+  },
+  "focused": [
+    {
+      "key": "00-0034857:2026:partial",
+      "name": "Josh Allen",
+      "points": 252.28027563786833,
+      "games": 13.289505591054546,
+      "projectedDdf": 18.82386335447859,
+      "projectedDraftValue": 19.2080238311006,
+      "modelCaseLow": 12.879049249276177,
+      "modelCaseHigh": 34.44010978913859,
+      "modelCases": [
+        {
+          "model": "retained",
+          "label": "Earlier skill forecast",
+          "value": 14.615286598494475,
+          "draftValue": 14.91355775356579
+        },
+        {
+          "model": "paired_repair",
+          "label": "Paired mean repair",
+          "value": 12.621468264290653,
+          "draftValue": 12.879049249276177
+        },
+        {
+          "model": "season_workload",
+          "label": "Season workload mean",
+          "value": 27.59105248722749,
+          "draftValue": 28.154135191048457
+        },
+        {
+          "model": "persistence",
+          "label": "Hold recorded production and participation",
+          "value": 33.75130759335582,
+          "draftValue": 34.44010978913859
+        },
+        {
+          "model": "previous",
+          "label": "Previous active forecast",
+          "value": 14.873338624486362,
+          "draftValue": 15.176876147435063
+        },
+        {
+          "model": "levelRidge",
+          "label": "Season-total level model",
+          "value": 17.824300503405155,
+          "draftValue": 18.188061738168525
+        },
+        {
+          "model": "anchorRidge",
+          "label": "Own-history residual model",
+          "value": 31.715604716980334,
+          "draftValue": 32.36286195610238
+        }
+      ],
+      "outcomeMeanDraftValue": 13.078525960744003,
+      "outcomeMedian": 7.182560920043297,
+      "outcomeP10": 0,
+      "outcomeP90": 37.046257639702226,
+      "observedDrawsAbove100": 0.00390625,
+      "pointsAt2026Pace": 399.806,
+      "sameVeteranPool2026PaceValue": 31.971571226930553,
+      "sameVeteranPool2027ProjectedValue": 18.077038936229886,
+      "frozen2026CompositeDdf": 32.94255184745174,
+      "frozen2026CompositeDraftValue": 33.614848823930345,
+      "skills": {
+        "current": {
+          "passing": 13.908000000000001,
+          "rushing": 9.5,
+          "air": -0.08,
+          "short": 0.19,
+          "finish": 0,
+          "misc": -7.105427357601002e-16
+        },
+        "projectedConditional": {
+          "passing": 15.273293182904311,
+          "rushing": 3.506383048492634,
+          "air": 0.0019859716292329084,
+          "short": 0.00966361735549948,
+          "finish": 0.023176895015178153,
+          "misc": -3.456837407856911e-16
+        },
+        "modelWeights": {
+          "previous": 0.7322249931697877,
+          "levelRidge": 0.0730897266486382,
+          "anchorRidge": 0.194685280181574
+        },
+        "measuredRole": "Position-wide past-error blend; paired support retained",
+        "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+        "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+      }
+    },
+    {
+      "key": "00-0038543:2026:partial",
+      "name": "Jaxon Smith-Njigba",
+      "points": 293.5839156067684,
+      "games": 15.02331498358793,
+      "projectedDdf": 77.53578137797,
+      "projectedDraftValue": 79.1181442632347,
+      "modelCaseLow": 75.94727349434808,
+      "modelCaseHigh": 85.62573625609497,
+      "modelCases": [
+        {
+          "model": "retained",
+          "label": "Earlier skill forecast",
+          "value": 77.02095983204765,
+          "draftValue": 78.59281615515066
+        },
+        {
+          "model": "paired_repair",
+          "label": "Paired mean repair",
+          "value": 83.91322153097308,
+          "draftValue": 85.62573625609497
+        },
+        {
+          "model": "season_workload",
+          "label": "Season workload mean",
+          "value": 76.2837817903753,
+          "draftValue": 77.84059366364826
+        },
+        {
+          "model": "persistence",
+          "label": "Hold recorded production and participation",
+          "value": 74.42832802446111,
+          "draftValue": 75.94727349434808
+        },
+        {
+          "model": "previous",
+          "label": "Previous active forecast",
+          "value": 77.87438258911986,
+          "draftValue": 79.46365570318353
+        },
+        {
+          "model": "levelRidge",
+          "label": "Season-total level model",
+          "value": 78.36709731722651,
+          "draftValue": 79.9664258339046
+        },
+        {
+          "model": "anchorRidge",
+          "label": "Own-history residual model",
+          "value": 77.115163257941,
+          "draftValue": 78.68894209993981
+        }
+      ],
+      "outcomeMeanDraftValue": 49.67268331978069,
+      "outcomeMedian": 50.45860436738202,
+      "outcomeP10": 22.72279454867749,
+      "outcomeP90": 74.66840642100568,
+      "observedDrawsAbove100": 0,
+      "pointsAt2026Pace": 447.372,
+      "sameVeteranPool2026PaceValue": 73.33907144385162,
+      "sameVeteranPool2027ProjectedValue": 77.64818191346673,
+      "frozen2026CompositeDdf": 69.59356324219321,
+      "frozen2026CompositeDraftValue": 71.0138400430543,
+      "skills": {
+        "current": {
+          "passing": 0.05600000000000001,
+          "rushing": 0.29000000000000004,
+          "air": 7.880000000000001,
+          "short": 12.09,
+          "finish": 6,
+          "misc": -5.329070518200751e-16
+        },
+        "projectedConditional": {
+          "passing": 0.01041786924336348,
+          "rushing": 0.21214615680851487,
+          "air": 5.983439269400927,
+          "short": 9.932133118960573,
+          "finish": 3.233294870277932,
+          "misc": 0.01632699240473191
+        },
+        "modelWeights": {
+          "retained": 0.8103331915594373,
+          "pairedRepair": 0.08559817843575021,
+          "seasonWorkload": 0.10406863000481249
+        },
+        "measuredRole": "Position-wide past-error blend; paired support retained",
+        "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+        "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+      }
+    },
+    {
+      "key": "00-0039075:2026:partial",
+      "name": "Puka Nacua",
+      "points": 255.55541538667347,
+      "games": 13.998758895826896,
+      "projectedDdf": 63.94543694104158,
+      "projectedDraftValue": 65.2504458582057,
+      "modelCaseLow": 48.640544805451476,
+      "modelCaseHigh": 75.39620936865497,
+      "modelCases": [
+        {
+          "model": "retained",
+          "label": "Earlier skill forecast",
+          "value": 61.502842000185474,
+          "draftValue": 62.75800204100558
+        },
+        {
+          "model": "paired_repair",
+          "label": "Paired mean repair",
+          "value": 72.87014078543572,
+          "draftValue": 74.35728651575073
+        },
+        {
+          "model": "season_workload",
+          "label": "Season workload mean",
+          "value": 73.88828518128186,
+          "draftValue": 75.39620936865497
+        },
+        {
+          "model": "persistence",
+          "label": "Hold recorded production and participation",
+          "value": 47.667733909342445,
+          "draftValue": 48.640544805451476
+        },
+        {
+          "model": "previous",
+          "label": "Previous active forecast",
+          "value": 64.22486763320943,
+          "draftValue": 65.53557921756064
+        },
+        {
+          "model": "levelRidge",
+          "label": "Season-total level model",
+          "value": 64.63074548863922,
+          "draftValue": 65.94974029452982
+        },
+        {
+          "model": "anchorRidge",
+          "label": "Own-history residual model",
+          "value": 63.59825354763873,
+          "draftValue": 64.89617708942728
+        }
+      ],
+      "outcomeMeanDraftValue": 40.585413810598055,
+      "outcomeMedian": 41.97344919212313,
+      "outcomeP10": 10.628929729352537,
+      "outcomeP90": 64.49966319112616,
+      "observedDrawsAbove100": 0,
+      "pointsAt2026Pace": 295.12,
+      "sameVeteranPool2026PaceValue": 47.140904487178716,
+      "sameVeteranPool2027ProjectedValue": 64.49020696658812,
+      "frozen2026CompositeDdf": 0,
+      "frozen2026CompositeDraftValue": 0,
+      "skills": {
+        "current": {
+          "passing": 0,
+          "rushing": 1.4428571428571428,
+          "air": 4.771428571428572,
+          "short": 15.442857142857145,
+          "finish": 3.142857142857143,
+          "misc": -5.075305255429287e-16
+        },
+        "projectedConditional": {
+          "passing": 0.0229562464787504,
+          "rushing": 0.49357610944409114,
+          "air": 4.96532698351614,
+          "short": 9.695192725229218,
+          "finish": 2.836116486619344,
+          "misc": 0.016984672549314007
+        },
+        "modelWeights": {
+          "retained": 0.8103331915594373,
+          "pairedRepair": 0.08559817843575021,
+          "seasonWorkload": 0.10406863000481249
+        },
+        "measuredRole": "Position-wide past-error blend; paired support retained",
+        "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+        "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+      }
+    },
+    {
+      "key": "00-0038542:2026:partial",
+      "name": "Bijan Robinson",
+      "points": 235.9546883135444,
+      "games": 14.043413487318649,
+      "projectedDdf": 54.2559413340077,
+      "projectedDraftValue": 55.363205442865,
+      "modelCaseLow": 49.71125255961597,
+      "modelCaseHigh": 57.55684408553939,
+      "modelCases": [
+        {
+          "model": "retained",
+          "label": "Earlier skill forecast",
+          "value": 55.824555320921,
+          "draftValue": 56.96383196012347
+        },
+        {
+          "model": "paired_repair",
+          "label": "Paired mean repair",
+          "value": 56.4057072038286,
+          "draftValue": 57.55684408553939
+        },
+        {
+          "model": "season_workload",
+          "label": "Season workload mean",
+          "value": 48.717027508423655,
+          "draftValue": 49.71125255961597
+        },
+        {
+          "model": "persistence",
+          "label": "Hold recorded production and participation",
+          "value": 51.894025918192064,
+          "draftValue": 52.95308767162455
+        },
+        {
+          "model": "previous",
+          "label": "Previous active forecast",
+          "value": 54.492110462820364,
+          "draftValue": 55.604194349816694
+        },
+        {
+          "model": "levelRidge",
+          "label": "Season-total level model",
+          "value": 54.83895929296715,
+          "draftValue": 55.958121727517494
+        },
+        {
+          "model": "anchorRidge",
+          "label": "Own-history residual model",
+          "value": 53.96286960509922,
+          "draftValue": 55.06415265826451
+        }
+      ],
+      "outcomeMeanDraftValue": 35.37328066388779,
+      "outcomeMedian": 32.75073426542955,
+      "outcomeP10": 7.581891768867045,
+      "outcomeP90": 64.22825698181283,
+      "observedDrawsAbove100": 0.0029296875,
+      "pointsAt2026Pace": 336.09,
+      "sameVeteranPool2026PaceValue": 52.323523184026165,
+      "sameVeteranPool2027ProjectedValue": 54.14465471722196,
+      "frozen2026CompositeDdf": 64.38651226472356,
+      "frozen2026CompositeDraftValue": 65.70052271910568,
+      "skills": {
+        "current": {
+          "passing": 0,
+          "rushing": 13.11,
+          "air": -0.29,
+          "short": 6.35,
+          "finish": 0.6,
+          "misc": -2.220446049250313e-15
+        },
+        "projectedConditional": {
+          "passing": 0.009069385629737916,
+          "rushing": 10.164816351435844,
+          "air": -0.06201169771661065,
+          "short": 5.800814036651695,
+          "finish": 0.750608416783877,
+          "misc": 0.0017704564208636479
+        },
+        "modelWeights": {
+          "retained": 0.7514396459218116,
+          "pairedRepair": 0.047307323795463874,
+          "seasonWorkload": 0.20125303028272457
+        },
+        "measuredRole": "Position-wide past-error blend; paired support retained",
+        "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+        "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+      }
+    },
+    {
+      "key": "00-0037744:2026:partial",
+      "name": "Trey McBride",
+      "points": 231.25364725237176,
+      "games": 15.530080593312833,
+      "projectedDdf": 44.38324223098644,
+      "projectedDraftValue": 45.28902268468004,
+      "modelCaseLow": 32.42098941753083,
+      "modelCaseHigh": 48.61143594829474,
+      "modelCases": [
+        {
+          "model": "retained",
+          "label": "Earlier skill forecast",
+          "value": 47.63920722932884,
+          "draftValue": 48.61143594829474
+        },
+        {
+          "model": "paired_repair",
+          "label": "Paired mean repair",
+          "value": 31.77256962918022,
+          "draftValue": 32.42098941753083
+        },
+        {
+          "model": "season_workload",
+          "label": "Season workload mean",
+          "value": 33.411327515071235,
+          "draftValue": 34.093191341909424
+        },
+        {
+          "model": "persistence",
+          "label": "Hold recorded production and participation",
+          "value": 34.782561457058016,
+          "draftValue": 35.4924096500592
+        },
+        {
+          "model": "previous",
+          "label": "Previous active forecast",
+          "value": 44.57606303361734,
+          "draftValue": 45.48577860573197
+        },
+        {
+          "model": "levelRidge",
+          "label": "Season-total level model",
+          "value": 44.86077539264868,
+          "draftValue": 45.77630142107008
+        },
+        {
+          "model": "anchorRidge",
+          "label": "Own-history residual model",
+          "value": 44.144097105920366,
+          "draftValue": 45.04499704685751
+        }
+      ],
+      "outcomeMeanDraftValue": 26.804932948251444,
+      "outcomeMedian": 27.667423833704746,
+      "outcomeP10": 1.0922514145222297,
+      "outcomeP90": 48.07133029113479,
+      "observedDrawsAbove100": 0,
+      "pointsAt2026Pace": 287.91818,
+      "sameVeteranPool2026PaceValue": 34.51462197085637,
+      "sameVeteranPool2027ProjectedValue": 43.853421338812645,
+      "frozen2026CompositeDdf": 22.78542914210429,
+      "frozen2026CompositeDraftValue": 23.250437900106423,
+      "skills": {
+        "current": {
+          "passing": 0,
+          "rushing": 0.03636363636363637,
+          "air": 3.9272727272727277,
+          "short": 10.245454545454546,
+          "finish": 2.727272727272727,
+          "misc": -4.844609562000683e-16
+        },
+        "projectedConditional": {
+          "passing": 0,
+          "rushing": 0.033550984716815564,
+          "air": 3.7367227330746573,
+          "short": 7.672114128766401,
+          "finish": 3.176438151142777,
+          "misc": -4.4070853669181997e-16
+        },
+        "modelWeights": {
+          "retained": 0.7480123432497824,
+          "pairedRepair": 0,
+          "seasonWorkload": 0.2519876567502176
+        },
+        "measuredRole": "Position-wide past-error blend; paired support retained",
+        "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+        "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+      }
+    }
+  ],
+  "simulation": {
+    "sampleRelease": "history-69f3ca6d27267c30",
+    "draftBudget": {
+      "perRoster": 200,
+      "teams": 12,
+      "total": 2400,
+      "pie": 2352,
+      "factor": 1.0204081632653061,
+      "formula": "player DDF / total DDF pie * (200 * teams)",
+      "currency": "USD"
+    },
+    "version": "arc-joint-ddf/6",
+    "seed": 2027,
+    "iterations": 1024,
+    "scoring": "ppr",
+    "playerCount": 352,
+    "setting": {
+      "teams": 12,
+      "slots": {
+        "QB": 1,
+        "RB": 2,
+        "WR": 2,
+        "TE": 1
+      },
+      "flex": 1,
+      "superflex": 0,
+      "bench_per_team": 7
+    },
+    "scenarios": {
+      "rookie2027:Jeremiah Smith": "1–32",
+      "rookie2027:Charlie Becker": "1–32",
+      "rookie2027:Drew Mestemaker": "1–32",
+      "rookie2027:CJ Carr": "1–32",
+      "rookie2027:Cam Coleman": "1–32",
+      "rookie2027:Nick Marsh": "1–32",
+      "rookie2027:Arch Manning": "1–32",
+      "rookie2027:Jadan Baugh": "1–32",
+      "rookie2027:Dante Moore": "1–32",
+      "rookie2027:Trey’Dez Green": "1–32",
+      "rookie2027:Jamari Johnson": "1–32",
+      "rookie2027:Trinidad Chambliss": "1–32",
+      "rookie2027:Jackson Harris": "33–64",
+      "rookie2027:Darian Mensah": "33–64",
+      "rookie2027:Austin Simmons": "33–64",
+      "rookie2027:KJ Duff": "33–64",
+      "rookie2027:Reed Harris": "33–64",
+      "rookie2027:Luke Reynolds": "33–64",
+      "rookie2027:Ryan Coleman-Williams": "33–64",
+      "rookie2027:LaNorris Sellers": "33–64",
+      "rookie2027:Kewan Lacy": "33–64",
+      "rookie2027:Ahmad Hardy": "33–64",
+      "rookie2027:Julian Sayin": "65–100",
+      "rookie2027:Drake Lindsey": "65–100",
+      "rookie2027:Deuce Alexander": "65–100",
+      "rookie2027:Ryan Wingo": "65–100",
+      "rookie2027:Wyatt Young": "65–100",
+      "rookie2027:Mario Craver": "65–100",
+      "rookie2027:Terrance Carter Jr.": "65–100",
+      "rookie2027:LJ Martin": "101+",
+      "rookie2027:Wayshawn Parker": "101+",
+      "rookie2027:Jayden Maiava": "101+",
+      "rookie2027:Isaac Brown": "101+",
+      "rookie2027:Raleek Brown": "101+",
+      "rookie2027:Chris Marshall": "101+",
+      "rookie2027:Nate Frazier": "101+",
+      "rookie2027:Jordan Faison": "101+",
+      "rookie2027:DJ Vonnahme": "101+",
+      "rookie2027:Justice Haynes": "101+",
+      "rookie2027:Gunner Stockton": "101+",
+      "rookie2027:Amare Thomas": "101+",
+      "rookie2027:Junior Sherrill": "101+",
+      "rookie2027:Antwan Raymond": "101+",
+      "rookie2027:Bryant Wesco Jr.": "101+",
+      "rookie2027:Tre Richardson": "101+",
+      "rookie2027:Omarion Miller": "101+",
+      "rookie2027:Sam Leavitt": "101+",
+      "rookie2027:Cam Cook": "101+",
+      "rookie2027:Mark Fletcher Jr.": "101+",
+      "rookie2027:Rocky Beers": "101+",
+      "rookie2027:Dylan Riley": "101+",
+      "rookie2027:Isaiah Sategna III": "101+",
+      "rookie2027:Benjamin Brahmer": "101+",
+      "rookie2027:Wayne Knight": "101+",
+      "rookie2027:Duce Robinson": "101+",
+      "rookie2027:Griffin Wilde": "101+",
+      "rookie2027:Anthony Evans III": "101+",
+      "rookie2027:Brendan Sorsby": "101+",
+      "rookie2027:DeSean Bishop": "101+",
+      "rookie2027:CJ Bailey": "101+",
+      "rookie2027:Jamal Roberts": "101+",
+      "rookie2027:Peter Clarke": "101+",
+      "rookie2027:Cooper Barkate": "101+",
+      "rookie2027:Mike Matthews": "101+",
+      "rookie2027:Demond Williams Jr.": "101+",
+      "rookie2027:Que'Sean Brown": "101+",
+      "rookie2027:Chase Sowell": "101+",
+      "rookie2027:Keyjuan Brown": "101+",
+      "rookie2027:Chris Dawn Jr.": "101+",
+      "rookie2027:DeAndre Moore Jr.": "101+",
+      "rookie2027:King Miller": "101+",
+      "rookie2027:Darius Taylor": "101+",
+      "rookie2027:Hollywood Smothers": "101+",
+      "rookie2027:Jai'Den Thomas": "101+",
+      "rookie2027:T.J. Moore": "101+",
+      "rookie2027:Jalen Buckley": "101+",
+      "rookie2027:Quintrevion Wisner": "101+",
+      "rookie2027:Josh Hoover": "101+",
+      "rookie2027:Cam Edwards": "101+",
+      "rookie2027:DJ Lagway": "101+"
+    },
+    "units": "DDF model-value scale; source draws are season points / 17, not active-game PPG.",
+    "randomStreams": "Per-player keyed streams preserve every other player’s draws when the pool changes.",
+    "drawMethod": "Independent empirical outcome draw for every player, with replacement; supplied nonnegative sample weights apply, otherwise uniform. Rerun the full DDF engine and its waiver levels for each joint draw.",
+    "weightedPlayers": 272,
+    "probabilityDefinition": "Fraction of simulated DDF values greater than 1e-9. Not a calibrated individual probability.",
+    "rookiePooling": "Rookies with identical position, draft scenario and samples share pooled estimates. Outcomes are drawn independently. Monte Carlo SE uses per-trial group averages, preserving within-trial covariance.",
+    "monteCarloError": "Reported standard errors describe finite simulation noise only; they exclude model, sampling and data uncertainty.",
+    "limitations": [
+      "Independent draws omit shared team/QB/role correlations and mutually exclusive roster outcomes.",
+      "Historical comparison marginals have not been calibrated as individual player probability distributions.",
+      "Values depend on the incomplete forecast pool and selected roster/scoring assumptions.",
+      "Model values are not future trade-chart market prices."
+    ],
+    "engine": "DDF projection pipeline, expected-starts mode; ARC paired-exposure extension; scoring and recorded games drawn together; availability applied once.",
+    "valuation": {
+      "version": "arc-ddf-paired-exposure/3",
+      "source": {
+        "repository": "datadrivenfootball/fantasy-tools",
+        "commit": "185a7d5eede184e7a6eb3780693207e2cb4659f1",
+        "path": "app/trade-value-chart/assets/lineup-parameters.json",
+        "gitBlob": "78b7a84120935aecb2ce986f434e5add57f61989",
+        "sha256": "257152367b7ed1c7e328b4a8c912fa6bbbdd1bfe87aa84369b69a1d903039386",
+        "engineGitBlob": "96e59c49ed500d792394c2a980040755ae13ec79"
+      },
+      "lineup": {
+        "objective": "season",
+        "injury_history": "recent",
+        "league_weeks": {
+          "regular_season_end": 14,
+          "playoff_weeks": [
+            15,
+            17
+          ]
+        },
+        "content_week": 0,
+        "projection_confidence": 1,
+        "window": [
+          1,
+          17
+        ],
+        "bye": 0.058823529411764705,
+        "horizon_weeks": 8.5,
+        "positions": {
+          "QB": {
+            "m": 0.1176703516947085,
+            "sigma_rel": 0.1544820720183367,
+            "sigma_floor": 0.8605489527040282
+          },
+          "RB": {
+            "m": 0.14426192675379015,
+            "sigma_rel": 0.36029975819558496,
+            "sigma_floor": 0.8687254665867311
+          },
+          "WR": {
+            "m": 0.10676195477212269,
+            "sigma_rel": 0.2193694256379934,
+            "sigma_floor": 0.8206913640643481
+          },
+          "TE": {
+            "m": 0.15103702474903405,
+            "sigma_rel": 0.21515289151105188,
+            "sigma_floor": 0.7194072212592811
+          }
+        }
+      },
+      "assumptions": {
+        "window": "Full 17-week fantasy season; content_week=0, regular season through week 14, playoffs weeks 15–17.",
+        "byes": "Schedule-neutral planning assumption: one bye per team in the fantasy window, 1/17. No 2026 team bye assignments reused.",
+        "parameters": "DDF projection-spread parameters remain pinned. Original positional injury hazards are retained for reference; ARC contribution availability and starter vacancies use paired player participation. DDF bench-seat usage heuristics remain unchanged.",
+        "units": "Native = normalized season points / paired recorded games. Player calendar availability = (1-bye) * paired games / 17. Their product times 17 equals (1-bye) * the original season points. Each historical draw pairs scoring and games from the same outcome. Positional injury hazards are not multiplied again. Starter vacancy probability is calculated from the current allocation’s player availability. This is an explicit ARC extension of DDF expected starts, not an unchanged upstream projection convention.",
+        "value": "Single ARC projection source; not the published trade-chart blend or a future market-price forecast."
+      },
+      "method": "expected-starts",
+      "benchShare": "Computed within every joint draw; not fixed at 15%."
+    },
+    "requestKey": "{\"release\":\"history-69f3ca6d27267c30\",\"sourceRevision\":\"8db2f1d8a06b9182\",\"engine\":\"0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d\",\"pricing\":{\"extension\":{\"version\":\"arc-paired-exposure/1\",\"schema\":\"arc-ddf-engine-extension/1\",\"upstream\":\"185a7d5eede184e7a6eb3780693207e2cb4659f1\",\"upstreamEngineSha256\":\"7c399b9e3c03962ce8e3be4197b7c64e7838fda30ab29be440ac3c6e3121fe74\",\"derivedEngineSha256\":\"0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d\",\"generator\":\"research_pipeline/build_arc_ddf_engine.cjs\",\"extension\":\"Optional lineup.arc_availability map, for ARC projection source only. Conditional scoring uses paired player participation once; starter vacancy rate is the mean unavailability of this allocation’s starters. Unchanged behavior with no map.\",\"policy\":\"Retains DDF Normal level uncertainty, seven-player waiver band, seat allocation and positional budgets. Binomial vacancies retain the DDF equal-rate independence approximation.\"},\"version\":\"arc-ddf-paired-exposure/3\",\"forecastYear\":2027,\"source\":{\"repository\":\"datadrivenfootball/fantasy-tools\",\"commit\":\"185a7d5eede184e7a6eb3780693207e2cb4659f1\",\"path\":\"app/trade-value-chart/assets/lineup-parameters.json\",\"gitBlob\":\"78b7a84120935aecb2ce986f434e5add57f61989\",\"sha256\":\"257152367b7ed1c7e328b4a8c912fa6bbbdd1bfe87aa84369b69a1d903039386\",\"engineGitBlob\":\"96e59c49ed500d792394c2a980040755ae13ec79\"},\"assumptions\":{\"window\":\"Full 17-week fantasy season; content_week=0, regular season through week 14, playoffs weeks 15–17.\",\"byes\":\"Schedule-neutral planning assumption: one bye per team in the fantasy window, 1/17. No 2026 team bye assignments reused.\",\"parameters\":\"DDF projection-spread parameters remain pinned. Original positional injury hazards are retained for reference; ARC contribution availability and starter vacancies use paired player participation. DDF bench-seat usage heuristics remain unchanged.\",\"units\":\"Native = normalized season points / paired recorded games. Player calendar availability = (1-bye) * paired games / 17. Their product times 17 equals (1-bye) * the original season points. Each historical draw pairs scoring and games from the same outcome. Positional injury hazards are not multiplied again. Starter vacancy probability is calculated from the current allocation’s player availability. This is an explicit ARC extension of DDF expected starts, not an unchanged upstream projection convention.\",\"value\":\"Single ARC projection source; not the published trade-chart blend or a future market-price forecast.\"},\"lineup\":{\"objective\":\"season\",\"injury_history\":\"recent\",\"league_weeks\":{\"regular_season_end\":14,\"playoff_weeks\":[15,17]},\"content_week\":0,\"projection_confidence\":1,\"window\":[1,17],\"bye\":0.058823529411764705,\"horizon_weeks\":8.5,\"positions\":{\"QB\":{\"m\":0.1176703516947085,\"sigma_rel\":0.1544820720183367,\"sigma_floor\":0.8605489527040282},\"RB\":{\"m\":0.14426192675379015,\"sigma_rel\":0.36029975819558496,\"sigma_floor\":0.8687254665867311},\"WR\":{\"m\":0.10676195477212269,\"sigma_rel\":0.2193694256379934,\"sigma_floor\":0.8206913640643481},\"TE\":{\"m\":0.15103702474903405,\"sigma_rel\":0.21515289151105188,\"sigma_floor\":0.7194072212592811}}}},\"setting\":{\"teams\":12,\"slots\":{\"QB\":1,\"RB\":2,\"WR\":2,\"TE\":1},\"flex\":1,\"superflex\":0,\"bench_per_team\":7,\"bench_share_override\":null},\"scoring\":\"ppr\",\"pool\":[\"00-0023459:2026:partial\",\"00-0026498:2026:partial\",\"00-0029604:2026:partial\",\"00-0030279:2026:partial\",\"00-0030506:2026:partial\",\"00-0030565:2026:partial\",\"00-0031381:2026:partial\",\"00-0031408:2026:partial\",\"00-0031503:2026:partial\",\"00-0031588:2026:partial\",\"00-0031610:2026:partial\",\"00-0032104:2026:partial\",\"00-0032464:2026:partial\",\"00-0032764:2026:partial\",\"00-0032950:2026:partial\",\"00-0032951:2026:partial\",\"00-0033077:2026:partial\",\"00-0033090:2026:partial\",\"00-0033106:2026:partial\",\"00-0033110:2026:partial\",\"00-0033119:2026:partial\",\"00-0033280:2026:partial\",\"00-0033288:2026:partial\",\"00-0033293:2026:partial\",\"00-0033307:2026:partial\",\"00-0033526:2026:partial\",\"00-0033537:2026:partial\",\"00-0033555:2026:partial\",\"00-0033699:2026:partial\",\"00-0033873:2026:partial\",\"00-0033881:2026:partial\",\"00-0033906:2026:partial\",\"00-0033908:2026:partial\",\"00-0033921:2026:partial\",\"00-0034348:2026:partial\",\"00-0034351:2026:partial\",\"00-0034383:2026:partial\",\"00-0034753:2026:partial\",\"00-0034796:2026:partial\",\"00-0034827:2026:partial\",\"00-0034829:2026:partial\",\"00-0034844:2026:partial\",\"00-0034855:2026:partial\",\"00-0034857:2026:partial\",\"00-0034869:2026:partial\",\"00-0034960:2026:partial\",\"00-0034975:2026:partial\",\"00-0035208:2026:partial\",\"00-0035228:2026:partial\",\"00-0035229:2026:partial\",\"00-0035250:2026:partial\",\"00-0035261:2026:partial\",\"00-0035537:2026:partial\",\"00-0035640:2026:partial\",\"00-0035644:2026:partial\",\"00-0035659:2026:partial\",\"00-0035676:2026:partial\",\"00-0035685:2026:partial\",\"00-0035689:2026:partial\",\"00-0035704:2026:partial\",\"00-0035710:2026:partial\",\"00-0035719:2026:partial\",\"00-0035891:2026:partial\",\"00-0035993:2026:partial\",\"00-0036040:2026:partial\",\"00-0036139:2026:partial\",\"00-0036158:2026:partial\",\"00-0036223:2026:partial\",\"00-0036244:2026:partial\",\"00-0036264:2026:partial\",\"00-0036275:2026:partial\",\"00-0036309:2026:partial\",\"00-0036322:2026:partial\",\"00-0036355:2026:partial\",\"00-0036358:2026:partial\",\"00-0036389:2026:partial\",\"00-0036407:2026:partial\",\"00-0036410:2026:partial\",\"00-0036442:2026:partial\",\"00-0036550:2026:partial\",\"00-0036554:2026:partial\",\"00-0036555:2026:partial\",\"00-0036613:2026:partial\",\"00-0036637:2026:partial\",\"00-0036875:2026:partial\",\"00-0036893:2026:partial\",\"00-0036894:2026:partial\",\"00-0036900:2026:partial\",\"00-0036912:2026:partial\",\"00-0036919:2026:partial\",\"00-0036963:2026:partial\",\"00-0036970:2026:partial\",\"00-0036971:2026:partial\",\"00-0036973:2026:partial\",\"00-0036997:2026:partial\",\"00-0037005:2026:partial\",\"00-0037120:2026:partial\",\"00-0037157:2026:partial\",\"00-0037228:2026:partial\",\"00-0037238:2026:partial\",\"00-0037239:2026:partial\",\"00-0037240:2026:partial\",\"00-0037247:2026:partial\",\"00-0037248:2026:partial\",\"00-0037252:2026:partial\",\"00-0037256:2026:partial\",\"00-0037261:2026:partial\",\"00-0037263:2026:partial\",\"00-0037291:2026:partial\",\"00-0037525:2026:partial\",\"00-0037545:2026:partial\",\"00-0037614:2026:partial\",\"00-0037740:2026:partial\",\"00-0037741:2026:partial\",\"00-0037742:2026:partial\",\"00-0037744:2026:partial\",\"00-0037746:2026:partial\",\"00-0037809:2026:partial\",\"00-0037816:2026:partial\",\"00-0037834:2026:partial\",\"00-0037838:2026:partial\",\"00-0037840:2026:partial\",\"00-0038041:2026:partial\",\"00-0038046:2026:partial\",\"00-0038098:2026:partial\",\"00-0038117:2026:partial\",\"00-0038120:2026:partial\",\"00-0038124:2026:partial\",\"00-0038128:2026:partial\",\"00-0038129:2026:partial\",\"00-0038134:2026:partial\",\"00-0038393:2026:partial\",\"00-0038454:2026:partial\",\"00-0038542:2026:partial\",\"00-0038543:2026:partial\",\"00-0038544:2026:partial\",\"00-0038551:2026:partial\",\"00-0038555:2026:partial\",\"00-0038558:2026:partial\",\"00-0038559:2026:partial\",\"00-0038563:2026:partial\",\"00-0038597:2026:partial\",\"00-0038606:2026:partial\",\"00-0038608:2026:partial\",\"00-0038611:2026:partial\",\"00-0038618:2026:partial\",\"00-0038621:2026:partial\",\"00-0038685:2026:partial\",\"00-0038705:2026:partial\",\"00-0038797:2026:partial\",\"00-0038933:2026:partial\",\"00-0038935:2026:partial\",\"00-0038976:2026:partial\",\"00-0038977:2026:partial\",\"00-0038994:2026:partial\",\"00-0038996:2026:partial\",\"00-0038997:2026:partial\",\"00-0039021:2026:partial\",\"00-0039032:2026:partial\",\"00-0039041:2026:partial\",\"00-0039064:2026:partial\",\"00-0039065:2026:partial\",\"00-0039066:2026:partial\",\"00-0039067:2026:partial\",\"00-0039075:2026:partial\",\"00-0039139:2026:partial\",\"00-0039150:2026:partial\",\"00-0039163:2026:partial\",\"00-0039299:2026:partial\",\"00-0039337:2026:partial\",\"00-0039338:2026:partial\",\"00-0039361:2026:partial\",\"00-0039364:2026:partial\",\"00-0039384:2026:partial\",\"00-0039391:2026:partial\",\"00-0039410:2026:partial\",\"00-0039424:2026:partial\",\"00-0039451:2026:partial\",\"00-0039491:2026:partial\",\"00-0039530:2026:partial\",\"00-0039732:2026:partial\",\"00-0039738:2026:partial\",\"00-0039739:2026:partial\",\"00-0039746:2026:partial\",\"00-0039793:2026:partial\",\"00-0039794:2026:partial\",\"00-0039798:2026:partial\",\"00-0039811:2026:partial\",\"00-0039849:2026:partial\",\"00-0039851:2026:partial\",\"00-0039874:2026:partial\",\"00-0039875:2026:partial\",\"00-0039880:2026:partial\",\"00-0039890:2026:partial\",\"00-0039893:2026:partial\",\"00-0039894:2026:partial\",\"00-0039901:2026:partial\",\"00-0039910:2026:partial\",\"00-0039915:2026:partial\",\"00-0039917:2026:partial\",\"00-0039918:2026:partial\",\"00-0039919:2026:partial\",\"00-0039923:2026:partial\",\"00-0040009:2026:partial\",\"00-0040024:2026:partial\",\"00-0040122:2026:partial\",\"00-0040124:2026:partial\",\"00-0040126:2026:partial\",\"00-0040128:2026:partial\",\"00-0040129:2026:partial\",\"00-0040134:2026:partial\",\"00-0040138:2026:partial\",\"00-0040142:2026:partial\",\"00-0040154:2026:partial\",\"00-0040162:2026:partial\",\"00-0040170:2026:partial\",\"00-0040187:2026:partial\",\"00-0040189:2026:partial\",\"00-0040198:2026:partial\",\"00-0040236:2026:partial\",\"00-0040237:2026:partial\",\"00-0040242:2026:partial\",\"00-0040466:2026:partial\",\"00-0040556:2026:partial\",\"00-0040563:2026:partial\",\"00-0040583:2026:partial\",\"00-0040584:2026:partial\",\"00-0040590:2026:partial\",\"00-0040644:2026:partial\",\"00-0040663:2026:partial\",\"00-0040666:2026:partial\",\"00-0040667:2026:partial\",\"00-0040669:2026:partial\",\"00-0040676:2026:partial\",\"00-0040705:2026:partial\",\"00-0040715:2026:partial\",\"00-0040719:2026:partial\",\"00-0040727:2026:partial\",\"00-0040729:2026:partial\",\"00-0040730:2026:partial\",\"00-0040734:2026:partial\",\"00-0040735:2026:partial\",\"00-0040736:2026:partial\",\"00-0040743:2026:partial\",\"00-0040784:2026:partial\",\"00-0040785:2026:partial\",\"00-0040867:2026:partial\",\"00-0040870:2026:partial\",\"00-0040878:2026:partial\",\"00-0041013:2026:partial\",\"00-0041027:2026:partial\",\"00-0041032:2026:partial\",\"00-0041037:2026:partial\",\"00-0041040:2026:partial\",\"00-0041042:2026:partial\",\"00-0041048:2026:partial\",\"00-0041052:2026:partial\",\"00-0041067:2026:partial\",\"00-0041100:2026:partial\",\"00-0041125:2026:partial\",\"00-0041251:2026:partial\",\"00-0041326:2026:partial\",\"00-0041395:2026:partial\",\"00-0041438:2026:partial\",\"00-0041489:2026:partial\",\"00-0041496:2026:partial\",\"00-0041511:2026:partial\",\"00-0041512:2026:partial\",\"00-0041523:2026:partial\",\"00-0041525:2026:partial\",\"00-0041529:2026:partial\",\"00-0041547:2026:partial\",\"rookie2027:Ahmad Hardy\",\"rookie2027:Amare Thomas\",\"rookie2027:Anthony Evans III\",\"rookie2027:Antwan Raymond\",\"rookie2027:Arch Manning\",\"rookie2027:Austin Simmons\",\"rookie2027:Benjamin Brahmer\",\"rookie2027:Brendan Sorsby\",\"rookie2027:Bryant Wesco Jr.\",\"rookie2027:CJ Bailey\",\"rookie2027:CJ Carr\",\"rookie2027:Cam Coleman\",\"rookie2027:Cam Cook\",\"rookie2027:Cam Edwards\",\"rookie2027:Charlie Becker\",\"rookie2027:Chase Sowell\",\"rookie2027:Chris Dawn Jr.\",\"rookie2027:Chris Marshall\",\"rookie2027:Cooper Barkate\",\"rookie2027:DJ Lagway\",\"rookie2027:DJ Vonnahme\",\"rookie2027:Dante Moore\",\"rookie2027:Darian Mensah\",\"rookie2027:Darius Taylor\",\"rookie2027:DeAndre Moore Jr.\",\"rookie2027:DeSean Bishop\",\"rookie2027:Demond Williams Jr.\",\"rookie2027:Deuce Alexander\",\"rookie2027:Drake Lindsey\",\"rookie2027:Drew Mestemaker\",\"rookie2027:Duce Robinson\",\"rookie2027:Dylan Riley\",\"rookie2027:Griffin Wilde\",\"rookie2027:Gunner Stockton\",\"rookie2027:Hollywood Smothers\",\"rookie2027:Isaac Brown\",\"rookie2027:Isaiah Sategna III\",\"rookie2027:Jackson Harris\",\"rookie2027:Jadan Baugh\",\"rookie2027:Jai'Den Thomas\",\"rookie2027:Jalen Buckley\",\"rookie2027:Jamal Roberts\",\"rookie2027:Jamari Johnson\",\"rookie2027:Jayden Maiava\",\"rookie2027:Jeremiah Smith\",\"rookie2027:Jordan Faison\",\"rookie2027:Josh Hoover\",\"rookie2027:Julian Sayin\",\"rookie2027:Junior Sherrill\",\"rookie2027:Justice Haynes\",\"rookie2027:KJ Duff\",\"rookie2027:Kewan Lacy\",\"rookie2027:Keyjuan Brown\",\"rookie2027:King Miller\",\"rookie2027:LJ Martin\",\"rookie2027:LaNorris Sellers\",\"rookie2027:Luke Reynolds\",\"rookie2027:Mario Craver\",\"rookie2027:Mark Fletcher Jr.\",\"rookie2027:Mike Matthews\",\"rookie2027:Nate Frazier\",\"rookie2027:Nick Marsh\",\"rookie2027:Omarion Miller\",\"rookie2027:Peter Clarke\",\"rookie2027:Que'Sean Brown\",\"rookie2027:Quintrevion Wisner\",\"rookie2027:Raleek Brown\",\"rookie2027:Reed Harris\",\"rookie2027:Rocky Beers\",\"rookie2027:Ryan Coleman-Williams\",\"rookie2027:Ryan Wingo\",\"rookie2027:Sam Leavitt\",\"rookie2027:T.J. Moore\",\"rookie2027:Terrance Carter Jr.\",\"rookie2027:Tre Richardson\",\"rookie2027:Trey’Dez Green\",\"rookie2027:Trinidad Chambliss\",\"rookie2027:Wayne Knight\",\"rookie2027:Wayshawn Parker\",\"rookie2027:Wyatt Young\"],\"scenarios\":[[\"rookie2027:Ahmad Hardy\",\"33–64\"],[\"rookie2027:Amare Thomas\",\"101+\"],[\"rookie2027:Anthony Evans III\",\"101+\"],[\"rookie2027:Antwan Raymond\",\"101+\"],[\"rookie2027:Arch Manning\",\"1–32\"],[\"rookie2027:Austin Simmons\",\"33–64\"],[\"rookie2027:Benjamin Brahmer\",\"101+\"],[\"rookie2027:Brendan Sorsby\",\"101+\"],[\"rookie2027:Bryant Wesco Jr.\",\"101+\"],[\"rookie2027:Cam Coleman\",\"1–32\"],[\"rookie2027:Cam Cook\",\"101+\"],[\"rookie2027:Cam Edwards\",\"101+\"],[\"rookie2027:Charlie Becker\",\"1–32\"],[\"rookie2027:Chase Sowell\",\"101+\"],[\"rookie2027:Chris Dawn Jr.\",\"101+\"],[\"rookie2027:Chris Marshall\",\"101+\"],[\"rookie2027:CJ Bailey\",\"101+\"],[\"rookie2027:CJ Carr\",\"1–32\"],[\"rookie2027:Cooper Barkate\",\"101+\"],[\"rookie2027:Dante Moore\",\"1–32\"],[\"rookie2027:Darian Mensah\",\"33–64\"],[\"rookie2027:Darius Taylor\",\"101+\"],[\"rookie2027:DeAndre Moore Jr.\",\"101+\"],[\"rookie2027:Demond Williams Jr.\",\"101+\"],[\"rookie2027:DeSean Bishop\",\"101+\"],[\"rookie2027:Deuce Alexander\",\"65–100\"],[\"rookie2027:DJ Lagway\",\"101+\"],[\"rookie2027:DJ Vonnahme\",\"101+\"],[\"rookie2027:Drake Lindsey\",\"65–100\"],[\"rookie2027:Drew Mestemaker\",\"1–32\"],[\"rookie2027:Duce Robinson\",\"101+\"],[\"rookie2027:Dylan Riley\",\"101+\"],[\"rookie2027:Griffin Wilde\",\"101+\"],[\"rookie2027:Gunner Stockton\",\"101+\"],[\"rookie2027:Hollywood Smothers\",\"101+\"],[\"rookie2027:Isaac Brown\",\"101+\"],[\"rookie2027:Isaiah Sategna III\",\"101+\"],[\"rookie2027:Jackson Harris\",\"33–64\"],[\"rookie2027:Jadan Baugh\",\"1–32\"],[\"rookie2027:Jai'Den Thomas\",\"101+\"],[\"rookie2027:Jalen Buckley\",\"101+\"],[\"rookie2027:Jamal Roberts\",\"101+\"],[\"rookie2027:Jamari Johnson\",\"1–32\"],[\"rookie2027:Jayden Maiava\",\"101+\"],[\"rookie2027:Jeremiah Smith\",\"1–32\"],[\"rookie2027:Jordan Faison\",\"101+\"],[\"rookie2027:Josh Hoover\",\"101+\"],[\"rookie2027:Julian Sayin\",\"65–100\"],[\"rookie2027:Junior Sherrill\",\"101+\"],[\"rookie2027:Justice Haynes\",\"101+\"],[\"rookie2027:Kewan Lacy\",\"33–64\"],[\"rookie2027:Keyjuan Brown\",\"101+\"],[\"rookie2027:King Miller\",\"101+\"],[\"rookie2027:KJ Duff\",\"33–64\"],[\"rookie2027:LaNorris Sellers\",\"33–64\"],[\"rookie2027:LJ Martin\",\"101+\"],[\"rookie2027:Luke Reynolds\",\"33–64\"],[\"rookie2027:Mario Craver\",\"65–100\"],[\"rookie2027:Mark Fletcher Jr.\",\"101+\"],[\"rookie2027:Mike Matthews\",\"101+\"],[\"rookie2027:Nate Frazier\",\"101+\"],[\"rookie2027:Nick Marsh\",\"1–32\"],[\"rookie2027:Omarion Miller\",\"101+\"],[\"rookie2027:Peter Clarke\",\"101+\"],[\"rookie2027:Que'Sean Brown\",\"101+\"],[\"rookie2027:Quintrevion Wisner\",\"101+\"],[\"rookie2027:Raleek Brown\",\"101+\"],[\"rookie2027:Reed Harris\",\"33–64\"],[\"rookie2027:Rocky Beers\",\"101+\"],[\"rookie2027:Ryan Coleman-Williams\",\"33–64\"],[\"rookie2027:Ryan Wingo\",\"65–100\"],[\"rookie2027:Sam Leavitt\",\"101+\"],[\"rookie2027:T.J. Moore\",\"101+\"],[\"rookie2027:Terrance Carter Jr.\",\"65–100\"],[\"rookie2027:Tre Richardson\",\"101+\"],[\"rookie2027:Trey’Dez Green\",\"1–32\"],[\"rookie2027:Trinidad Chambliss\",\"1–32\"],[\"rookie2027:Wayne Knight\",\"101+\"],[\"rookie2027:Wayshawn Parker\",\"101+\"],[\"rookie2027:Wyatt Young\",\"65–100\"]],\"overrides\":[]}"
+  },
+  "bridge": "The controlled bridge holds the same 272-veteran pool and DDF projection convention fixed, comparing a continuation of recorded 2026 Week-11 scoring/participation pace with the 2027 forecast. It excludes rookies in both cases. It is a sensitivity, not a 2026 preseason forecast. The frozen 2026 published composite uses different sources and a different information set.",
+  "sources": {
+    "dist/history-69f3ca6d27267c30-data.json": "34d8ae0ebd812f153a75faf22808a614a7e51e216af04da891cd117ebcd8e5e0",
+    "dist/rookie-reconciliation.json": "d81294e357ae4afde9207321fbb9246bf7f3447331cb2f540f072282a8a9c81e",
+    "dist/history-69f3ca6d27267c30-reconciliation.js": "8bab5d20400da2c0320c3be1d6aa722228028501c58cdd58f91eef5b4270570c",
+    "dist/history-69f3ca6d27267c30-samples-QB.json": "29842d252f51353dc8a6896d37ed334800179d1ad2296b3627e5ae94d9fcd0f6",
+    "dist/evidence-dd873ffb10882807-samples-RB.json": "67dd093cc192c05ad020785bc901d91a00732b44a392b33cbffe3139adc6cffb",
+    "dist/evidence-dd873ffb10882807-samples-WR.json": "e6144a0b7e3244a39fa819662d99e3b6c46539fdf6ebf89d694094e604a62aca",
+    "dist/evidence-dd873ffb10882807-samples-TE.json": "809d1cbcabd65b5299d8975445d76352b0cb8bbb4fec01128392b3c1649058df",
+    "dist/history-69f3ca6d27267c30-ddf-default.json": "e90d11c21b5b25ac9f1b2bc5c18a31d483a0d7a3a3f819f726e8849d480e9ca3",
+    "dist/history-69f3ca6d27267c30-report.json": "b28df3a5a315a248888a94c2a43f7d192989d35f40cdddfb845a63a00524f77f",
+    "dist/history-69f3ca6d27267c30-runtime.js": "1347cd1708ece09f910c901af495141ba925d849a780f123e3e000b3a528b038",
+    "dist/exposure-scaling.js": "e4c236a9fb9265f72751f57dba32a8bf305f6d4c010068eff35a3a1bf07aea4f",
+    "dist/ddf-simulation.js": "030f1da1746a6c25be74bc396b70733cc9e70ceafb0394229a985d1d1b1f44fb",
+    "dist/draft-value-engine.js": "a8451930f6065cdd6adbc3658c2e5e7ef79dd3df2a39b175c97a10829ffa2352",
+    "dist/arc-ddf-engine.js": "0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d",
+    "dist/ddf-pricing.js": "e78273a28d90c04e3fedf148ba458d5d512def8a81fea2de24b242c4c0124665",
+    "dist/ddf-pricing-config.js": "1787628a95e215580c74423b2df2fe715eb4425e1ed0bcb32b10f7055b78ba96",
+    "dist/history-69f3ca6d27267c30-cases.js": "844363774333eed003fd4855f9b565974ce1f84642a2b538b221fc21e31a8f28",
+    "research_pipeline/retain_model_cases.py": "9bcf12cca1ab6397b225d0b0b436488678ef8d85c5a9cd888d7d839f0c5aa105",
+    "research_pipeline/build_history_ddf.cjs": "93ae76b19183bfda412013a133f1d45f36b224c96876a6dd18afed051a6b24e9"
+  }
+}

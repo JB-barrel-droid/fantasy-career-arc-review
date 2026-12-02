@@ -1,0 +1,54 @@
+"""Fixed history-residual mean study. Does not mutate the active release."""
+from pathlib import Path
+import json,hashlib,copy,platform
+import numpy as np
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import Ridge
+from sklearn.ensemble import HistGradientBoostingRegressor
+import sklearn
+from skill_transition_model import BASE,SKILL,outcome
+R=Path(__file__).resolve().parents[1];H=R/'research_pipeline';D=R/'dist';read=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+CFG=read(H/'history-anchor-protocol.json');DATA=read(H/'skill-component-dataset.json');PS=DATA['profiles'];FULL={(p['id'],p['season']):p for p in DATA['outcomes']}
+def anchor(p):
+ vals=[];weights=[];current=np.array([p['norm'],min(17,p['availability']*17),p['receptions']*min(17,p['availability']*17)])
+ vals.append(current);weights.append(CFG['historyWeights'][0])
+ for lag,w in enumerate(CFG['historyWeights'][1:],1):
+  old=FULL.get((p['id'],p['season']-lag))
+  if old is None:continue
+  scale=17/(17 if p['season']-lag>=2021 else 16);vals.append(np.array([old['points']*scale,min(17,old['games']*scale),old['receptions']*scale]));weights.append(w)
+ w=np.array(weights);w/=w.sum();return np.sum(np.array(vals)*w[:,None],axis=0)
+def features(p):
+ aa=anchor(p);v=[p.get(f) for f in list(dict.fromkeys(BASE+SKILL))];v.extend(aa);v.append(min(17,p['availability']*17))
+ for lag in [1,2,3]:
+  old=FULL.get((p['id'],p['season']-lag));v.extend([min(17,old['games']*17/(17 if p['season']-lag>=2021 else 16)) if old else 0,int(old is not None)])
+ return [z for x in v for z in [np.nan if x is None else x,int(x is None)]]
+def clean(x):
+ x=np.array(x,float);x[:,0]=np.maximum(0,x[:,0]);x[:,1]=np.clip(x[:,1],0,17);x[:,2]=np.maximum(0,x[:,2]);x[x[:,1]==0]=0;assert np.isfinite(x).all();return x
+
+def fit(pos,year):
+ tr=[p for p in PS if p['pos']==pos and p['season']+1<year];ss=[p for p in PS if p['pos']==pos and p['season']==year];im=SimpleImputer(strategy='median',keep_empty_features=True);sc=StandardScaler();x=sc.fit_transform(im.fit_transform(np.array([features(p) for p in tr])));z=sc.transform(im.transform(np.array([features(p) for p in ss])));y=np.array([[outcome(p,FULL)[k] for k in ['points','games','receptions']] for p in tr]);a=np.array([anchor(p) for p in tr]);b=np.array([anchor(p) for p in ss]);res=y-a
+ level=clean(Ridge(alpha=50).fit(x,y).predict(z));ridge=clean(b+Ridge(alpha=50).fit(x,res).predict(z));boost=clean(b+np.column_stack([HistGradientBoostingRegressor(**CFG['boosting']).fit(x,res[:,i]).predict(z) for i in range(3)]));pred={'history':b,'levelRidge':level,'anchorRidge':ridge,'anchorBoost':boost,'anchorEqual':(ridge+boost)/2}
+ return ss,pred,{'origin':year,'pos':pos,'trainingRows':len(tr),'latestOutcome':max(p['season']+1 for p in tr)}
+def score(rr,m):
+ if not rr:return None
+ y=np.array([[r['truth'][k] for k in ['points','games']] for r in rr]);p=np.array([[r['predictions'][m][k] for k in ['mean','games']] for r in rr]);e=p-y
+ return {'n':len(rr),'players':len({r['id'] for r in rr}),'rmse':float(np.sqrt(np.mean(e[:,0]**2))),'mae':float(np.mean(abs(e[:,0]))),'bias':float(e[:,0].mean()),'gamesRmse':float(np.sqrt(np.mean(e[:,1]**2))),'gamesBias':float(e[:,1].mean())}
+def main():
+ manifest=read(D/'active-forecast-release.json');parent=read(D/manifest['report']);old={r['key']:r for r in read(H/'runs'/parent['run']/'evidence-evaluation-rows.json')};now={p['key']:p for p in parent['currentPlayers']};rows=[];current=[];trace=[]
+ for year in CFG['origins']+CFG['forecastOrigins']:
+  for pos in ['QB','RB','WR','TE']:
+   ss,pp,audit=fit(pos,year);trace.append(audit);cut=np.quantile([p['norm'] for p in ss],.8)
+   for j,p in enumerate(ss):
+    key=f"{p['id']}:{year}:partial";truth=outcome(p,FULL) if year in CFG['origins'] else None;reference=old.get(key);r={'id':p['id'],'name':p['name'],'key':key,'origin':year,'pos':pos,'truth':{k:truth[k] for k in ['points','games','receptions']} if truth else None,'elite':bool(p['norm']>=cut),'established':bool(p['historySeasons']>=2 and p['availability']>=.7),'predictions':{m:dict(zip(['mean','games','receptions'],map(float,x[j]))) for m,x in pp.items()}}
+    if reference:r['predictions']['previous']={k:reference['predictions']['evidenceUpdate'][k] for k in ['mean','games']}
+    if key in now:r['predictions']['previous']={k:now[key][k] for k in ['mean','games','receptions']}
+    (rows if truth else current).append(r)
+  print('History anchor',year,flush=True)
+ metrics={pos:{s:{m:{g:score([r for r in rows if r['pos']==pos and r['origin'] in ys and (g=='overall' or (r[g] if g!='intermittent' else not r['established']))],m) for g in ['overall','elite','established','intermittent']} for m in ['previous','history',*CFG['candidates']]} for s,ys in [('earlier',range(2017,2022)),('recent',range(2022,2025))]} for pos in ['QB','RB','WR','TE']}
+ paths=[Path(__file__),H/'history-anchor-protocol.json',H/'skill-component-dataset.json',D/manifest['report'],H/'runs'/parent['run']/'evidence-evaluation-rows.json'];sources={str(p.relative_to(R)):sha(p) for p in paths};run=hashlib.sha256(json.dumps({'sources':sources,'cfg':CFG},sort_keys=True).encode()).hexdigest()[:16];folder=H/'runs'/run;folder.mkdir(exist_ok=True);report={'run':run,'active':False,'protocol':CFG,'sources':sources,'runtime':{'python':platform.python_version(),'numpy':np.__version__,'sklearn':sklearn.__version__},'metrics':metrics,'fits':trace,'rows':len(rows),'currentPlayers':current,'limits':['Reused historical origins; no untouched holdout.','2025-origin forecasts are retrospective reconstructions using revised historical extracts; current design was not frozen in 2025.','History persistence alone omits future exits/role changes; residual models must earn their weight.']};(D/'history-anchor-review.json').write_text(json.dumps(report,separators=(',',':'))+'\n');(folder/'history-anchor-rows.json').write_text(json.dumps(rows,separators=(',',':'))+'\n');(folder/'history-anchor-review.json').write_text(json.dumps(report,separators=(',',':'))+'\n');print('RUN',run)
+ for pos in ['QB','RB','WR','TE']:
+  print(pos,{s:{m:round(mm['overall']['rmse'],2) for m,mm in v.items()} for s,v in metrics[pos].items()})
+ for p in current:
+  if p['name']=='Josh Allen':print('ALLEN',p['origin'],p['predictions'])
+if __name__=='__main__':main()

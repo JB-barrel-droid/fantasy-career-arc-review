@@ -1,0 +1,495 @@
+{
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43042073/",
+      "title": "Achilles repair: return versus performance (Skaik et al., 2026)",
+      "provenance": {
+        "access": "abstract and/or publisher indexed text",
+        "reviewed_on": "2026-11-30"
+      },
+      "source_key": "achilles_2026",
+      "published_on": null,
+      "retrieved_at": "2026-11-30T12:25:38.810702+00:00",
+      "content_sha256": null
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34609159/",
+      "title": "Achilles rupture by position (Barton et al., 2021 online / 2023 issue)",
+      "provenance": {
+        "access": "abstract and/or publisher indexed text",
+        "reviewed_on": "2026-11-30"
+      },
+      "source_key": "achilles_position",
+      "published_on": null,
+      "retrieved_at": "2026-11-30T12:25:38.810702+00:00",
+      "content_sha256": null
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21037028/",
+      "title": "Willits et al.: accelerated functional rehabilitation randomized trial (2010)",
+      "provenance": {
+        "population": "General adult patients, not NFL",
+        "reviewed_on": "2026-11-30"
+      },
+      "source_key": "achilles_rehab_2010",
+      "published_on": null,
+      "retrieved_at": "2026-11-30T12:25:38.810702+00:00",
+      "content_sha256": null
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33150190/",
+      "title": "Isolated and combined ACL reconstruction (Khair et al., 2020)",
+      "provenance": {
+        "access": "abstract and/or publisher indexed text",
+        "reviewed_on": "2026-11-30"
+      },
+      "source_key": "acl_clinic",
+      "published_on": null,
+      "retrieved_at": "2026-11-30T12:25:38.810702+00:00",
+      "content_sha256": null
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8905068/",
+      "title": "ACL reconstruction public-record cohort (2022)",
+      "provenance": {
+        "access": "abstract and/or publisher indexed text",
+        "reviewed_on": "2026-11-30"
+      },
+      "source_key": "acl_database",
+      "published_on": null,
+      "retrieved_at": "2026-11-30T12:25:38.810702+00:00",
+      "content_sha256": null
+    },
+    {
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/00913847.2021.2013106",
+      "title": "Hamstring recurrence, 2009–2020",
+      "provenance": {
+        "access": "abstract and/or publisher indexed text",
+        "reviewed_on": "2026-11-30"
+      },
+      "source_key": "hamstring_2021",
+      "published_on": null,
+      "retrieved_at": "2026-11-30T12:25:38.810702+00:00",
+      "content_sha256": null
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5542311/",
+      "title": "Jones fracture timing (2017 conference abstract)",
+      "provenance": {
+        "access": "abstract and/or publisher indexed text",
+        "reviewed_on": "2026-11-30"
+      },
+      "source_key": "jones_2017",
+      "published_on": null,
+      "retrieved_at": "2026-11-30T12:25:38.810702+00:00",
+      "content_sha256": null
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37056454/",
+      "title": "Lisfranc return, performance and economic analysis (2023)",
+      "provenance": {
+        "access": "abstract and/or publisher indexed text",
+        "reviewed_on": "2026-11-30"
+      },
+      "source_key": "lisfranc_2023",
+      "published_on": null,
+      "retrieved_at": "2026-11-30T12:25:38.810702+00:00",
+      "content_sha256": null
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41541541/",
+      "title": "Suture-button fixation in NCAA and NFL players (2025)",
+      "provenance": {
+        "access": "abstract and/or publisher indexed text",
+        "reviewed_on": "2026-11-30"
+      },
+      "source_key": "syndesmosis_2025",
+      "published_on": null,
+      "retrieved_at": "2026-11-30T12:25:38.810702+00:00",
+      "content_sha256": null
+    }
+  ],
+  "studies": [
+    {
+      "design": "Retrospective case series",
+      "details": {},
+      "study_key": "achilles_2026",
+      "cohort_end": 2023,
+      "injury_key": "achilles",
+      "population": "NFL; all positions; prior regular-season participation required",
+      "source_key": "achilles_2026",
+      "limitations": "Public records; no untreated matched comparator. PAR is not fantasy points. Excludes ten players with no prior regular-season play. Position subgroups are small.",
+      "sample_size": 67,
+      "cohort_start": 2017,
+      "extraction_status": "reviewed_abstract"
+    },
+    {
+      "design": "Retrospective matched cohort",
+      "details": {},
+      "study_key": "achilles_position",
+      "cohort_end": 2015,
+      "injury_key": "achilles",
+      "population": "Selected NFL skill positions, including defensive roles",
+      "source_key": "achilles_position",
+      "limitations": "Different eligibility and position mix from the 2017–2023 cohort; cannot infer a treatment improvement by subtracting rates. Denominator not recovered from abstract.",
+      "sample_size": null,
+      "cohort_start": 2009,
+      "extraction_status": "reviewed_abstract"
+    },
+    {
+      "design": "Single-institution case series",
+      "details": {},
+      "study_key": "acl_clinic",
+      "cohort_end": null,
+      "injury_key": "acl",
+      "population": "47 NFL players; 41 primary and six revision ACL reconstructions",
+      "source_key": "acl_clinic",
+      "limitations": "25+ years, selected clinical cohort; inclusion required completed rehab and medical clearance. Return-to-participation differs from regular-season game return. Not a causal treatment-era comparison.",
+      "sample_size": 47,
+      "cohort_start": null,
+      "extraction_status": "reviewed_abstract"
+    },
+    {
+      "design": "Descriptive epidemiology",
+      "details": {},
+      "study_key": "acl_database",
+      "cohort_end": 2018,
+      "injury_key": "acl",
+      "population": "NFL players across positions",
+      "source_key": "acl_database",
+      "limitations": "Abstract reports 174/312 returnees; main results 173/312; table totals 160/312 for its return-rate column. Quarantine return-rate extraction until reconciled. Three-year eligible denominator is 207, not 312.",
+      "sample_size": 312,
+      "cohort_start": 2013,
+      "extraction_status": "discrepancy"
+    },
+    {
+      "design": "Retrospective injury-report analysis",
+      "details": {},
+      "study_key": "hamstring_2021",
+      "cohort_end": 2019,
+      "injury_key": "hamstring",
+      "population": "NFL injury episodes",
+      "source_key": "hamstring_2021",
+      "limitations": "Episode-based percentages, not an individual player's chance of reinjury. Repeated players and reporting practices affect interpretation.",
+      "sample_size": 2075,
+      "cohort_start": 2009,
+      "extraction_status": "reviewed_abstract"
+    },
+    {
+      "design": "Retrospective conference abstract",
+      "details": {},
+      "study_key": "jones_2017",
+      "cohort_end": 2015,
+      "injury_key": "jones",
+      "population": "42 NFL Jones fracture cases",
+      "source_key": "jones_2017",
+      "limitations": "Timing is not randomized; urgency, severity and player selection can confound comparisons. Second surgery is not synonymous with confirmed refracture.",
+      "sample_size": 42,
+      "cohort_start": 2010,
+      "extraction_status": "reviewed_abstract"
+    },
+    {
+      "design": "Retrospective case series",
+      "details": {},
+      "study_key": "lisfranc_2023",
+      "cohort_end": 2020,
+      "injury_key": "lisfranc",
+      "population": "NFL, mixed positions",
+      "source_key": "lisfranc_2023",
+      "limitations": "Small public-record cohort. Median AV fell from 6 to 5 at year one; AV is not PPR. Lack of snap-count significance is not proof of no effect.",
+      "sample_size": 33,
+      "cohort_start": 2009,
+      "extraction_status": "reviewed_abstract"
+    },
+    {
+      "design": "Retrospective cohort",
+      "details": {},
+      "study_key": "syndesmosis_2025",
+      "cohort_end": 2023,
+      "injury_key": "syndesmosis",
+      "population": "14 NFL and seven NCAA players with isolated unstable injury",
+      "source_key": "syndesmosis_2025",
+      "limitations": "No screw-fixation comparison. First-game time includes schedule opportunity, not just biological recovery. A 100% observed return rate in 14 NFL players is uncertain.",
+      "sample_size": 21,
+      "cohort_start": 2017,
+      "extraction_status": "reviewed_abstract"
+    }
+  ],
+  "version": "injury-evidence-v1",
+  "estimates": [
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "Postrepair follow-up",
+      "endpoint": "Played at least one game after repair",
+      "estimate": 0.57,
+      "numerator": null,
+      "study_key": "achilles_position",
+      "calculation": null,
+      "denominator": null,
+      "estimate_key": "achilles_old_return",
+      "eligible_for_model": false,
+      "denominator_definition": "Study cohort; count unavailable in abstract"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "Follow-up up to two seasons",
+      "endpoint": "Returned AND recovered at least 90% of prior PAR",
+      "estimate": 0.3880597014925373,
+      "numerator": 26,
+      "study_key": "achilles_2026",
+      "calculation": "Derived: 26 / 67; not a reported fantasy success rate",
+      "denominator": 67,
+      "estimate_key": "achilles_performance_all",
+      "eligible_for_model": false,
+      "denominator_definition": "All 67 eligible players"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "Follow-up up to two seasons",
+      "endpoint": "Recovered at least 90% of prior PAR",
+      "estimate": 0.5,
+      "numerator": 26,
+      "study_key": "achilles_2026",
+      "calculation": null,
+      "denominator": 52,
+      "estimate_key": "achilles_performance_conditional",
+      "eligible_for_model": false,
+      "denominator_definition": "Only the 52 returnees"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "Follow-up up to two seasons",
+      "endpoint": "Returned to a regular-season game",
+      "estimate": 0.7761194029850746,
+      "numerator": 52,
+      "study_key": "achilles_2026",
+      "calculation": null,
+      "denominator": 67,
+      "estimate_key": "achilles_return",
+      "eligible_for_model": false,
+      "denominator_definition": "All 67 eligible players"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "After reconstruction",
+      "endpoint": "Regular-season game return after primary ACLR",
+      "estimate": 0.73,
+      "numerator": null,
+      "study_key": "acl_clinic",
+      "calculation": null,
+      "denominator": 41,
+      "estimate_key": "acl_clinic_game",
+      "eligible_for_model": false,
+      "denominator_definition": "41 primary reconstructions; rounded reported percentage"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "After reconstruction",
+      "endpoint": "Return to previous participation after primary ACLR",
+      "estimate": 0.878,
+      "numerator": null,
+      "study_key": "acl_clinic",
+      "calculation": null,
+      "denominator": 41,
+      "estimate_key": "acl_clinic_participation",
+      "eligible_for_model": false,
+      "denominator_definition": "41 primary reconstructions; different participation endpoint"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "Three years; not first-year return",
+      "endpoint": "Still in league three years after injury",
+      "estimate": 0.28502415458937197,
+      "numerator": 59,
+      "study_key": "acl_database",
+      "calculation": null,
+      "denominator": 207,
+      "estimate_key": "acl_three_year",
+      "eligible_for_model": false,
+      "denominator_definition": "207 players with sufficient calendar follow-up"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "Across study seasons",
+      "endpoint": "Episodes classified as recurrent",
+      "estimate": 0.3836144578313253,
+      "numerator": 796,
+      "study_key": "hamstring_2021",
+      "calculation": null,
+      "denominator": 2075,
+      "estimate_key": "hamstring_recurrent",
+      "eligible_for_model": false,
+      "denominator_definition": "2,075 injury episodes; not unique players"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "Same-season classification",
+      "endpoint": "Episodes classified as same-season reinjury",
+      "estimate": 0.11903614457831325,
+      "numerator": 247,
+      "study_key": "hamstring_2021",
+      "calculation": null,
+      "denominator": 2075,
+      "estimate_key": "hamstring_same_season",
+      "eligible_for_model": false,
+      "denominator_definition": "2,075 injury episodes; not unique players"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "After first operation",
+      "endpoint": "Required a second Jones fracture operation",
+      "estimate": 0.6,
+      "numerator": 9,
+      "study_key": "jones_2017",
+      "calculation": null,
+      "denominator": 15,
+      "estimate_key": "jones_early",
+      "eligible_for_model": false,
+      "denominator_definition": "15 cases returning in ten weeks or less"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "After first operation",
+      "endpoint": "Required a second Jones fracture operation",
+      "estimate": 0.14814814814814814,
+      "numerator": 4,
+      "study_key": "jones_2017",
+      "calculation": null,
+      "denominator": 27,
+      "estimate_key": "jones_later",
+      "eligible_for_model": false,
+      "denominator_definition": "27 cases returning after ten weeks"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "Median return time 11 months",
+      "endpoint": "Returned to play",
+      "estimate": 0.8181818181818182,
+      "numerator": 27,
+      "study_key": "lisfranc_2023",
+      "calculation": null,
+      "denominator": 33,
+      "estimate_key": "lisfranc_return",
+      "eligible_for_model": false,
+      "denominator_definition": "All 33 injured players"
+    },
+    {
+      "unit": "proportion",
+      "ci_low": null,
+      "ci_high": null,
+      "horizon": "First game following fixation",
+      "endpoint": "Returned to sport after suture-button fixation",
+      "estimate": 1,
+      "numerator": 14,
+      "study_key": "syndesmosis_2025",
+      "calculation": null,
+      "denominator": 14,
+      "estimate_key": "syndesmosis_nfl_return",
+      "eligible_for_model": false,
+      "denominator_definition": "14 NFL players; excludes NCAA subgroup"
+    }
+  ],
+  "warehouse": {
+    "tables": 15,
+    "players": 2111,
+    "project": "ARC Research",
+    "refresh": "Reviewed release snapshot; not a live database connection",
+    "snapshots": 14934,
+    "exportedAt": "2026-11-30T12:27:48.511823+00:00",
+    "predictions": 929,
+    "injuryEvents": 0
+  },
+  "reviewedOn": "2026-11-30",
+  "treatments": [
+    {
+      "treatment": "Accelerated functional rehabilitation",
+      "injury_key": "achilles",
+      "source_key": "achilles_rehab_2010",
+      "adoption_end": null,
+      "evidence_year": 2010,
+      "treatment_key": "achilles_functional_rehab",
+      "adoption_start": null,
+      "evidence_summary": "A randomized trial compared operative and nonoperative treatment with accelerated functional rehabilitation in both groups; results did not establish an NFL performance benefit.",
+      "nfl_transfer_limit": "Evidence date is not league-wide adoption. Record actual protocol when documented; otherwise use unknown, with era sensitivity analysis."
+    },
+    {
+      "treatment": "Dynamic suture-button fixation",
+      "injury_key": "syndesmosis",
+      "source_key": "syndesmosis_2025",
+      "adoption_end": null,
+      "evidence_year": 2025,
+      "treatment_key": "syndesmosis_suture_button",
+      "adoption_start": null,
+      "evidence_summary": "An isolated-injury series from 2017–2023 observed return in all 14 NFL and seven NCAA players. NFL mean first-game delay was 189.6 days versus 39.0 for NCAA.",
+      "nfl_transfer_limit": "Selected cohort without a screw comparator. Do not encode a guaranteed return or a fixed four-week NFL recovery. Publication year does not identify adoption."
+    }
+  ],
+  "injuryTypes": [
+    {
+      "label": "Achilles rupture",
+      "injury_key": "achilles",
+      "body_region": "ankle / tendon",
+      "distinctions": "Separate complete rupture from tendinopathy; first repair from revision; record side, procedure and rehab.",
+      "model_status": "research_only"
+    },
+    {
+      "label": "ACL reconstruction",
+      "injury_key": "acl",
+      "body_region": "knee",
+      "distinctions": "Separate isolated ACL, combined ligament injury, revision, meniscal injury and cartilage damage. Unknown is not absent.",
+      "model_status": "research_only"
+    },
+    {
+      "label": "Hamstring injury",
+      "injury_key": "hamstring",
+      "body_region": "posterior thigh",
+      "distinctions": "Record strain versus tendon avulsion, grade, recurrence, side and time since last episode. Weekly listings are not distinct injuries.",
+      "model_status": "research_only"
+    },
+    {
+      "label": "Jones fracture",
+      "injury_key": "jones",
+      "body_region": "fifth metatarsal",
+      "distinctions": "Record fracture zone, acute versus stress injury, union, fixation, revision and time to first game.",
+      "model_status": "research_only"
+    },
+    {
+      "label": "Lisfranc injury",
+      "injury_key": "lisfranc",
+      "body_region": "midfoot",
+      "distinctions": "Record ligamentous versus bony injury, stability, surgery, fixation versus fusion and residual symptoms.",
+      "model_status": "research_only"
+    },
+    {
+      "label": "High ankle / syndesmosis",
+      "injury_key": "syndesmosis",
+      "body_region": "ankle",
+      "distinctions": "Separate stable sprain from unstable injury, associated fracture, screw fixation and suture-button fixation.",
+      "model_status": "research_only"
+    }
+  ]
+}

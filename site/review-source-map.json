@@ -1,0 +1,125 @@
+{
+  "schema": "arc-public-review/1",
+  "sourceRepository": "https://github.com/JB-barrel-droid/fantasy-career-arc",
+  "sourceCommit": "edd80a66ace28a45e187afb8133341d1a38c168e",
+  "productionSourceCommit": "66ad442399e4fda37d7137a1d41349f092d27cc8",
+  "forecastRelease": "history-69f3ca6d27267c30",
+  "publishedModifications": [
+    "HTML receives noindex/nofollow metadata",
+    "Root index is an agent review workbench",
+    "The download kit retains original app bytes; raw caches and Git history are omitted"
+  ],
+  "audience": "public review copy; noindex is not access control",
+  "sources": [
+    {
+      "path": "README.md",
+      "url": "review-source/README.md.txt",
+      "sha256": "6d9e7acb4f1459de16e3f413c5b18128d079215ef50ccd1e6dc27cb114427809"
+    },
+    {
+      "path": "collaboration/HANDOFF.md",
+      "url": "review-source/collaboration__HANDOFF.md.txt",
+      "sha256": "4ea838976fb5159a677cc76ae3f865b131c635c4a70bca727bf3c135ba740b9d"
+    },
+    {
+      "path": "collaboration/PUBLICATION.md",
+      "url": "review-source/collaboration__PUBLICATION.md.txt",
+      "sha256": "b4e9ce4ebcd84de76997e9cbcba5aaf499c20f6343a16c179fc814c03c41459b"
+    },
+    {
+      "path": "collaboration/cache-release.json",
+      "url": "review-source/collaboration__cache-release.json.txt",
+      "sha256": "08e79935f347ab85cf280ca0ba317cf18ec7711a11092e4ce6d7d633c9aa1194"
+    },
+    {
+      "path": "collaboration/requirements.txt",
+      "url": "review-source/collaboration__requirements.txt.txt",
+      "sha256": "faac21f273bb9dfdf122652d0249b4fefc5b4914e27ac2ce468f99448ae29e38"
+    },
+    {
+      "path": "AGENTS.md",
+      "url": "review-source/AGENTS.md.txt",
+      "sha256": "5f1cec608d1fde2fa92876157ac0bf844fd129cdfc8268d1c42ee599938c69ca"
+    },
+    {
+      "path": "collaboration/REVIEW_PROMPT.md",
+      "url": "review-source/collaboration__REVIEW_PROMPT.md.txt",
+      "sha256": "fb346eed82bb8430100cc1f9e07679fa2e5f25817b7f7acf00c0f253f4e08a90"
+    },
+    {
+      "path": "research_pipeline/history-anchor-protocol.json",
+      "url": "review-source/research_pipeline__history-anchor-protocol.json.txt",
+      "sha256": "b968f3aeb29602642a7909b1ff6d426daa9d344729d6f3ee0f79a28a180844a0"
+    },
+    {
+      "path": "research_pipeline/history_anchor_review.py",
+      "url": "review-source/research_pipeline__history_anchor_review.py.txt",
+      "sha256": "cd019f52ea509ead8bd3d845e8a7264fc0e3739108065176ecb4ffe1a52b2c43"
+    },
+    {
+      "path": "research_pipeline/build_history_release.py",
+      "url": "review-source/research_pipeline__build_history_release.py.txt",
+      "sha256": "f4a48989c784f9e6a117a21ec15e06c19f57d55a165b1c713c8c3449de824515"
+    },
+    {
+      "path": "research_pipeline/build_evidence_release.py",
+      "url": "review-source/research_pipeline__build_evidence_release.py.txt",
+      "sha256": "5fff125f6598239f908aa09abcbd86834fd29eb2ce9a3615af794312a1210683"
+    },
+    {
+      "path": "research_pipeline/season_role_transition.py",
+      "url": "review-source/research_pipeline__season_role_transition.py.txt",
+      "sha256": "3b30c859297b70535e49b419f1803fc08a6fddd1b8fa5ab23734e7c18e83e1e0"
+    },
+    {
+      "path": "research_pipeline/skill_transition_model.py",
+      "url": "review-source/research_pipeline__skill_transition_model.py.txt",
+      "sha256": "ab4907c95c8897a1276a497af6e7cba504d883075f533e3162277f3c469d8211"
+    },
+    {
+      "path": "research_pipeline/online_hurdle_model.py",
+      "url": "review-source/research_pipeline__online_hurdle_model.py.txt",
+      "sha256": "f49c031a26f15bcc79323e6fabdedd01cbf047b5e7bf7439d8e2eb6cc030f338"
+    },
+    {
+      "path": "dist/team-context.js",
+      "url": "review-source/dist__team-context.js.txt",
+      "sha256": "5da7d643f4ad7ee5ffc543550c38e3656914f8b5808864d6e7411430ad0a5f92"
+    },
+    {
+      "path": "dist/backfield-view.js",
+      "url": "review-source/dist__backfield-view.js.txt",
+      "sha256": "53fcfaa6ea884597aab96be36e092aecc1424c0c079465559a4ec9c7ab2527d2"
+    },
+    {
+      "path": "dist/ddf-pricing.js",
+      "url": "review-source/dist__ddf-pricing.js.txt",
+      "sha256": "e78273a28d90c04e3fedf148ba458d5d512def8a81fea2de24b242c4c0124665"
+    },
+    {
+      "path": "dist/draft-value-engine.js",
+      "url": "review-source/dist__draft-value-engine.js.txt",
+      "sha256": "a8451930f6065cdd6adbc3658c2e5e7ef79dd3df2a39b175c97a10829ffa2352"
+    },
+    {
+      "path": "test_history_release.py",
+      "url": "review-source/test_history_release.py.txt",
+      "sha256": "53af6557160a1940f6f8d2888d29d4ef5479c390f77e36695f1c2140e3f55293"
+    },
+    {
+      "path": "test_team_context.cjs",
+      "url": "review-source/test_team_context.cjs.txt",
+      "sha256": "2fbd31e036abcac37d33652f05b348df52b6eee4cf4d62bbe68a10a672a53f89"
+    },
+    {
+      "path": "test_evidence_release.cjs",
+      "url": "review-source/test_evidence_release.cjs.txt",
+      "sha256": "7f3606275537a031aadf41df179ace732c81d712289f1ff954524a302c074f91"
+    }
+  ],
+  "kit": {
+    "path": "review-kit.zip",
+    "sha256": "740809255f7cb05989c719b6bc70b22ca71a9413ae33334b396ce74d37f0bfbd",
+    "bytes": 55141878
+  }
+}

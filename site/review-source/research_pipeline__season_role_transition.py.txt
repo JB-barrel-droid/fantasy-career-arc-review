@@ -1,0 +1,85 @@
+"""Season-long workload-state mixtures; no sportsbook-line inputs."""
+from pathlib import Path
+import copy,hashlib,json,platform
+import numpy as np
+import pandas as pd
+import scipy,sklearn
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import Ridge,LogisticRegression
+from vegas_features import load_sources
+from accuracy_mean_controls import metric
+from returned_review_benchmark import crossed_interval
+
+R=Path(__file__).resolve().parents[1];H=R/'research_pipeline';D=R/'dist'
+read=lambda p:json.loads(p.read_text())
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+CFG=read(H/'season-role-transition-protocol.json')
+
+def state_labels(opportunities):
+    values=np.array(opportunities,float);cuts=np.quantile(values[values>0],[1/3,2/3])
+    labels=np.where(values==0,0,1+(values>cuts[0]).astype(int)+(values>cuts[1]).astype(int))
+    return labels,cuts
+
+def bounded(values):
+    v=np.array(values,float).copy();v[:,0]=np.maximum(0,v[:,0]);v[:,1]=np.clip(v[:,1],0,17);v[:,2]=np.maximum(0,v[:,2]);v[v[:,1]==0,:]=0
+    assert np.isfinite(v).all();return v
+
+def mixture_mean(probabilities,conditional):
+    p,c=np.asarray(probabilities),np.asarray(conditional)
+    assert np.all(p>=0) and np.allclose(p.sum(axis=1),1)
+    return np.sum(p[:,:,None]*c,axis=1)
+
+def main():
+    data=read(H/'vegas-feature-dataset.json');profiles=copy.deepcopy(data['profiles']);names=[f for f in data['columns'] if not f.startswith('market_')]+['ageAtSep1','yearsSinceDraft']
+    for p,h in data['sources'].items():assert sha(R/p)==h,p
+    _,annual,_,_,sourcepaths=load_sources();registry_path=R/'.cache/role-inputs/players.csv';registry=pd.read_csv(registry_path,usecols=['gsis_id','birth_date','draft_year'],low_memory=False).dropna(subset=['gsis_id']).drop_duplicates('gsis_id');reg=registry.set_index('gsis_id').to_dict('index')
+    parent=read(D/'expanded-veteran-review.json');old=read(H/'runs'/parent['run']/'expanded-veteran-rows.json')+parent['currentPlayers'];idx={p['key']:p for p in old}
+    for p in profiles:
+        p['features']=dict(zip(data['columns'],p['values']));r=reg.get(p['id'],{});dob=pd.to_datetime(r.get('birth_date'),errors='coerce');draft=r.get('draft_year')
+        p['features']['ageAtSep1']=(pd.Timestamp(p['origin'],9,1)-dob).days/365.2425 if pd.notna(dob) else None
+        p['features']['yearsSinceDraft']=max(0.,float(p['origin']-draft)) if draft is not None and pd.notna(draft) and draft<=p['origin'] else None
+        if p['truth'] is not None:
+            a=annual.get((p['id'],p['origin']+1),{});fields=['attempts','carries'] if p['pos']=='QB' else (['carries','targets'] if p['pos']=='RB' else ['targets']);scale=17/(17 if p['origin']+1>=2021 else 16)
+            p['opportunities']=float(sum(a.get(f,0.) for f in fields)*scale)
+        else:p['opportunities']=None
+    rows=[];current=[];fits=[]
+    for year in [*CFG['developmentOrigins'],*CFG['diagnosticOrigins'],CFG['forecastOrigin']]:
+        for pos in ['QB','RB','WR','TE']:
+            train=[p for p in profiles if p['pos']==pos and p['truth'] is not None and p['origin']+1<year];subjects=[copy.deepcopy(p) for p in profiles if p['pos']==pos and p['origin']==year]
+            vector=lambda rr:np.array([[v for f in names for v in [p['features'].get(f) if p['features'].get(f) is not None else np.nan,int(p['features'].get(f) is None)]] for p in rr],float)
+            im=SimpleImputer(strategy='median',keep_empty_features=True);sc=StandardScaler();x=sc.fit_transform(im.fit_transform(vector(train)));z=sc.transform(im.transform(vector(subjects)));y=np.array([[p['truth'][k] for k in ['points','games','receptions']] for p in train])
+            labels,cuts=state_labels([p['opportunities'] for p in train]);classifier=LogisticRegression(**CFG['classifier']).fit(x,labels);raw_unconditional=Ridge(alpha=CFG['ridge']).fit(x,y).predict(z);probabilities=np.zeros((len(subjects),4));probabilities[:,classifier.classes_]=classifier.predict_proba(z)
+            conditional=np.zeros((len(subjects),4,3));raw_conditional=np.zeros_like(conditional)
+            for state in [1,2,3]:
+                assert (labels==state).sum()>=10,(year,pos,state)
+                prediction=Ridge(alpha=CFG['ridge']).fit(x[labels==state],y[labels==state]).predict(z);raw_conditional[:,state]=prediction;conditional[:,state]=bounded(prediction)
+            total=mixture_mean(probabilities,conditional);unconditional=bounded(raw_unconditional)
+            fits.append({'origin':year,'pos':pos,'trainingRows':len(train),'latestOutcome':max(p['origin']+1 for p in train),'opportunityCutoffs':cuts.tolist(),'stateCounts':np.bincount(labels,minlength=4).tolist(),'features':names})
+            for j,p in enumerate(subjects):
+                p['predictions']={'activeExtended':idx[p['key']]['predictions']['zeroExtendedActive'],'retainedExpanded':idx[p['key']]['predictions']['equalMean'],
+                    'roleRidge':dict(zip(['mean','games','receptions'],map(float,unconditional[j]))),'roleMixture':dict(zip(['mean','games','receptions'],map(float,total[j])))}
+                p['stateProbabilities']=probabilities[j].tolist();p['conditionalMeans']=conditional[j].tolist();p['rawConditionalMeans']=raw_conditional[j].tolist();p['rawUnconditional']=raw_unconditional[j].tolist();p['opportunityCutoffs']=cuts.tolist()
+                (current if year==2026 else rows).append(p)
+        print('Season role transition',year,flush=True)
+    models=['activeExtended','retainedExpanded',*CFG['candidates']];scores={};intervals={}
+    for pos in ['QB','RB','WR','TE']:
+        scores[pos]={};intervals[pos]={}
+        for split,years in [('development',CFG['developmentOrigins']),('diagnostic',CFG['diagnosticOrigins'])]:
+            part=[p for p in rows if p['pos']==pos and p['origin'] in years];scores[pos][split]={}
+            for cohort,predicate in [('original',lambda p:p['originalPool']),('omitted',lambda p:not p['originalPool']),('omittedPositive',lambda p:not p['originalPool'] and p['truth']['games']>0),('zeroOrLow',lambda p:p['truth']['games']<=3)]:
+                pp=[p for p in part if predicate(p)];scores[pos][split][cohort]={m:metric(pp,m) for m in models}
+        for cohort,predicate in [('original',lambda p:p['originalPool']),('omitted',lambda p:not p['originalPool'])]:
+            part=[p for p in rows if p['pos']==pos and p['origin'] in CFG['diagnosticOrigins'] and predicate(p)];intervals[pos][cohort]={}
+            for control in ['retainedExpanded','roleRidge']:
+                cases=[{'id':p['id'],'origin':p['origin'],'truth':p['truth']['points'],'predictions':{'active':{'points':p['predictions'][control]['mean']},'roleMixture':{'points':p['predictions']['roleMixture']['mean']}}} for p in part]
+                intervals[pos][cohort]['roleMixtureVs'+control]=crossed_interval(cases,'roleMixture')
+    paths=[Path(__file__),H/'season-role-transition-protocol.json',H/'vegas-feature-dataset.json',H/'vegas_features.py',H/'vegas-methods-protocol.json',H/'market_probability.py',H/'accuracy_mean_controls.py',H/'returned_review_benchmark.py',D/'expanded-veteran-review.json',H/'runs'/parent['run']/'expanded-veteran-rows.json',registry_path,*sourcepaths]
+    sources={str(p.relative_to(R)):sha(p) for p in paths};runtime={'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__,'sklearn':sklearn.__version__};run=hashlib.sha256(json.dumps({'sources':sources,'runtime':runtime},sort_keys=True).encode()).hexdigest()[:16];folder=H/'runs'/run;folder.mkdir(exist_ok=True)
+    slim=lambda p:{k:v for k,v in p.items() if k not in ['features','values']}
+    report={'schema':'arc-season-role-transition-review/1','run':run,'active':False,'sources':sources,'runtime':runtime,'protocol':CFG,'metrics':scores,'mseImprovementIntervals':intervals,'fitAudit':fits,'currentPlayers':[slim(p) for p in current],'rows':len(rows),'limits':CFG['limits'],
+        'decision':'Season-long conditional-workload mean model; no book-line features, no inferred medical states and no automatic activation.'}
+    for p in [D/'season-role-transition-review.json',folder/'season-role-transition-review.json']:p.write_text(json.dumps(report,separators=(',',':'),allow_nan=False)+'\n')
+    (folder/'season-role-transition-rows.json').write_text(json.dumps([slim(p) for p in rows],separators=(',',':'),allow_nan=False)+'\n');print(json.dumps({'run':run,'rows':len(rows),'active':False}))
+
+if __name__=='__main__':main()

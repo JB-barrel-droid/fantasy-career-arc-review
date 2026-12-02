@@ -1,0 +1,66 @@
+# Publication and ownership
+
+The canonical collaboration repo is:
+https://github.com/JB-barrel-droid/fantasy-career-arc
+
+The original owner-private production app remains:
+https://the-fantasy-career-arc.jeremyburstyn.chatgpt.site/draft.html
+
+Production Sites project ID: `appgprj_6b0cd901202881919221915d23e66d7c`.
+Source snapshot at handoff: `66ad442399e4fda37d7137a1d41349f092d27cc8`.
+No Sites or GitHub credentials are stored in this repo.
+
+The review copy is separately published from generated static output in
+`JB-barrel-droid/fantasy-career-arc-review`. It contains the app and a curated
+agent source kit; it excludes private raw caches and warehouse files. It is a
+public review copy with `noindex`/robots instructions, not an access-controlled
+secret page. The canonical GitHub repo and full data archive remain private.
+
+## Update the review preview
+
+Implement and validate changes in the canonical repo on an agent branch. Commit
+the exact revision you intend to preview; the exporter rejects a dirty checkout.
+Review output never promotes a model to the owner-private production app.
+
+From the canonical checkout, clone the review repo into a sibling directory if
+it is not already present, then run:
+
+```sh
+gh repo clone JB-barrel-droid/fantasy-career-arc-review ../fantasy-career-arc-review
+python3 scripts/build_review.py ../fantasy-career-arc-review
+git -C ../fantasy-career-arc-review diff --stat
+git -C ../fantasy-career-arc-review add README.md site
+git -C ../fantasy-career-arc-review commit -m 'Update ARC review from validated source'
+git -C ../fantasy-career-arc-review push origin main
+gh run list --repo JB-barrel-droid/fantasy-career-arc-review --limit 3
+```
+
+Skip the clone command for an existing checkout. Pull its latest main before
+exporting, resolve any local changes, and inspect the generated diff. The exporter
+replaces only its generated `site/` directory. The Pages workflow publishes that
+directory at https://jb-barrel-droid.github.io/fantasy-career-arc-review/.
+Verify a successful Pages deployment, the live `review-source-map.json` commit,
+and app behavior before claiming the preview is updated.
+
+Claude web/Muse can read the public workbench, individual source text files and
+downloadable source kit without GitHub access. The kit is a curated working copy;
+it omits raw caches and Git history required by some tests. Agents with GitHub
+access should work in the canonical repo. Otherwise, return a patch against the
+source paths and label any checks that could not run. Publishing updates requires
+write access to the review repo; a public URL alone does not grant write access.
+
+To publish an approved GitHub revision to the owner-private production app:
+
+1. Use the installed Sites skill and open/synchronize the existing Sites source
+   with its native short-lived credential and source helper. Preserve ownership.
+2. Apply the reviewed GitHub changes to that checkout without deleting unrelated
+   owner changes. Verify active-pointer, source/fixture and cache invariants.
+3. Run the relevant checks and refresh the DDF valuation contract if needed.
+4. Let the Sites source helper commit, push and package the exact source state,
+   then deploy that exact saved version through the owner-private operation.
+5. Verify live values, UI flows and access. Mirror the resulting release commit
+   back to GitHub with provenance. Never assume a preview deploy promoted a model.
+
+Galleryparkholdings.com is hosted by Wix and the available browser is signed out.
+No change was made to Gallery Park or its DNS. A Wix owner can later embed or
+link the review URL from an unlisted page; this does not require moving the repo.

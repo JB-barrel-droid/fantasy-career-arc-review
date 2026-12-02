@@ -1,0 +1,54 @@
+{
+  "schema": "arc-ddf-upstream/1",
+  "repository": "datadrivenfootball/fantasy-tools",
+  "commit": "185a7d5eede184e7a6eb3780693207e2cb4659f1",
+  "entries": [
+    {
+      "upstream": "app/trade-value-chart/assets/value-model.js",
+      "local": "dist/ddf-engine.js",
+      "gitBlob": "96e59c49ed500d792394c2a980040755ae13ec79",
+      "sha256": "7c399b9e3c03962ce8e3be4197b7c64e7838fda30ab29be440ac3c6e3121fe74"
+    },
+    {
+      "upstream": "app/trade-value-chart/assets/lineup-parameters.json",
+      "local": "research_pipeline/ddf-lineup-source.json",
+      "gitBlob": "78b7a84120935aecb2ce986f434e5add57f61989",
+      "sha256": "257152367b7ed1c7e328b4a8c912fa6bbbdd1bfe87aa84369b69a1d903039386"
+    },
+    {
+      "upstream": "supabase/functions/get-values/league.ts",
+      "local": "ddf-reference/league.ts",
+      "gitBlob": "e0562e7a7661be8af7aba173e75945e01f773bf0",
+      "sha256": "10a85f2b60eb318a5db7f2cb02478746d9fae0f5ec88d41eae80fcb454648d78"
+    },
+    {
+      "upstream": "supabase/functions/get-values/pipeline.ts",
+      "local": "ddf-reference/pipeline.ts",
+      "gitBlob": "aa6445f5ed12dc8c231f2e1ee4090853194f8bab",
+      "sha256": "36548ae8acc6966b788c59ef1b7fb88fbe90c94e2cc5eb1ff41764cc80803a04"
+    }
+  ],
+  "generatedExports": {
+    "league": [
+      "TEAM_OPTIONS",
+      "SCORINGS",
+      "DDF_SPLITS",
+      "mapLeague",
+      "leagueKey"
+    ],
+    "pipeline": [
+      "PIPELINE_SOURCE_KEYS",
+      "contentWeekForDay",
+      "todayIso",
+      "usesSuperflexValues",
+      "historyMatchesBuild",
+      "planWeek",
+      "savedNatives",
+      "buildPipelineInput",
+      "excludedSources",
+      "parseWeek"
+    ]
+  },
+  "methodology": "https://github.com/datadrivenfootball/fantasy-tools/blob/185a7d5eede184e7a6eb3780693207e2cb4659f1/docs/methodology.md",
+  "refresh": "Explicit Git-object import; no credentials or database access; no edits in the upstream checkout."
+}

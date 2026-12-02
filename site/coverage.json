@@ -1,0 +1,2404 @@
+{
+  "version": "coverage-v1",
+  "origin": 2026,
+  "throughWeek": 11,
+  "source": "nflverse retained weekly_2026.csv",
+  "sourceSha256": "8ede61e41ffaa7145b1065340cb58645d7a5968ee8b53c750c9db71fe95020e0",
+  "scope": "Observed offensive participants through Week 11, not a complete NFL roster. Missing forecasts are not zero value. Excluded from valuation until an explicit fallback model is validated.",
+  "unavailable": [
+    {
+      "id": "00-0036265",
+      "name": "AJ Dillon",
+      "pos": "RB",
+      "games": 4,
+      "opportunities": 19,
+      "status": "forecast_unavailable",
+      "reason": "19 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036422",
+      "name": "Adam Trautman",
+      "pos": "TE",
+      "games": 6,
+      "opportunities": 11,
+      "status": "forecast_unavailable",
+      "reason": "11 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037664",
+      "name": "Alec Pierce",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038619",
+      "name": "Andrei Iosivas",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040298",
+      "name": "Andrew Armstrong",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037292",
+      "name": "Andrew Ogletree",
+      "pos": "TE",
+      "games": 5,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0027973",
+      "name": "Andy Dalton",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039816",
+      "name": "Anthony Gould",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039164",
+      "name": "Anthony Richardson",
+      "pos": "QB",
+      "games": 2,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040394",
+      "name": "Anthony Tyus III",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040582",
+      "name": "Arian Smith",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0035021",
+      "name": "Ashton Dulin",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 17,
+      "status": "forecast_unavailable",
+      "reason": "17 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041117",
+      "name": "Athan Kaliakmanis",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 36,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0039373",
+      "name": "Audric Estime",
+      "pos": "RB",
+      "games": 3,
+      "opportunities": 33,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0032392",
+      "name": "Austin Hooper",
+      "pos": "TE",
+      "games": 7,
+      "opportunities": 12,
+      "status": "forecast_unavailable",
+      "reason": "12 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041099",
+      "name": "Barion Brown",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041094",
+      "name": "Bauer Sharp",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040432",
+      "name": "Beaux Collins",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039912",
+      "name": "Ben Sinnott",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036862",
+      "name": "Ben Skowronek",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040509",
+      "name": "Ben Yurosek",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038710",
+      "name": "Blake Whiteheart",
+      "pos": "TE",
+      "games": 6,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037091",
+      "name": "Bo Melton",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038488",
+      "name": "Brady Russell",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0031236",
+      "name": "Brandin Cooks",
+      "pos": "WR",
+      "games": 5,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037382",
+      "name": "Brandon Johnson",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036775",
+      "name": "Brandon Smith",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040078",
+      "name": "Brashard Smith",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034419",
+      "name": "Braxton Berrios",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041550",
+      "name": "Brenen Thompson",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036556",
+      "name": "Brevin Jordan",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036754",
+      "name": "Brock Wright",
+      "pos": "TE",
+      "games": 6,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038840",
+      "name": "Brycen Tremayne",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 13,
+      "status": "forecast_unavailable",
+      "reason": "13 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041399",
+      "name": "CJ Daniels",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041056",
+      "name": "Cade Klubnik",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 23,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0039359",
+      "name": "Cade Stover",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034837",
+      "name": "Calvin Ridley",
+      "pos": "WR",
+      "games": 7,
+      "opportunities": 19,
+      "status": "forecast_unavailable",
+      "reason": "19 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038930",
+      "name": "Carlos Washington",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041561",
+      "name": "Carson Beck",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 19,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 19 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039325",
+      "name": "Carson Steele",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0028986",
+      "name": "Case Keenum",
+      "pos": "QB",
+      "games": 2,
+      "opportunities": 58,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0038576",
+      "name": "Charlie Jones",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036429",
+      "name": "Charlie Woerner",
+      "pos": "TE",
+      "games": 6,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036463",
+      "name": "Chris Blair",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0031484",
+      "name": "Chris Manhertz",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0032398",
+      "name": "Chris Moore",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039703",
+      "name": "Cody Schrader",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041069",
+      "name": "Colbie Young",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036290",
+      "name": "Cole Kmet",
+      "pos": "TE",
+      "games": 7,
+      "opportunities": 14,
+      "status": "forecast_unavailable",
+      "reason": "14 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039686",
+      "name": "Colson Yankoff",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033662",
+      "name": "Cooper Rush",
+      "pos": "QB",
+      "games": 2,
+      "opportunities": 41,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0035567",
+      "name": "Craig Reynolds",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040890",
+      "name": "Cyrus Allen",
+      "pos": "WR",
+      "games": 8,
+      "opportunities": 18,
+      "status": "forecast_unavailable",
+      "reason": "18 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040179",
+      "name": "DJ Giddens",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041436",
+      "name": "DJ Herman",
+      "pos": "RB",
+      "games": 3,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040464",
+      "name": "DJ Uiagalelei",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037258",
+      "name": "Dameon Pierce",
+      "pos": "RB",
+      "games": 3,
+      "opportunities": 48,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0038115",
+      "name": "Daniel Bellinger",
+      "pos": "TE",
+      "games": 10,
+      "opportunities": 19,
+      "status": "forecast_unavailable",
+      "reason": "19 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033854",
+      "name": "Dare Ogunbowale",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037093",
+      "name": "Dareke Young",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033589",
+      "name": "David Moore",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033885",
+      "name": "David Njoku",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 12,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 12 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039074",
+      "name": "Davis Allen",
+      "pos": "TE",
+      "games": 9,
+      "opportunities": 18,
+      "status": "forecast_unavailable",
+      "reason": "18 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036898",
+      "name": "Davis Mills",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039040",
+      "name": "De'Von Achane",
+      "pos": "RB",
+      "games": 3,
+      "opportunities": 46,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0031763",
+      "name": "DeAndre Carter",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036425",
+      "name": "DeeJay Dallas",
+      "pos": "RB",
+      "games": 8,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041132",
+      "name": "Deion Burks",
+      "pos": "WR",
+      "games": 9,
+      "opportunities": 17,
+      "status": "forecast_unavailable",
+      "reason": "17 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0032775",
+      "name": "Demarcus Robinson",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041104",
+      "name": "Demond Claiborne",
+      "pos": "RB",
+      "games": 4,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038573",
+      "name": "Derius Davis",
+      "pos": "WR",
+      "games": 5,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037487",
+      "name": "Deven Thompkins",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036331",
+      "name": "Devin Duvernay",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039792",
+      "name": "Devontez Walker",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0035631",
+      "name": "Drew Sample",
+      "pos": "TE",
+      "games": 6,
+      "opportunities": 12,
+      "status": "forecast_unavailable",
+      "reason": "12 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034798",
+      "name": "Durham Smythe",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036626",
+      "name": "Dyami Brown",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 17,
+      "status": "forecast_unavailable",
+      "reason": "17 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039407",
+      "name": "Dylan Laube",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041483",
+      "name": "Eli Stowers",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040739",
+      "name": "Elijah Arroyo",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036567",
+      "name": "Elijah Mitchell",
+      "pos": "RB",
+      "games": 3,
+      "opportunities": 31,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0036980",
+      "name": "Elijah Moore",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040876",
+      "name": "Elijah Sarratt",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033576",
+      "name": "Eric Saubert",
+      "pos": "TE",
+      "games": 5,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039814",
+      "name": "Erick All",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038397",
+      "name": "Evan Hull",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041562",
+      "name": "Fernando Mendoza",
+      "pos": "QB",
+      "games": 3,
+      "opportunities": 85,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0034981",
+      "name": "Foster Moreau",
+      "pos": "TE",
+      "games": 7,
+      "opportunities": 15,
+      "status": "forecast_unavailable",
+      "reason": "15 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039471",
+      "name": "Frank Gore Jr.",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0035289",
+      "name": "Gardner Minshew",
+      "pos": "QB",
+      "games": 2,
+      "opportunities": 54,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0040215",
+      "name": "Gavin Bartholomew",
+      "pos": "TE",
+      "games": 5,
+      "opportunities": 15,
+      "status": "forecast_unavailable",
+      "reason": "15 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037086",
+      "name": "Grant Calcaterra",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0035500",
+      "name": "Greg Dortch",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041376",
+      "name": "Gregory Desrosiers",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041368",
+      "name": "Harrison Wallace III",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039489",
+      "name": "Hayden Rucci",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037004",
+      "name": "Hunter Long",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038738",
+      "name": "Hunter Luepke",
+      "pos": "RB",
+      "games": 7,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034365",
+      "name": "Ian Thomas",
+      "pos": "TE",
+      "games": 6,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040782",
+      "name": "Isaiah Bond",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038389",
+      "name": "Israel Abanikanda",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040948",
+      "name": "J. Michael Sturdivant",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040265",
+      "name": "Ja'Seem Reed",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041116",
+      "name": "Jack Endries",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041194",
+      "name": "Jack Strand",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 17,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 17 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040194",
+      "name": "Jackson Hawes",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040390",
+      "name": "Jackson Meeks",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039365",
+      "name": "Jacob Cowing",
+      "pos": "WR",
+      "games": 5,
+      "opportunities": 13,
+      "status": "forecast_unavailable",
+      "reason": "13 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038896",
+      "name": "Jacob Saylors",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041176",
+      "name": "Jaden Bradley",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040277",
+      "name": "Jahdae Walker",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040081",
+      "name": "Jake Briningstool",
+      "pos": "TE",
+      "games": 5,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038794",
+      "name": "Jaleel McLaughlin",
+      "pos": "RB",
+      "games": 4,
+      "opportunities": 17,
+      "status": "forecast_unavailable",
+      "reason": "17 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038640",
+      "name": "Jalen Brooks",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 17,
+      "status": "forecast_unavailable",
+      "reason": "17 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039855",
+      "name": "Jalen McMillan",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036387",
+      "name": "Jalen Reagor",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040646",
+      "name": "Jalen Royals",
+      "pos": "WR",
+      "games": 8,
+      "opportunities": 15,
+      "status": "forecast_unavailable",
+      "reason": "15 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037666",
+      "name": "Jalen Tolbert",
+      "pos": "WR",
+      "games": 5,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038938",
+      "name": "Jalin Hyatt",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037282",
+      "name": "James Mitchell",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038728",
+      "name": "Jared Wayne",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 12,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 12 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037410",
+      "name": "Jashaun Corbin",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036259",
+      "name": "Jauan Jennings",
+      "pos": "WR",
+      "games": 7,
+      "opportunities": 16,
+      "status": "forecast_unavailable",
+      "reason": "16 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039405",
+      "name": "Jawhar Jordan",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040691",
+      "name": "Jaxson Dart",
+      "pos": "QB",
+      "games": 2,
+      "opportunities": 45,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0039146",
+      "name": "Jayden Reed",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040959",
+      "name": "Jaydn Ott",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040586",
+      "name": "Jaydon Blue",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040164",
+      "name": "Jaylin Lane",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037755",
+      "name": "Jelani Woods",
+      "pos": "TE",
+      "games": 5,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033955",
+      "name": "Jeremy McNichols",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 11,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 11 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037805",
+      "name": "Jeremy Ruckert",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039710",
+      "name": "Jeshaun Jones",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040218",
+      "name": "Jimmy Horn Jr.",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040981",
+      "name": "Joe Fagnano",
+      "pos": "QB",
+      "games": 2,
+      "opportunities": 45,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0039398",
+      "name": "Joe Milton III",
+      "pos": "QB",
+      "games": 2,
+      "opportunities": 69,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0036628",
+      "name": "John Bates",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033246",
+      "name": "Johnny Mundt",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039062",
+      "name": "Jonathan Mingo",
+      "pos": "WR",
+      "games": 5,
+      "opportunities": 11,
+      "status": "forecast_unavailable",
+      "reason": "11 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039344",
+      "name": "Jonathon Brooks",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 12,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 12 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033858",
+      "name": "Jonnu Smith",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040934",
+      "name": "Jordan Hudson",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040177",
+      "name": "Jordan James",
+      "pos": "RB",
+      "games": 4,
+      "opportunities": 11,
+      "status": "forecast_unavailable",
+      "reason": "11 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040172",
+      "name": "Jordan Watkins",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 17,
+      "status": "forecast_unavailable",
+      "reason": "17 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039751",
+      "name": "Jordan Whittington",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041029",
+      "name": "Jordyn Tyson",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 22,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0040887",
+      "name": "Josh Cuevas",
+      "pos": "TE",
+      "games": 7,
+      "opportunities": 19,
+      "status": "forecast_unavailable",
+      "reason": "19 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0035700",
+      "name": "Josh Jacobs",
+      "pos": "RB",
+      "games": 3,
+      "opportunities": 49,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0026300",
+      "name": "Josh Johnson",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 33,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0035249",
+      "name": "Josh Oliver",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036988",
+      "name": "Josh Palmer",
+      "pos": "WR",
+      "games": 5,
+      "opportunities": 12,
+      "status": "forecast_unavailable",
+      "reason": "12 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033949",
+      "name": "Joshua Dobbs",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036945",
+      "name": "Justin Fields",
+      "pos": "QB",
+      "games": 3,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034386",
+      "name": "Justin Watson",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037801",
+      "name": "KaVontae Turpin",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 16,
+      "status": "forecast_unavailable",
+      "reason": "16 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040205",
+      "name": "Kalel Mullings",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039589",
+      "name": "Kameron Johnson",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041096",
+      "name": "Kaytron Allen",
+      "pos": "RB",
+      "games": 5,
+      "opportunities": 16,
+      "status": "forecast_unavailable",
+      "reason": "16 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040184",
+      "name": "KeAndre Lambert-Smith",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 13,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 13 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040363",
+      "name": "Keleki Latu",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038102",
+      "name": "Kenny Pickett",
+      "pos": "QB",
+      "games": 3,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037231",
+      "name": "Kevin Austin Jr.",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034854",
+      "name": "KhaDarel Hodge",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036906",
+      "name": "Khalil Herbert",
+      "pos": "RB",
+      "games": 4,
+      "opportunities": 15,
+      "status": "forecast_unavailable",
+      "reason": "15 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034577",
+      "name": "Kyle Allen",
+      "pos": "QB",
+      "games": 4,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040014",
+      "name": "Kyle McCord",
+      "pos": "QB",
+      "games": 2,
+      "opportunities": 69,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0040131",
+      "name": "Kyle Williams",
+      "pos": "WR",
+      "games": 9,
+      "opportunities": 16,
+      "status": "forecast_unavailable",
+      "reason": "16 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036876",
+      "name": "Kylen Granson",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040075",
+      "name": "LaJohntay Wester",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040568",
+      "name": "Lan Larison",
+      "pos": "RB",
+      "games": 4,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040238",
+      "name": "LeQuint Allen Jr.",
+      "pos": "RB",
+      "games": 7,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038409",
+      "name": "Lew Nichols III",
+      "pos": "RB",
+      "games": 3,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041467",
+      "name": "Lewis Bond",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0035406",
+      "name": "Lil'Jordan Humphrey",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036887",
+      "name": "Luke Farrell",
+      "pos": "TE",
+      "games": 6,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039355",
+      "name": "Luke McCaffrey",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038547",
+      "name": "Luke Schoonmaker",
+      "pos": "TE",
+      "games": 5,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036972",
+      "name": "Mac Jones",
+      "pos": "QB",
+      "games": 3,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039920",
+      "name": "Malachi Corley",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040894",
+      "name": "Malik Benson",
+      "pos": "WR",
+      "games": 5,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0032268",
+      "name": "Marcus Mariota",
+      "pos": "QB",
+      "games": 3,
+      "opportunities": 58,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0040598",
+      "name": "Mark Redman",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041472",
+      "name": "Marlin Klein",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034272",
+      "name": "Marquez Valdes-Scantling",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0035662",
+      "name": "Marquise Brown",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034771",
+      "name": "Mason Rudolph",
+      "pos": "QB",
+      "games": 3,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040879",
+      "name": "Matthew Hibner",
+      "pos": "TE",
+      "games": 6,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041081",
+      "name": "Max Bredeson",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040494",
+      "name": "Max Brosmer",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040618",
+      "name": "Max Hurleman",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036924",
+      "name": "Michael Carter",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036252",
+      "name": "Michael Pittman",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 12,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 12 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038839",
+      "name": "Mitchell Tinsley",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033217",
+      "name": "Mo Alie-Cox",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040506",
+      "name": "Myles Price",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 19,
+      "status": "forecast_unavailable",
+      "reason": "19 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038783",
+      "name": "Nate Adkins",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041503",
+      "name": "Nate Boerkircher",
+      "pos": "TE",
+      "games": 8,
+      "opportunities": 14,
+      "status": "forecast_unavailable",
+      "reason": "14 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040547",
+      "name": "Nate Carter",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040886",
+      "name": "Nicholas Singleton",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033319",
+      "name": "Nick Mullens",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037317",
+      "name": "Nick Muse",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036182",
+      "name": "Nick Westbrook-Ikhine",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0031235",
+      "name": "Odell Beckham Jr.",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041041",
+      "name": "Oscar Delp",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033376",
+      "name": "Patrick Ricard",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039050",
+      "name": "Payne Durham",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033439",
+      "name": "Pharaoh Brown",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036271",
+      "name": "Quez Watkins",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040234",
+      "name": "Quinn Ewers",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036590",
+      "name": "Quintin Morris",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039796",
+      "name": "Rasheen Ali",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036187",
+      "name": "Reggie Gilliam",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041070",
+      "name": "Reggie Virgil",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 11,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 11 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041178",
+      "name": "Robert Henry Jr.",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033757",
+      "name": "Robert Tonyan",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037557",
+      "name": "Ronnie Rivers",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 21,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0038824",
+      "name": "Ryan Miller",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036020",
+      "name": "Salvon Ahmed",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 11,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 11 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041558",
+      "name": "Sam Roush",
+      "pos": "TE",
+      "games": 5,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038951",
+      "name": "Sean Tucker",
+      "pos": "RB",
+      "games": 3,
+      "opportunities": 15,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 15 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041579",
+      "name": "Seydou Traore",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040668",
+      "name": "Shedeur Sanders",
+      "pos": "QB",
+      "games": 3,
+      "opportunities": 44,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0036646",
+      "name": "Simi Fehoko",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 12,
+      "status": "forecast_unavailable",
+      "reason": "12 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041443",
+      "name": "Skyler Bell",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038090",
+      "name": "Skyy Moore",
+      "pos": "WR",
+      "games": 5,
+      "opportunities": 14,
+      "status": "forecast_unavailable",
+      "reason": "14 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0032385",
+      "name": "Sterling Shepard",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039107",
+      "name": "Stetson Bennett",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040208",
+      "name": "Tahj Brooks",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034613",
+      "name": "Tanner Hudson",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041084",
+      "name": "Tanner Koziol",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038400",
+      "name": "Tanner McKee",
+      "pos": "QB",
+      "games": 3,
+      "opportunities": 120,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0037524",
+      "name": "Tay Martin",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037277",
+      "name": "Teagan Quitoriano",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040737",
+      "name": "Terrance Ferguson",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 12,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 12 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039847",
+      "name": "Theo Johnson",
+      "pos": "TE",
+      "games": 6,
+      "opportunities": 13,
+      "status": "forecast_unavailable",
+      "reason": "13 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040311",
+      "name": "Theo Wease Jr.",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040225",
+      "name": "Thomas Fidone II",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033375",
+      "name": "Tim Patrick",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 7,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 7 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038476",
+      "name": "Tommy DeVito",
+      "pos": "QB",
+      "games": 3,
+      "opportunities": 37,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0040648",
+      "name": "Tory Horton",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 19,
+      "status": "forecast_unavailable",
+      "reason": "19 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0035594",
+      "name": "Travis Homer",
+      "pos": "RB",
+      "games": 4,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039518",
+      "name": "Treyton Welch",
+      "pos": "TE",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039868",
+      "name": "Troy Franklin",
+      "pos": "WR",
+      "games": 9,
+      "opportunities": 18,
+      "status": "forecast_unavailable",
+      "reason": "18 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036212",
+      "name": "Tua Tagovailoa",
+      "pos": "QB",
+      "games": 1,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036849",
+      "name": "Tutu Atwell",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 15,
+      "status": "forecast_unavailable",
+      "reason": "15 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0036630",
+      "name": "Tylan Wallace",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 5,
+      "status": "forecast_unavailable",
+      "reason": "5 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037085",
+      "name": "Tyler Badie",
+      "pos": "RB",
+      "games": 5,
+      "opportunities": 13,
+      "status": "forecast_unavailable",
+      "reason": "13 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0034270",
+      "name": "Tyler Conklin",
+      "pos": "TE",
+      "games": 4,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038104",
+      "name": "Tyquan Thornton",
+      "pos": "WR",
+      "games": 4,
+      "opportunities": 15,
+      "status": "forecast_unavailable",
+      "reason": "15 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038679",
+      "name": "Tyrell Shavers",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 2,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 2 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0028118",
+      "name": "Tyrod Taylor",
+      "pos": "QB",
+      "games": 2,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038416",
+      "name": "Tyson Bagent",
+      "pos": "QB",
+      "games": 3,
+      "opportunities": 71,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0036415",
+      "name": "Van Jefferson",
+      "pos": "WR",
+      "games": 3,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0037745",
+      "name": "Velus Jones Jr.",
+      "pos": "RB",
+      "games": 2,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041524",
+      "name": "Will Kacmarek",
+      "pos": "TE",
+      "games": 7,
+      "opportunities": 10,
+      "status": "forecast_unavailable",
+      "reason": "10 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038394",
+      "name": "Will Mallory",
+      "pos": "TE",
+      "games": 2,
+      "opportunities": 9,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 9 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038496",
+      "name": "Xavier Gipson",
+      "pos": "WR",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039342",
+      "name": "Xavier Legette",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 6,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 6 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0040522",
+      "name": "Xavier Restrepo",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 4 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038359",
+      "name": "Xavier Smith",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 3,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 3 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0039165",
+      "name": "Zach Charbonnet",
+      "pos": "RB",
+      "games": 3,
+      "opportunities": 48,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4"
+    },
+    {
+      "id": "00-0030061",
+      "name": "Zach Ertz",
+      "pos": "TE",
+      "games": 3,
+      "opportunities": 8,
+      "status": "forecast_unavailable",
+      "reason": "3 recorded games; minimum 4; 8 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041044",
+      "name": "Zachariah Branch",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 13,
+      "status": "forecast_unavailable",
+      "reason": "13 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0038040",
+      "name": "Zamir White",
+      "pos": "RB",
+      "games": 1,
+      "opportunities": 1,
+      "status": "forecast_unavailable",
+      "reason": "1 recorded games; minimum 4; 1 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0041051",
+      "name": "Zavion Thomas",
+      "pos": "WR",
+      "games": 6,
+      "opportunities": 15,
+      "status": "forecast_unavailable",
+      "reason": "15 opportunities; minimum 20"
+    },
+    {
+      "id": "00-0033891",
+      "name": "Zay Jones",
+      "pos": "WR",
+      "games": 2,
+      "opportunities": 4,
+      "status": "forecast_unavailable",
+      "reason": "2 recorded games; minimum 4; 4 opportunities; minimum 20"
+    }
+  ]
+}

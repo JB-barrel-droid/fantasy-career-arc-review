@@ -1,0 +1,14 @@
+{
+  "schema":"arc-history-anchor/1",
+  "reason":"Investigate compounded rate/participation regression and whether individual observed production history is excessively diluted in distinct-player outcome mixtures. No named-player target, price floor, rank override or bookmaker input.",
+  "origins":[2017,2018,2019,2020,2021,2022,2023,2024],
+  "forecastOrigins":[2025,2026],
+  "historyWeights":[0.5,0.3,0.15,0.05],
+  "anchor":"Weighted observed current partial-season pace and preceding three normalized full-season totals; renormalize weights across observed seasons. P/G/R remain paired season totals. This is a baseline, not an assumed full future role.",
+  "features":"Fixed BASE+SKILL inputs plus paired P/G/R anchor, normalized current games and three prior season participation indicators. Canonical ID history only; no player dummy or future role.",
+  "candidates":["levelRidge","anchorRidge","anchorBoost","anchorEqual"],
+  "ridge":50,
+  "boosting":{"max_iter":150,"max_leaf_nodes":7,"l2_regularization":10,"random_state":20261202},
+  "timing":"Train only origin+1 < forecast origin, including all low/zero next-season outcomes. Forecast 2025-origin/2026-outcome stays unscored because complete 2026 outcomes are unavailable.",
+  "decision":"Compare all candidates against current evidence release and own-history persistence, including overall/elite/established/intermittent points and games errors. Any activation must rebuild paired distributions and all scoring formats. Reused-year research is provisional and cannot retroactively pass older gates."
+}

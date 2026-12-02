@@ -1,0 +1,8 @@
+{
+ "schema":"arc-player-evidence/1","asOf":"2026-11-30","policy":"Sourced facts and model limitations; no inferred medical recovery probability or numeric injury penalty.",
+ "players":{
+  "Lamar Jackson":{"flag":"Medical absence needs a separate model","knownAt":"2026-11-01","facts":"The Ravens reported a right-thumb injury, planned surgery and injured-reserve placement. The scoring model observes missed games, not this diagnosis or its recovery path.","source":"https://www.baltimoreravens.com/news/lamar-jackson-thumb-injured-ravens-bills-2026","issue":"injury-versus-job-loss","effectStatus":"not_fitted"},
+  "Jalen Hurts":{"flag":"Medical absence needs a separate model","knownAt":"2026-10-19","facts":"The Eagles reported deep vein thrombosis and bilateral pulmonary emboli, anticoagulation treatment and no contact football during treatment. Their statement anticipated recovery; ARC does not estimate a clearance date or individual recovery probability.","source":"https://www.philadelphiaeagles.com/news/eagles-and-jalen-hurts-agent-nicole-lynn-provide-an-update-on-qb-jalen-hurts?mm-view=app","issue":"injury-versus-job-loss","effectStatus":"not_fitted"},
+  "Deshaun Watson":{"flag":"Missing-history sensitivity","knownAt":"2026-11-30","facts":"The legacy ARC-1 cohort contains 40 missing-prior-year records, including 19 from the dataset's first year. Repaired-history experiments distinguish dataset boundaries, NFL entry and absent prior-season records.","issue":"missing-history-reasons","effectStatus":"see_model_registry"}
+ }
+}

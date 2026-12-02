@@ -1,0 +1,419 @@
+{
+  "schema": "arc-ddf-redteam/1",
+  "run": "redteam-1864ba85e11f84b8",
+  "settings": {
+    "teams": 12,
+    "slots": {
+      "QB": 1,
+      "RB": 2,
+      "WR": 2,
+      "TE": 1
+    },
+    "flex": 1,
+    "superflex": 0,
+    "bench_per_team": 7
+  },
+  "pool": {
+    "players": 352,
+    "rookies": 80,
+    "policy": "balanced"
+  },
+  "focused": [
+    {
+      "key": "00-0034857:2026:partial",
+      "name": "Josh Allen",
+      "pointsBefore": 331.001694759539,
+      "pointsActive": 237.0396302528904,
+      "previousHeadline": 38.43451496423096,
+      "priceOfActiveMeanPoints": 13.898046187479181,
+      "outcomeMean": 9.240037388647313,
+      "median": 4.195480122094692,
+      "p10": 0,
+      "p90": 35.389160715308776,
+      "above100Frequency": 0,
+      "above100MonteCarloSE": 0,
+      "meanMonteCarloSE": 0.40335115781127906,
+      "withoutRookies": 10.623883791094247
+    },
+    {
+      "key": "00-0038543:2026:partial",
+      "name": "Jaxon Smith-Njigba",
+      "pointsBefore": 381.1897680483812,
+      "pointsActive": 232.309625,
+      "previousHeadline": 108.81064255811188,
+      "priceOfActiveMeanPoints": 58.06549385568716,
+      "outcomeMean": 35.99026658108434,
+      "median": 35.76680588616099,
+      "p10": 9.859929045166663,
+      "p90": 60.102674813255334,
+      "above100Frequency": 0,
+      "above100MonteCarloSE": 0,
+      "meanMonteCarloSE": 0.5987278353440652,
+      "withoutRookies": 36.46944282676499
+    },
+    {
+      "key": "00-0039075:2026:partial",
+      "name": "Puka Nacua",
+      "pointsBefore": 352.4128920255279,
+      "pointsActive": 202.236875,
+      "previousHeadline": 97.22311060844049,
+      "priceOfActiveMeanPoints": 47.712563193115464,
+      "outcomeMean": 29.213181261045193,
+      "median": 28.81374534962531,
+      "p10": 2.3289673092777283,
+      "p90": 53.8070339653986,
+      "above100Frequency": 0,
+      "above100MonteCarloSE": 0,
+      "meanMonteCarloSE": 0.6175295148071157,
+      "withoutRookies": 30.016987845796937
+    },
+    {
+      "key": "00-0038542:2026:partial",
+      "name": "Bijan Robinson",
+      "pointsBefore": 239.61043961239443,
+      "pointsActive": 239.61043961239443,
+      "previousHeadline": 52.54469439562309,
+      "priceOfActiveMeanPoints": 63.191431209632626,
+      "outcomeMean": 38.26950001552457,
+      "median": 35.566800062346935,
+      "p10": 5.228595434961171,
+      "p90": 63.24963424434732,
+      "above100Frequency": 0,
+      "above100MonteCarloSE": 0,
+      "meanMonteCarloSE": 0.616940861481531,
+      "withoutRookies": 38.743949457452146
+    },
+    {
+      "key": "00-0037744:2026:partial",
+      "name": "Trey McBride",
+      "pointsBefore": 240.5179350154859,
+      "pointsActive": 240.51793501548588,
+      "previousHeadline": 44.037449966026834,
+      "priceOfActiveMeanPoints": 54.11951796683668,
+      "outcomeMean": 29.562353485018996,
+      "median": 35.146915614891526,
+      "p10": 1.2225091799759842,
+      "p90": 51.44892783215765,
+      "above100Frequency": 0,
+      "above100MonteCarloSE": 0,
+      "meanMonteCarloSE": 0.6153576607426262,
+      "withoutRookies": 28.92262112340937
+    }
+  ],
+  "simulation": {
+    "sampleRelease": "redteam-1864ba85e11f84b8",
+    "draftBudget": {
+      "perRoster": 200,
+      "teams": 12,
+      "total": 2400,
+      "pie": 2352,
+      "factor": 1.0204081632653061,
+      "formula": "player DDF / total DDF pie * (200 * teams)",
+      "currency": "USD"
+    },
+    "version": "arc-joint-ddf/6",
+    "seed": 2027,
+    "iterations": 1024,
+    "scoring": "ppr",
+    "playerCount": 352,
+    "setting": {
+      "teams": 12,
+      "slots": {
+        "QB": 1,
+        "RB": 2,
+        "WR": 2,
+        "TE": 1
+      },
+      "flex": 1,
+      "superflex": 0,
+      "bench_per_team": 7
+    },
+    "scenarios": {
+      "rookie2027:Jeremiah Smith": "1–32",
+      "rookie2027:Charlie Becker": "1–32",
+      "rookie2027:Drew Mestemaker": "1–32",
+      "rookie2027:CJ Carr": "1–32",
+      "rookie2027:Cam Coleman": "1–32",
+      "rookie2027:Nick Marsh": "1–32",
+      "rookie2027:Arch Manning": "1–32",
+      "rookie2027:Jadan Baugh": "1–32",
+      "rookie2027:Dante Moore": "1–32",
+      "rookie2027:Trey’Dez Green": "1–32",
+      "rookie2027:Jamari Johnson": "1–32",
+      "rookie2027:Trinidad Chambliss": "1–32",
+      "rookie2027:Jackson Harris": "33–64",
+      "rookie2027:Darian Mensah": "33–64",
+      "rookie2027:Austin Simmons": "33–64",
+      "rookie2027:KJ Duff": "33–64",
+      "rookie2027:Reed Harris": "33–64",
+      "rookie2027:Luke Reynolds": "33–64",
+      "rookie2027:Ryan Coleman-Williams": "33–64",
+      "rookie2027:LaNorris Sellers": "33–64",
+      "rookie2027:Kewan Lacy": "33–64",
+      "rookie2027:Ahmad Hardy": "33–64",
+      "rookie2027:Julian Sayin": "65–100",
+      "rookie2027:Drake Lindsey": "65–100",
+      "rookie2027:Deuce Alexander": "65–100",
+      "rookie2027:Ryan Wingo": "65–100",
+      "rookie2027:Wyatt Young": "65–100",
+      "rookie2027:Mario Craver": "65–100",
+      "rookie2027:Terrance Carter Jr.": "65–100",
+      "rookie2027:LJ Martin": "101+",
+      "rookie2027:Wayshawn Parker": "101+",
+      "rookie2027:Jayden Maiava": "101+",
+      "rookie2027:Isaac Brown": "101+",
+      "rookie2027:Raleek Brown": "101+",
+      "rookie2027:Chris Marshall": "101+",
+      "rookie2027:Nate Frazier": "101+",
+      "rookie2027:Jordan Faison": "101+",
+      "rookie2027:DJ Vonnahme": "101+",
+      "rookie2027:Justice Haynes": "101+",
+      "rookie2027:Gunner Stockton": "101+",
+      "rookie2027:Amare Thomas": "101+",
+      "rookie2027:Junior Sherrill": "101+",
+      "rookie2027:Antwan Raymond": "101+",
+      "rookie2027:Bryant Wesco Jr.": "101+",
+      "rookie2027:Tre Richardson": "101+",
+      "rookie2027:Omarion Miller": "101+",
+      "rookie2027:Sam Leavitt": "101+",
+      "rookie2027:Cam Cook": "101+",
+      "rookie2027:Mark Fletcher Jr.": "101+",
+      "rookie2027:Rocky Beers": "101+",
+      "rookie2027:Dylan Riley": "101+",
+      "rookie2027:Isaiah Sategna III": "101+",
+      "rookie2027:Benjamin Brahmer": "101+",
+      "rookie2027:Wayne Knight": "101+",
+      "rookie2027:Duce Robinson": "101+",
+      "rookie2027:Griffin Wilde": "101+",
+      "rookie2027:Anthony Evans III": "101+",
+      "rookie2027:Brendan Sorsby": "101+",
+      "rookie2027:DeSean Bishop": "101+",
+      "rookie2027:CJ Bailey": "101+",
+      "rookie2027:Jamal Roberts": "101+",
+      "rookie2027:Peter Clarke": "101+",
+      "rookie2027:Cooper Barkate": "101+",
+      "rookie2027:Mike Matthews": "101+",
+      "rookie2027:Demond Williams Jr.": "101+",
+      "rookie2027:Que'Sean Brown": "101+",
+      "rookie2027:Chase Sowell": "101+",
+      "rookie2027:Keyjuan Brown": "101+",
+      "rookie2027:Chris Dawn Jr.": "101+",
+      "rookie2027:DeAndre Moore Jr.": "101+",
+      "rookie2027:King Miller": "101+",
+      "rookie2027:Darius Taylor": "101+",
+      "rookie2027:Hollywood Smothers": "101+",
+      "rookie2027:Jai'Den Thomas": "101+",
+      "rookie2027:T.J. Moore": "101+",
+      "rookie2027:Jalen Buckley": "101+",
+      "rookie2027:Quintrevion Wisner": "101+",
+      "rookie2027:Josh Hoover": "101+",
+      "rookie2027:Cam Edwards": "101+",
+      "rookie2027:DJ Lagway": "101+"
+    },
+    "units": "DDF model-value scale; source draws are season points / 17, not active-game PPG.",
+    "randomStreams": "Per-player keyed streams preserve every other player’s draws when the pool changes.",
+    "drawMethod": "Independent empirical outcome draw for every player, with replacement; supplied nonnegative sample weights apply, otherwise uniform. Rerun the full DDF engine and its waiver levels for each joint draw.",
+    "weightedPlayers": 272,
+    "probabilityDefinition": "Fraction of simulated DDF values greater than 1e-9. Not a calibrated individual probability.",
+    "rookiePooling": "Rookies with identical position, draft scenario and samples share pooled estimates. Outcomes are drawn independently. Monte Carlo SE uses per-trial group averages, preserving within-trial covariance.",
+    "monteCarloError": "Reported standard errors describe finite simulation noise only; they exclude model, sampling and data uncertainty.",
+    "limitations": [
+      "Independent draws omit shared team/QB/role correlations and mutually exclusive roster outcomes.",
+      "Historical comparison marginals have not been calibrated as individual player probability distributions.",
+      "Values depend on the incomplete forecast pool and selected roster/scoring assumptions.",
+      "Model values are not future trade-chart market prices."
+    ],
+    "engine": "DDF projection pipeline, expected-starts mode; ARC paired-exposure extension; scoring and recorded games drawn together; availability applied once.",
+    "valuation": {
+      "version": "arc-ddf-paired-exposure/3",
+      "source": {
+        "repository": "datadrivenfootball/fantasy-tools",
+        "commit": "185a7d5eede184e7a6eb3780693207e2cb4659f1",
+        "path": "app/trade-value-chart/assets/lineup-parameters.json",
+        "gitBlob": "78b7a84120935aecb2ce986f434e5add57f61989",
+        "sha256": "257152367b7ed1c7e328b4a8c912fa6bbbdd1bfe87aa84369b69a1d903039386",
+        "engineGitBlob": "96e59c49ed500d792394c2a980040755ae13ec79"
+      },
+      "lineup": {
+        "objective": "season",
+        "injury_history": "recent",
+        "league_weeks": {
+          "regular_season_end": 14,
+          "playoff_weeks": [
+            15,
+            17
+          ]
+        },
+        "content_week": 0,
+        "projection_confidence": 1,
+        "window": [
+          1,
+          17
+        ],
+        "bye": 0.058823529411764705,
+        "horizon_weeks": 8.5,
+        "positions": {
+          "QB": {
+            "m": 0.1176703516947085,
+            "sigma_rel": 0.1544820720183367,
+            "sigma_floor": 0.8605489527040282
+          },
+          "RB": {
+            "m": 0.14426192675379015,
+            "sigma_rel": 0.36029975819558496,
+            "sigma_floor": 0.8687254665867311
+          },
+          "WR": {
+            "m": 0.10676195477212269,
+            "sigma_rel": 0.2193694256379934,
+            "sigma_floor": 0.8206913640643481
+          },
+          "TE": {
+            "m": 0.15103702474903405,
+            "sigma_rel": 0.21515289151105188,
+            "sigma_floor": 0.7194072212592811
+          }
+        }
+      },
+      "assumptions": {
+        "window": "Full 17-week fantasy season; content_week=0, regular season through week 14, playoffs weeks 15–17.",
+        "byes": "Schedule-neutral planning assumption: one bye per team in the fantasy window, 1/17. No 2026 team bye assignments reused.",
+        "parameters": "DDF projection-spread parameters remain pinned. Original positional injury hazards are retained for reference; ARC contribution availability and starter vacancies use paired player participation. DDF bench-seat usage heuristics remain unchanged.",
+        "units": "Native = normalized season points / paired recorded games. Player calendar availability = (1-bye) * paired games / 17. Their product times 17 equals (1-bye) * the original season points. Each historical draw pairs scoring and games from the same outcome. Positional injury hazards are not multiplied again. Starter vacancy probability is calculated from the current allocation’s player availability. This is an explicit ARC extension of DDF expected starts, not an unchanged upstream projection convention.",
+        "value": "Single ARC projection source; not the published trade-chart blend or a future market-price forecast."
+      },
+      "method": "expected-starts",
+      "benchShare": "Computed within every joint draw; not fixed at 15%."
+    }
+  },
+  "historicalBenchmark": {
+    "definition": "Current DDF convention applied retrospectively to realized, normalized NFL season scoring and participation in the complete recorded-player pool. This is NOT observed auction prices or prospective probability validation.",
+    "seasons": [
+      {
+        "season": 2009,
+        "players": 489,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2010,
+        "players": 504,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2011,
+        "players": 510,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2012,
+        "players": 518,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2013,
+        "players": 514,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2014,
+        "players": 521,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2015,
+        "players": 535,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2016,
+        "players": 544,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2017,
+        "players": 532,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2018,
+        "players": 552,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2019,
+        "players": 551,
+        "over100": [
+          {
+            "id": "00-0033280",
+            "pos": "RB",
+            "draftValue": 104.22633378555913
+          }
+        ],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2020,
+        "players": 580,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2021,
+        "players": 598,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2022,
+        "players": 578,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2023,
+        "players": 548,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2024,
+        "players": 560,
+        "over100": [],
+        "top12WrOver100": 0
+      },
+      {
+        "season": 2025,
+        "players": 573,
+        "over100": [],
+        "top12WrOver100": 0
+      }
+    ],
+    "playerSeasons": 9207,
+    "over100PlayerSeasons": 1,
+    "top12WrCases": 204,
+    "top12WrOver100": 0
+  },
+  "sources": {
+    "dist/redteam-draft-values.json": "149fae7d79d3e9b003c029f2df4ccc06f0889c1a966d63415346e966adcc6d60",
+    "dist/redteam-outcome-samples.json": "e57699bf2e5763525162652e3f0725dce3de748d19d04ce564677964b5f76e01",
+    "dist/outcomes.json": "00fda148d620d0e5321e30b0490c38d4b9c3d427b7916abb7ccfaa88584fb396",
+    "dist/landing-spots.json": "a71ac0f0697a85872a7bd17de42f73c90dbe969421f0b1ecf5afb4d7f3e58b45",
+    "dist/ddf-simulation.js": "74b8d1f8bae3518d3731975e32ecf83ecf6a9eb035999539268e8b41d06858a3",
+    "dist/ddf-forecast.js": "599ccecc60801b33e7810df62684c66ac8bea14af4c4f7bfd6400380d14358dc",
+    "dist/ddf-pricing.js": "292298458b0f9095ce5b980c75488c5946c8c9bf1de5fc8e136eb282f53c6ce3",
+    "dist/ddf-pricing-config.js": "1787628a95e215580c74423b2df2fe715eb4425e1ed0bcb32b10f7055b78ba96",
+    "dist/arc-ddf-engine.js": "0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d",
+    "dist/ddf-participation.json": "a73bca1d0b7dc5292b9d6a8da169f9de33a54ad57c799ce070e2e92b17c66ab7",
+    "research_pipeline/redteam_ddf.cjs": "fa03e937c79ffe885e24cd801894a049134c0c2b752db53ba0e8fb0cff67b19b"
+  }
+}

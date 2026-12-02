@@ -1,0 +1,81 @@
+"""Joint empirical leaf distributions with distinct career scoring channels."""
+from pathlib import Path
+import json,hashlib
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import ExtraTreesRegressor
+from sklearn.impute import SimpleImputer
+R=Path(__file__).resolve().parents[1];D=R/'dist';H=R/'research_pipeline'
+read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+CHANNELS=['passing','rushing','air','short','finish','misc']
+BASE=['ppg','prevPPG','priorObserved','age','experience','availability','historyPPG','productionTrend','historySeasons']
+SKILL=['passing','rushing','air','short','finish','misc','attemptsRate','carriesRate','targetsRate','passYpa','passEpa','rushYpc','rushEpa','catchRate','targetDepth','yacPerCatch','primary','secondary','secondaryFraction','primaryTrend','secondaryTrend','previousPrimary','previousSecondary','agePrimary','ageSecondary','historyPrimary','historySecondary','componentHistoryObserved']
+def crps(v,w,y):
+ order=np.argsort(v,kind='stable');v=v[order];w=w[order];cum=np.cumsum(w)-w;prefix=np.cumsum(w*v)-w*v
+ return float(np.sum(w*np.abs(v-y))-np.sum(w*(v*cum-prefix)))
+def quant(v,w,q):
+ ix=np.argsort(v,kind='stable');v=v[ix];w=w[ix];return float(v[min(np.searchsorted(np.cumsum(w),q),len(v)-1)])
+def channel_pair(p,pos):
+ if pos=='QB':return p['passing'],p['rushing']
+ if pos=='RB':return p['rushing'],p['air']+p['short']+p['finish']
+ return p['air'],p['short']
+def load_data():
+ manifest=read(H/'skill-input-manifest.json');profiles=read(D/'profiles.json');outcomes=read(D/'outcomes.json');aggregate={};full={};parity=[]
+ files=[*manifest['sources'],{'file':'weekly_2008.csv','path':'.cache/weekly_2008.csv','sha256':sha(R/'.cache/weekly_2008.csv')}]
+ for s in sorted(files,key=lambda s:s['file']):
+  path=R/s['path'];assert sha(path)==s['sha256'],path
+  df=pd.read_csv(path,low_memory=False);df=df[df.season_type=='REG'].copy();df=df[(df.attempts.fillna(0)+df.carries.fillna(0)+df.targets.fillna(0)+df.receptions.fillna(0))>0];df=df[df.position.isin(['QB','RB','WR','TE'])]
+  # Keep current origin strictly at the retained Week 11 boundary.
+  year=int(s['file'][7:11]);df=df[df.week<=11] if year==2026 else df
+  for c in ['passing_yards','passing_tds','passing_interceptions','passing_2pt_conversions','sack_fumbles_lost','rushing_yards','rushing_tds','rushing_2pt_conversions','rushing_fumbles_lost','receiving_yards','receiving_yards_after_catch','receiving_tds','receiving_2pt_conversions','receiving_fumbles_lost','receptions','attempts','carries','targets','passing_epa','rushing_epa','receiving_air_yards']:
+   if c not in df:raise ValueError('Missing component field: '+c)
+   df[c]=df[c].fillna(0)
+  df['passing']=df.passing_yards*.04+df.passing_tds*4-df.passing_interceptions*2+df.passing_2pt_conversions*2-df.sack_fumbles_lost*2
+  df['rushing']=df.rushing_yards*.1+df.rushing_tds*6+df.rushing_2pt_conversions*2-df.rushing_fumbles_lost*2
+  df['air']=(df.receiving_yards-df.receiving_yards_after_catch)*.1
+  df['short']=df.receiving_yards_after_catch*.1+df.receptions
+  df['finish']=df.receiving_tds*6+df.receiving_2pt_conversions*2-df.receiving_fumbles_lost*2
+  df['misc']=df.fantasy_points_ppr-df[['passing','rushing','air','short','finish']].sum(axis=1)
+  assert np.allclose(df[CHANNELS].sum(axis=1),df.fantasy_points_ppr,atol=1e-8)
+  columns=CHANNELS+['fantasy_points_ppr','receptions','attempts','carries','targets','passing_yards','passing_epa','rushing_yards','rushing_epa','receiving_air_yards','receiving_yards_after_catch']
+  for mode,rows in [('partial',df[df.week<=11]),('full',df)]:
+   if year==2026 and mode=='full':continue
+   sums=rows.groupby('player_id')[columns].sum();games=rows.groupby('player_id').game_id.nunique();pos=rows.groupby('player_id').position.agg(lambda a:a.mode().iloc[0])
+   for pid,row in sums.iterrows():
+    g=int(games[pid]);p={c:float(row[c])/g for c in CHANNELS};p.update(id=pid,season=year,pos=pos[pid],games=g,points=float(row.fantasy_points_ppr),receptions=float(row.receptions),ppg=float(row.fantasy_points_ppr)/g)
+    for f,c in [('attemptsRate','attempts'),('carriesRate','carries'),('targetsRate','targets')]:p[f]=float(row[c])/g
+    for f,n,d in [('passYpa','passing_yards','attempts'),('passEpa','passing_epa','attempts'),('rushYpc','rushing_yards','carries'),('rushEpa','rushing_epa','carries'),('catchRate','receptions','targets'),('targetDepth','receiving_air_yards','targets'),('yacPerCatch','receiving_yards_after_catch','receptions')]:p[f]=float(row[n]/row[d]) if row[d]>0 else None
+    a,b=channel_pair(p,p['pos']);p['primary']=max(a,b);p['secondary']=min(a,b);p['secondaryFraction']=max(0,min(a,b))/max(1,max(a,b));p['firstChannel']=a;p['secondChannel']=b
+    aggregate[pid,year,mode]=p
+    if mode=='full':full[pid,year]=p
+ for o in outcomes:
+  actual=full.get((o['id'],o['season']));assert actual is not None,(o['id'],o['season'])
+  assert abs(actual['points']-o['total'])<1e-5,(o,actual['points'])
+ for p in profiles:
+  a=aggregate[p['id'],p['season'],p['mode']];delta=abs(a['ppg']-p['ppg']);parity.append(delta);assert delta<1e-4,(p['id'],p['season'],delta)
+ ps=[]
+ for original in profiles:
+  if original['mode']!='partial':continue
+  p=original.copy();a=aggregate[p['id'],p['season'],'partial'];p.update({k:a[k] for k in CHANNELS+SKILL if k in a});prior=full.get((p['id'],p['season']-1));history=[full[p['id'],y] for y in range(p['season']-3,p['season']) if (p['id'],y) in full]
+  p['prevPPG']=prior['ppg'] if prior else None;p['priorObserved']=int(prior is not None);p['historyPPG']=float(np.mean([a['ppg'] for a in history])) if history else None;p['productionTrend']=p['ppg']-p['prevPPG'] if prior else None;p['historySeasons']=len(history)
+  p['componentHistoryObserved']=int(prior is not None)
+  for f in ['Primary','Secondary']:
+   channel=f.lower();p['previous'+f]=prior[channel] if prior else None;p[channel+'Trend']=p[channel]-prior[channel] if prior else None;p['history'+f]=float(np.mean([h[channel] for h in history])) if history else None;p['age'+f]=(p['age']-27)*p[channel]
+  p['channels']={k:a[k] for k in CHANNELS};ps.append(p)
+ return ps,full,{'rows':len(ps),'rawFiles':len(files),'maxPpgParityError':max(parity),'outcomesChecked':len(outcomes),'week11CurrentRows':sum(p['season']==2026 for p in ps),'sourceFiles':files}
+def outcome(p,full):
+ year=p['season']+1;o=full.get((p['id'],year));scale=17/(17 if year>=2021 else 16)
+ if o is None:return {'points':0.,'games':0.,'receptions':0.,'components':[0.]*len(CHANNELS),'rates':[0.]*len(CHANNELS)}
+ return {'points':o['points']*scale,'games':min(17,o['games']*scale),'receptions':o['receptions']*scale,'components':[o[c]*o['games']*scale for c in CHANNELS],'rates':[o[c] for c in CHANNELS]}
+def forest_distributions(train,subjects,full,kind,cfg):
+ features=BASE+(SKILL if kind.startswith('skill_') else []);leaf=int(kind.split('leaf')[1]);x=np.array([[p.get(f) if p.get(f) is not None else np.nan for f in features] for p in train]);z=np.array([[p.get(f) if p.get(f) is not None else np.nan for f in features] for p in subjects]);im=SimpleImputer(strategy='median',keep_empty_features=True);x=im.fit_transform(x);z=im.transform(z);oo=[outcome(p,full) for p in train];Y=np.array([[o['points'],o['games'],*o['components']] if kind.startswith('skill_') else [o['points'],o['games']] for o in oo]);Y=Y/np.maximum(Y.std(axis=0),1)
+ model=ExtraTreesRegressor(n_estimators=cfg['forest']['trees'],min_samples_leaf=leaf,max_features=cfg['forest']['max_features'],random_state=cfg['forest']['seed'],n_jobs=1).fit(x,Y);leaves=model.apply(x);dest=model.apply(z);weights=np.zeros((len(subjects),len(train)))
+ for t in range(leaves.shape[1]):
+  for leafid in np.unique(dest[:,t]):
+   ix=np.flatnonzero(leaves[:,t]==leafid);js=np.flatnonzero(dest[:,t]==leafid);weights[np.ix_(js,ix)]+=1/(len(ix)*leaves.shape[1])
+ for j,p in enumerate(subjects):
+  weights[j,np.array([a['id']==p['id'] for a in train])]=0
+  if weights[j].sum()==0:raise ValueError('No distinct-player support')
+  weights[j]/=weights[j].sum()
+ return oo,weights,dict(zip(features,model.feature_importances_.tolist()))

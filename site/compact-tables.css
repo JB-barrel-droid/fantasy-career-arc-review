@@ -1,0 +1,37 @@
+/* Compact is a display preference; the forecasts and sort order are shared. */
+.arc-view-switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0}
+.arc-view-switch button{background:#fff;color:var(--action);border:1px solid #80908b}
+.arc-view-switch button[aria-pressed=true]{background:var(--action);color:#fff;border-color:var(--action)}
+.arc-view-switch span,.pb-view-switch span{font-size:14px;color:#4b6058}
+.pb-compact-meta,.compact-team{display:none}
+#projection-board.pb-compact #pbTable{min-width:560px;width:100%;font-size:14px}
+#projection-board.pb-compact #pbTable :is(th,td){padding:0 12px!important;white-space:nowrap!important;vertical-align:middle}
+#projection-board.pb-compact #pbTable :is(th,td):is(:nth-child(2),:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(10),:nth-child(11),:nth-child(12)){display:none!important}
+#projection-board.pb-compact #pbTable :is(th,td):nth-child(3){display:table-cell!important}
+#projection-board.pb-compact #pbTable :is(th,td):first-child{min-width:240px!important;max-width:none!important;width:auto}
+#projection-board.pb-compact #pbTable .pb-player{display:inline-block;max-width:none;min-height:44px;font-size:14px!important;line-height:44px;white-space:nowrap;overflow-wrap:normal}
+#projection-board.pb-compact #pbTable .pb-compact-meta{display:inline;font-size:14px;color:#4b6058;font-weight:400}
+#projection-board.pb-compact #pbTable :is(.pb-team,small,.sort-status){display:none!important}
+#projection-board.pb-compact #pbTable .column-sort{min-height:44px!important;white-space:nowrap;line-height:1.4}
+#projection-board.pb-compact #pbTable #projectedDdfHeading{min-width:130px}
+#board.draft-compact #draftTable{font-size:14px;min-width:740px}
+#board.draft-compact #draftTable :is(th,td){padding:0 10px;white-space:nowrap;max-width:none;vertical-align:middle}
+#board.draft-compact #draftTable :is([data-col="projectedPick"],[data-col="games"],[data-col="medianDraftValue"],[data-col="draftValueP10"],[data-col="draftValueP90"],[data-col="above100Frequency"],[data-col="signal"]){display:none}
+#board.draft-compact #draftTable small{display:none}
+#board.draft-compact #draftTable .compact-team{display:inline;color:#4b6058}
+#board.draft-compact #draftTable .player{font-size:14px;line-height:44px;white-space:nowrap}
+#board.draft-compact #draftTable .value{font-size:16px}
+#board.draft-compact #draftTable thead button{white-space:nowrap;min-height:44px}
+.draft-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.draft-cards article{padding:18px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.draft-cards p{font-size:14px;margin:6px 0 16px;color:#4b6058}
+.draft-cards dl{display:flex;gap:24px;margin:0;flex-wrap:wrap}
+.draft-cards dt{font-size:14px}
+.draft-cards dd{font-size:22px;font-weight:600;margin:0;color:var(--action)}
+#cardSortLabel{max-width:320px;margin:12px 0}
+@media(max-width:700px){.arc-view-switch span{flex-basis:100%}#projection-board.pb-compact #pbTable :is(th,td){padding-inline:10px!important}.pb-view-switch{flex-wrap:wrap}}
+
+.draft-compact [data-col="modelLow"],.draft-compact [data-col="modelHigh"],.draft-compact [data-col="outcomeMeanDraftValue"]{display:none}
+
+/* Research detail tables wrap within a player panel, including mobile. */
+.playing-record table,.snap-role table{min-width:0!important;width:100%;table-layout:fixed}.playing-record th,.playing-record td,.snap-role th,.snap-role td{white-space:normal!important;overflow-wrap:anywhere;text-align:left!important;width:auto!important;position:static!important;font-size:.875rem;line-height:1.4;padding:8px!important}.snap-role dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.snap-role dt{font-weight:600}.snap-role dd{margin:4px 0 0}

@@ -1,0 +1,2155 @@
+{
+  "schema": "arc-ddf-valuation/16",
+  "releasePolicy": "Reviewed working projection; no claim of calibrated individual fair auction prices.",
+  "activeScoringRelease": "history-69f3ca6d27267c30",
+  "activeSourceRevision": "8db2f1d8a06b9182",
+  "modelStudy": "69f3ca6d27267c30",
+  "projectionMethod": {
+    "extension": {
+      "version": "arc-paired-exposure/1",
+      "schema": "arc-ddf-engine-extension/1",
+      "upstream": "185a7d5eede184e7a6eb3780693207e2cb4659f1",
+      "upstreamEngineSha256": "7c399b9e3c03962ce8e3be4197b7c64e7838fda30ab29be440ac3c6e3121fe74",
+      "derivedEngineSha256": "0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d",
+      "generator": "research_pipeline/build_arc_ddf_engine.cjs",
+      "extension": "Optional lineup.arc_availability map, for ARC projection source only. Conditional scoring uses paired player participation once; starter vacancy rate is the mean unavailability of this allocation’s starters. Unchanged behavior with no map.",
+      "policy": "Retains DDF Normal level uncertainty, seven-player waiver band, seat allocation and positional budgets. Binomial vacancies retain the DDF equal-rate independence approximation."
+    },
+    "version": "arc-ddf-paired-exposure/3",
+    "forecastYear": 2027,
+    "source": {
+      "repository": "datadrivenfootball/fantasy-tools",
+      "commit": "185a7d5eede184e7a6eb3780693207e2cb4659f1",
+      "path": "app/trade-value-chart/assets/lineup-parameters.json",
+      "gitBlob": "78b7a84120935aecb2ce986f434e5add57f61989",
+      "sha256": "257152367b7ed1c7e328b4a8c912fa6bbbdd1bfe87aa84369b69a1d903039386",
+      "engineGitBlob": "96e59c49ed500d792394c2a980040755ae13ec79"
+    },
+    "assumptions": {
+      "window": "Full 17-week fantasy season; content_week=0, regular season through week 14, playoffs weeks 15–17.",
+      "byes": "Schedule-neutral planning assumption: one bye per team in the fantasy window, 1/17. No 2026 team bye assignments reused.",
+      "parameters": "DDF projection-spread parameters remain pinned. Original positional injury hazards are retained for reference; ARC contribution availability and starter vacancies use paired player participation. DDF bench-seat usage heuristics remain unchanged.",
+      "units": "Native = normalized season points / paired recorded games. Player calendar availability = (1-bye) * paired games / 17. Their product times 17 equals (1-bye) * the original season points. Each historical draw pairs scoring and games from the same outcome. Positional injury hazards are not multiplied again. Starter vacancy probability is calculated from the current allocation’s player availability. This is an explicit ARC extension of DDF expected starts, not an unchanged upstream projection convention.",
+      "value": "Single ARC projection source; not the published trade-chart blend or a future market-price forecast."
+    },
+    "lineup": {
+      "objective": "season",
+      "injury_history": "recent",
+      "league_weeks": {
+        "regular_season_end": 14,
+        "playoff_weeks": [
+          15,
+          17
+        ]
+      },
+      "content_week": 0,
+      "projection_confidence": 1,
+      "window": [
+        1,
+        17
+      ],
+      "bye": 0.058823529411764705,
+      "horizon_weeks": 8.5,
+      "positions": {
+        "QB": {
+          "m": 0.1176703516947085,
+          "sigma_rel": 0.1544820720183367,
+          "sigma_floor": 0.8605489527040282
+        },
+        "RB": {
+          "m": 0.14426192675379015,
+          "sigma_rel": 0.36029975819558496,
+          "sigma_floor": 0.8687254665867311
+        },
+        "WR": {
+          "m": 0.10676195477212269,
+          "sigma_rel": 0.2193694256379934,
+          "sigma_floor": 0.8206913640643481
+        },
+        "TE": {
+          "m": 0.15103702474903405,
+          "sigma_rel": 0.21515289151105188,
+          "sigma_floor": 0.7194072212592811
+        }
+      }
+    }
+  },
+  "upstream": {
+    "schema": "arc-ddf-upstream/1",
+    "repository": "datadrivenfootball/fantasy-tools",
+    "commit": "185a7d5eede184e7a6eb3780693207e2cb4659f1",
+    "entries": [
+      {
+        "upstream": "app/trade-value-chart/assets/value-model.js",
+        "local": "dist/ddf-engine.js",
+        "gitBlob": "96e59c49ed500d792394c2a980040755ae13ec79",
+        "sha256": "7c399b9e3c03962ce8e3be4197b7c64e7838fda30ab29be440ac3c6e3121fe74"
+      },
+      {
+        "upstream": "app/trade-value-chart/assets/lineup-parameters.json",
+        "local": "research_pipeline/ddf-lineup-source.json",
+        "gitBlob": "78b7a84120935aecb2ce986f434e5add57f61989",
+        "sha256": "257152367b7ed1c7e328b4a8c912fa6bbbdd1bfe87aa84369b69a1d903039386"
+      },
+      {
+        "upstream": "supabase/functions/get-values/league.ts",
+        "local": "ddf-reference/league.ts",
+        "gitBlob": "e0562e7a7661be8af7aba173e75945e01f773bf0",
+        "sha256": "10a85f2b60eb318a5db7f2cb02478746d9fae0f5ec88d41eae80fcb454648d78"
+      },
+      {
+        "upstream": "supabase/functions/get-values/pipeline.ts",
+        "local": "ddf-reference/pipeline.ts",
+        "gitBlob": "aa6445f5ed12dc8c231f2e1ee4090853194f8bab",
+        "sha256": "36548ae8acc6966b788c59ef1b7fb88fbe90c94e2cc5eb1ff41764cc80803a04"
+      }
+    ],
+    "generatedExports": {
+      "league": [
+        "TEAM_OPTIONS",
+        "SCORINGS",
+        "DDF_SPLITS",
+        "mapLeague",
+        "leagueKey"
+      ],
+      "pipeline": [
+        "PIPELINE_SOURCE_KEYS",
+        "contentWeekForDay",
+        "todayIso",
+        "usesSuperflexValues",
+        "historyMatchesBuild",
+        "planWeek",
+        "savedNatives",
+        "buildPipelineInput",
+        "excludedSources",
+        "parseWeek"
+      ]
+    },
+    "methodology": "https://github.com/datadrivenfootball/fantasy-tools/blob/185a7d5eede184e7a6eb3780693207e2cb4659f1/docs/methodology.md",
+    "refresh": "Explicit Git-object import; no credentials or database access; no edits in the upstream checkout."
+  },
+  "draftBudget": {
+    "perRoster": 200,
+    "teams": 12,
+    "total": 2400,
+    "pie": 2352,
+    "factor": 1.0204081632653061,
+    "formula": "player DDF / total DDF pie * (200 * teams)",
+    "currency": "USD"
+  },
+  "headline": {
+    "basis": "DDF expected-starts projection pipeline applied to mean scoring and paired participation; player DDF / full league pie * (200 * teams).",
+    "diagnostics": "Model-family cases and a hold-recorded-production control show specification sensitivity. Hindsight-price means and quantiles recompute allocation and waiver lines after each realized season; they are not ex ante returns or bid intervals. The highest case is not selected as the headline.",
+    "priorCorrection": "The preceding release incorrectly described outcome-price means as the universally corrected headline. The original study proposal to select the estimand by hindsight-price loss was rejected because that target differs from projected DDF."
+  },
+  "playingRecordReview": {
+    "run": "b34f6e95b5061cad",
+    "active": false,
+    "decisions": {
+      "QB": {
+        "passed": false,
+        "failures": [
+          "development:ablation:overall:crps",
+          "development:ablation:elite:crps",
+          "development:ablation:overall:mae",
+          "diagnostic:ablation:overall:crps",
+          "diagnostic:ablation:overall:mae",
+          "diagnostic:active:cluster_gain_uncertain"
+        ],
+        "pairedCrpsCI": [
+          -4.595579500133281,
+          2.9295093515733233
+        ],
+        "action": "retain_active"
+      },
+      "RB": {
+        "passed": false,
+        "failures": [
+          "development:active:overall:crps",
+          "development:active:elite:crps",
+          "development:active:overall:mae",
+          "development:ablation:overall:crps",
+          "development:ablation:overall:mae",
+          "diagnostic:active:overall:crps",
+          "diagnostic:active:elite:crps",
+          "diagnostic:active:overall:mae",
+          "diagnostic:ablation:overall:crps",
+          "diagnostic:ablation:elite:crps",
+          "diagnostic:ablation:overall:mae",
+          "diagnostic:active:cluster_gain_uncertain"
+        ],
+        "pairedCrpsCI": [
+          -0.2890721917214036,
+          1.3430845455480762
+        ],
+        "action": "retain_active"
+      },
+      "WR": {
+        "passed": false,
+        "failures": [
+          "development:active:overall:crps",
+          "development:active:elite:crps",
+          "development:active:overall:mae",
+          "development:ablation:elite:crps",
+          "diagnostic:active:overall:crps",
+          "diagnostic:active:overall:mae",
+          "diagnostic:ablation:overall:crps",
+          "diagnostic:ablation:elite:crps",
+          "diagnostic:ablation:overall:mae",
+          "diagnostic:active:cluster_gain_uncertain"
+        ],
+        "pairedCrpsCI": [
+          -0.5091226767481161,
+          0.7147537765848324
+        ],
+        "action": "retain_active"
+      },
+      "TE": {
+        "passed": false,
+        "failures": [
+          "development:active:overall:crps",
+          "development:active:elite:crps",
+          "development:active:overall:mae",
+          "development:active:repeated:crps",
+          "diagnostic:active:elite:crps",
+          "diagnostic:active:overall:mae",
+          "diagnostic:ablation:overall:crps",
+          "diagnostic:ablation:elite:crps",
+          "diagnostic:ablation:overall:mae",
+          "diagnostic:active:cluster_gain_uncertain"
+        ],
+        "pairedCrpsCI": [
+          -1.569916956366974,
+          1.0658380695981424
+        ],
+        "action": "retain_active"
+      }
+    },
+    "basis": "Descriptive opportunity/exposure history and paired feature ablation. No candidate passed every check; active forecasts and DDF prices are retained."
+  },
+  "snapRoleReview": {
+    "run": "6eee0a319b22b61a",
+    "rateDecomposition": "df4eb9ee56ef945f",
+    "active": false,
+    "decisions": {
+      "QB": {
+        "scoringPassed": false,
+        "scoringFailures": [
+          "development:active:overall:crps",
+          "development:active:mae",
+          "development:active:repeated:crps",
+          "development:active:intermittent:crps",
+          "development:ablation:overall:crps",
+          "development:ablation:mae",
+          "development:ablation:repeated:crps",
+          "development:ablation:intermittent:crps",
+          "diagnostic:active:overall:crps",
+          "diagnostic:active:mae",
+          "diagnostic:active:intermittent:crps",
+          "diagnostic:ablation:overall:crps",
+          "diagnostic:ablation:mae",
+          "diagnostic:ablation:intermittent:crps",
+          "diagnostic:cluster_crps_uncertain"
+        ],
+        "scoringCrpsDifferenceCI": [
+          -1.86301917974471,
+          6.3134117451139895
+        ],
+        "rolePassed": false,
+        "roleFailures": [
+          "development:brier",
+          "development:logloss",
+          "diagnostic:brier",
+          "diagnostic:logloss",
+          "diagnostic:cluster_brier_uncertain"
+        ],
+        "roleBrierDifferenceCI": [
+          -0.005384668657819337,
+          0.010471300265611796
+        ],
+        "action": "Retain active scoring"
+      },
+      "RB": {
+        "scoringPassed": false,
+        "scoringFailures": [
+          "development:active:overall:crps",
+          "development:active:elite:crps",
+          "development:active:mae",
+          "development:ablation:overall:crps",
+          "development:ablation:elite:crps",
+          "development:ablation:mae",
+          "diagnostic:active:overall:crps",
+          "diagnostic:active:elite:crps",
+          "diagnostic:active:mae",
+          "diagnostic:ablation:elite:crps",
+          "diagnostic:cluster_crps_uncertain"
+        ],
+        "scoringCrpsDifferenceCI": [
+          -0.6112714163044118,
+          1.6407968069245407
+        ],
+        "rolePassed": false,
+        "roleFailures": [
+          "development:brier",
+          "development:logloss",
+          "diagnostic:cluster_brier_uncertain"
+        ],
+        "roleBrierDifferenceCI": [
+          -0.00696305203749351,
+          0.0035335451476275373
+        ],
+        "action": "Retain active scoring"
+      },
+      "WR": {
+        "scoringPassed": false,
+        "scoringFailures": [
+          "development:active:overall:crps",
+          "development:active:elite:crps",
+          "development:active:mae",
+          "development:active:repeated:crps",
+          "development:ablation:overall:crps",
+          "development:ablation:elite:crps",
+          "development:ablation:mae",
+          "diagnostic:active:overall:crps",
+          "diagnostic:active:elite:crps",
+          "diagnostic:active:mae",
+          "diagnostic:ablation:overall:crps",
+          "diagnostic:ablation:mae",
+          "diagnostic:cluster_crps_uncertain"
+        ],
+        "scoringCrpsDifferenceCI": [
+          -0.24834621105657778,
+          1.444324095136907
+        ],
+        "rolePassed": false,
+        "roleFailures": [
+          "development:brier",
+          "development:logloss",
+          "diagnostic:cluster_brier_uncertain"
+        ],
+        "roleBrierDifferenceCI": [
+          -0.010300041398075725,
+          0.001829446319992482
+        ],
+        "action": "Retain active scoring"
+      },
+      "TE": {
+        "scoringPassed": false,
+        "scoringFailures": [
+          "development:active:overall:crps",
+          "development:active:elite:crps",
+          "development:active:mae",
+          "development:active:repeated:crps",
+          "development:ablation:overall:crps",
+          "development:ablation:elite:crps",
+          "diagnostic:active:overall:crps",
+          "diagnostic:active:elite:crps",
+          "diagnostic:active:mae",
+          "diagnostic:active:intermittent:crps",
+          "diagnostic:ablation:mae",
+          "diagnostic:cluster_crps_uncertain"
+        ],
+        "scoringCrpsDifferenceCI": [
+          -1.1958568920811616,
+          1.8962342939295458
+        ],
+        "rolePassed": false,
+        "roleFailures": [
+          "development:brier",
+          "diagnostic:brier",
+          "diagnostic:logloss",
+          "diagnostic:cluster_brier_uncertain"
+        ],
+        "roleBrierDifferenceCI": [
+          -0.009723323679259564,
+          0.012533819768983254
+        ],
+        "action": "Retain active scoring"
+      }
+    },
+    "basis": "Observed snaps and QB starts; fixed scoring/role ablations fail promotion. Same-player conditional-rate comparison favors retaining some regression; no player price changed."
+  },
+  "independentReview": {
+    "run": "b5e98b8c1d22dc2a",
+    "active": false,
+    "basis": "Cutoff-selection guard and fixed-name history helpers tested as research infrastructure. Conditional-mean RMSE and stronger deterministic controls weaken the QB superiority claim. Active models and prices are preserved; external Claude/Muse findings are reconciled in the returned review response."
+  },
+  "returnedIndependentReview": {
+    "run": "dae31d0e7455ffe8",
+    "active": false,
+    "response": "review-response.html",
+    "dispositions": "returned-review-findings.md",
+    "scenarioFix": "Each model caps and scales its own paired points/games; exact default projection parity tested.",
+    "seasonBenchmark": {
+      "QB": {
+        "history": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "elite_rmse_regression",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -9203.292945914725,
+            2008.76591904621
+          ],
+          "active": false
+        },
+        "affineHistory": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -3972.9285749269534,
+            2472.353194130651
+          ],
+          "active": false
+        },
+        "developmentBlend": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -994.9510656423616,
+            1631.4721250411178
+          ],
+          "active": false
+        },
+        "biasCorrectedActive": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -654.224793686553,
+            447.79704281214526
+          ],
+          "active": false
+        }
+      },
+      "RB": {
+        "history": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "elite_rmse_regression",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -4812.269184832004,
+            -394.61384442145646
+          ],
+          "active": false
+        },
+        "affineHistory": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "elite_rmse_regression",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -2672.7420118385476,
+            -605.2550646720716
+          ],
+          "active": false
+        },
+        "developmentBlend": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -291.3636584571477,
+            378.1131353131457
+          ],
+          "active": false
+        },
+        "biasCorrectedActive": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -117.21753867502473,
+            246.84812089717602
+          ],
+          "active": false
+        }
+      },
+      "WR": {
+        "history": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "elite_rmse_regression",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -3604.0577827202314,
+            -1054.26456207133
+          ],
+          "active": false
+        },
+        "affineHistory": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "elite_rmse_regression",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -1752.2304290329175,
+            -404.87670503417667
+          ],
+          "active": false
+        },
+        "developmentBlend": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -81.80056662729471,
+            133.28883549937052
+          ],
+          "active": false
+        },
+        "biasCorrectedActive": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -25.496664561750784,
+            40.297122189011944
+          ],
+          "active": false
+        }
+      },
+      "TE": {
+        "history": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "elite_rmse_regression",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -1564.1988581068128,
+            74.49210861657532
+          ],
+          "active": false
+        },
+        "affineHistory": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "elite_rmse_regression",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -773.1954965623388,
+            585.1660100885713
+          ],
+          "active": false
+        },
+        "developmentBlend": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -7.987406294244231,
+            150.0633361017733
+          ],
+          "active": false
+        },
+        "biasCorrectedActive": {
+          "warrantsFurtherEvaluation": false,
+          "failures": [
+            "less_than_five_percent_rmse_gain",
+            "elite_rmse_regression",
+            "crossed_interval_includes_no_gain"
+          ],
+          "activeMinusCandidateMseCI": [
+            -37.39384741264047,
+            9.414132691972483
+          ],
+          "active": false
+        }
+      }
+    },
+    "rookieSourceConflicts": 8,
+    "limits": [
+      "Same retained veteran eligibility at the origin; unknown future entrants are absent.",
+      "All historical periods have been inspected; coefficients fit on development only do not create an untouched test.",
+      "Crossed player/origin resampling has only three diagnostic origin blocks and omits team-level dependence.",
+      "No candidate is activated; role, medical and team-opportunity mechanisms remain unresolved."
+    ]
+  },
+  "defensePolicyReview": {
+    "run": "06e3cc4af4e6352c",
+    "active": false,
+    "basis": "Pre-game strong-defense teams are compared on coarse neutral early downs. This measures association, not coach intent or causal effect. Conditioning on prior neutral policy can absorb a hypothesized defense-to-policy pathway. Predictive and causal questions remain distinct.",
+    "limits": [
+      "Neutral filtering does not fully match field position, distance, opponents, QB quality or coaching.",
+      "The strongest-defense label is a relative prior-week EPA proxy, not a verified coach belief or stable defensive talent.",
+      "Only three diagnostic origin blocks and reused periods; intervals are exploratory.",
+      "No player, variance or DDF multiplier is activated."
+    ]
+  },
+  "practicalFootballReview": {
+    "run": "3177e22056424a25",
+    "active": false,
+    "decisions": {
+      "QB": {
+        "developmentChecks": {
+          "calibrationControl": {
+            "lowerCrps": true,
+            "lowerRmse": true,
+            "eliteRmse": true,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "momentum": {
+            "lowerCrps": true,
+            "lowerRmse": true,
+            "eliteRmse": true,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "highValue": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": false,
+            "coverage": true
+          },
+          "resilience": {
+            "lowerCrps": false,
+            "lowerRmse": true,
+            "eliteRmse": true,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "practicalBundle": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": false,
+            "coverage": true
+          }
+        },
+        "developmentChoice": "momentum",
+        "diagnosticChecks": {
+          "lowerCrps": false,
+          "lowerRmse": false,
+          "eliteRmse": true,
+          "eliteMae": true,
+          "coverage": true
+        },
+        "diagnosticMseImprovementCI": [
+          -851.5221546626,
+          629.3015838292848
+        ],
+        "passes": false,
+        "decision": "retain active; no fallback chosen on diagnostic years"
+      },
+      "RB": {
+        "developmentChecks": {
+          "calibrationControl": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": false,
+            "coverage": true
+          },
+          "momentum": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": false,
+            "coverage": true
+          },
+          "highValue": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": false,
+            "coverage": true
+          },
+          "resilience": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": false,
+            "coverage": true
+          },
+          "practicalBundle": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": false,
+            "coverage": true
+          }
+        },
+        "developmentChoice": null,
+        "diagnosticChecks": null,
+        "diagnosticMseImprovementCI": null,
+        "passes": false,
+        "decision": "retain active; no fallback chosen on diagnostic years"
+      },
+      "WR": {
+        "developmentChecks": {
+          "calibrationControl": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "momentum": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "highValue": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": true,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "resilience": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "practicalBundle": {
+            "lowerCrps": false,
+            "lowerRmse": false,
+            "eliteRmse": false,
+            "eliteMae": true,
+            "coverage": true
+          }
+        },
+        "developmentChoice": null,
+        "diagnosticChecks": null,
+        "diagnosticMseImprovementCI": null,
+        "passes": false,
+        "decision": "retain active; no fallback chosen on diagnostic years"
+      },
+      "TE": {
+        "developmentChecks": {
+          "calibrationControl": {
+            "lowerCrps": true,
+            "lowerRmse": true,
+            "eliteRmse": true,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "momentum": {
+            "lowerCrps": true,
+            "lowerRmse": true,
+            "eliteRmse": true,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "highValue": {
+            "lowerCrps": true,
+            "lowerRmse": true,
+            "eliteRmse": true,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "resilience": {
+            "lowerCrps": true,
+            "lowerRmse": true,
+            "eliteRmse": true,
+            "eliteMae": true,
+            "coverage": true
+          },
+          "practicalBundle": {
+            "lowerCrps": true,
+            "lowerRmse": true,
+            "eliteRmse": false,
+            "eliteMae": false,
+            "coverage": true
+          }
+        },
+        "developmentChoice": "highValue",
+        "diagnosticChecks": {
+          "lowerCrps": false,
+          "lowerRmse": false,
+          "eliteRmse": false,
+          "eliteMae": false,
+          "coverage": true
+        },
+        "diagnosticMseImprovementCI": [
+          -434.67420736014,
+          129.91401338591777
+        ],
+        "passes": false,
+        "decision": "retain active; no fallback chosen on diagnostic years"
+      }
+    },
+    "basis": "Past-only residual calibration with fixed role/competition, goal-line, named adaptation and protection-feature variants; all outcomes retained. Observed evidence is shown, but no candidate clears promotion.",
+    "targetAudit": {
+      "checkedRows": 2237,
+      "positionFilter": false,
+      "join": "canonical ID / outcome year",
+      "conflicts": []
+    },
+    "limits": [
+      "These periods and the active base procedure were already inspected; no untouched holdout is claimed.",
+      "Uniform scoring calibration preserves games and zero-game mass; it cannot repair a wrong availability distribution.",
+      "No causal coaching, line, health or skill-substitution effect is identified. Current-team features are not 2027 destinations.",
+      "Inside-10 counts measure location and access, not route participation, defensive coverage or expected fantasy points.",
+      "Only three diagnostic origins; crossed player/origin intervals omit additional team dependence."
+    ]
+  },
+  "practicalReviewRepair": {
+    "run": "42d07812b4ab6af4",
+    "priorRun": "3177e22056424a25",
+    "active": false,
+    "displayedObservedEvidence": true,
+    "developmentPopulation": {
+      "all": 1410,
+      "coldStart": 833,
+      "effective": 577
+    },
+    "basis": "No activation or retrospective winner selection; repaired measurements plus new guardrails are exploratory. Prospective candidates are frozen separately; active DDF inputs remain unchanged.",
+    "prospective": "Frozen 2026-origin / 2027-outcome role-share and calibration candidates; complete future outcomes and explicit review required.",
+    "dispositions": "practical-review-disposition.json",
+    "limits": [
+      "This rerun changes measurement and guardrails; it is not an untouched replication or a clean feature-effect attribution.",
+      "2017–19 are identical cold starts: only 2020–21 decide development changes.",
+      "Recorded-game conditioning separates usage from unrecorded games but does not identify injury, job security or teammate availability.",
+      "Uniform scoring factors cannot change the games distribution or establish skill substitution; joint expectation cannot generally be replaced by a product of marginal games, usage and efficiency means.",
+      "Coverage, bootstrap and TE-negative results describe fixed exploratory candidates on reused years, not universal causal effects."
+    ]
+  },
+  "playerStateReview": {
+    "run": "0a0f1a277d76210a",
+    "active": false,
+    "displayedObservedEvidence": true,
+    "playerWeekRows": 607023,
+    "profileRows": 7018,
+    "quarantinedRows": 286,
+    "diagnosticRows": 2237,
+    "additionalDevelopmentRows": 1110,
+    "basis": "Data foundation and fixed joint-outcome ablations only; no automatic model or price activation.",
+    "sourcePolicy": "Roster source states retained for audit/display, excluded from fitted features pending original-vintage and upstream-coalescing reconciliation. No name joins.",
+    "injuryPolicy": "Current injury candidate abstains to the snap candidate because usable pregame modification timestamps are missing; missing reports do not establish health.",
+    "archive": {
+      "path": ".cache/player-state/player-weeks.jsonl.gz",
+      "sha256": "a1f19b5db2bb9ed60bf4c51df1d4298030333417f740e1e80b0822cface3403f",
+      "bytes": 12806289,
+      "definition": "Canonical player/team/week rows through Week 11 of each captured origin; original source provenance retained. Missing observations are not health labels."
+    },
+    "currentSupportArchive": {
+      "path": ".cache/player-state/0a0f1a277d76210a-current-support.json.gz",
+      "sha256": "00cccd87842d804430f235100c2de10d3afc61a80d31e5cc2b440a0f357839e1",
+      "bytes": 4619539
+    },
+    "qualityRevision": "research_pipeline/player-state-quality-revision.json",
+    "limits": [
+      "Historical rosters and statistics are revised extracts, not recovered original publication vintages.",
+      "Injury source timestamps improve temporal screening but do not prove a complete report history or absence cause.",
+      "NGS has minimum-usage selection; missing low-volume players are never assigned zero ability.",
+      "Current roster state does not establish the next-season team or role.",
+      "Pre-2009 statistics need the retained legacy-target reconciliation; source label changes are reported separately.",
+      "FTN and timestamped depth charts remain outside this first state benchmark pending dedicated temporal/grain reconciliation.",
+      "Recent-history control is a deterministic point forecast; its CRPS equals absolute error and its interval is degenerate.",
+      "Earlier development periods and additional older training rows are historical extensions, not an untouched modern holdout.",
+      "Crossed intervals cluster player/origin but omit additional team dependence and repeated-search uncertainty."
+    ]
+  },
+  "accuracyDiagnosis": {
+    "run": "927a8507cd3dac49",
+    "meanControlRun": "375a150d6ef7d77c",
+    "pairedRepairRun": "c1b2d1f43b51fccd",
+    "populationAudit": "70f78ed93bac60d7",
+    "expandedVeteranRun": "df3d0399ff9cffb3",
+    "strongerControlRun": "bf5252b7eea10b5b",
+    "active": false,
+    "decisions": {
+      "QB": {
+        "historicalFailures": [
+          "development:coverage",
+          "diagnostic_improvement_uncertain"
+        ],
+        "active": false,
+        "action": "Freeze the complete current candidate prospectively; no runtime activation or price change."
+      },
+      "RB": {
+        "historicalFailures": [
+          "diagnostic:point_rmse",
+          "diagnostic:point_crps",
+          "diagnostic_improvement_uncertain"
+        ],
+        "active": false,
+        "action": "Freeze the complete current candidate prospectively; no runtime activation or price change."
+      },
+      "WR": {
+        "historicalFailures": [
+          "diagnostic:point_rmse",
+          "diagnostic:point_crps",
+          "diagnostic:elite_rmse",
+          "diagnostic_improvement_uncertain"
+        ],
+        "active": false,
+        "action": "Freeze the complete current candidate prospectively; no runtime activation or price change."
+      },
+      "TE": {
+        "historicalFailures": [
+          "development:point_rmse",
+          "development:point_crps",
+          "development:elite_rmse",
+          "development:games_rmse",
+          "diagnostic:point_rmse",
+          "diagnostic:point_crps",
+          "diagnostic_improvement_uncertain"
+        ],
+        "active": false,
+        "action": "Freeze the complete current candidate prospectively; no runtime activation or price change."
+      }
+    },
+    "originalVeteranRows": 2237,
+    "expandedReturningRows": 7450,
+    "currentShadowCandidates": 912,
+    "addedCurrentShadowCandidates": 640,
+    "basis": "Separate information/split/objective and season-total function controls; broader past-only returning-player universe. Sequential reused-year research, no claim of a clean holdout or validated auction-price gain.",
+    "supportArchive": {
+      "path": ".cache/accuracy-diagnosis/c1b2d1f43b51fccd-current-weights.json.gz",
+      "sha256": "688d503a378bf1e888ce602fd62843dfbf244ee3a1f426671347f56fe094cd56",
+      "bytes": 4073691
+    },
+    "prospective": "research_pipeline/accuracy-prospective-2027.json",
+    "limits": [
+      "Three sequential stages are disclosed; this final construction was designed after viewing stages one and two.",
+      "All historical periods and the active procedure have been inspected; repeated-search and omitted team dependence limit retrospective intervals.",
+      "Moment reweighting is a statistical distribution repair, not a causal mechanism or direct model of medical/job states.",
+      "Current data still do not identify 2027 team assignments, coaching, medical events or teammate opportunity conservation.",
+      "Prospective checks must retain all frozen players, zero/low outcomes and complete-season scoring."
+    ]
+  },
+  "seasonLongTechniques": {
+    "meanStudy": "bac16d9433c3f7e7",
+    "dependenceStudy": "765c01792ad8d962",
+    "calibrationStudy": "91a2978b77126066",
+    "workloadStudy": "2a1755f49c1c052a",
+    "probabilityAudit": "c5179feecee662a5",
+    "active": false,
+    "bookLinePolicy": "Excluded from the proposed season-long method per user instruction; initial line-context ablations are retained rejected research.",
+    "basis": "Publicly documented principles adapted to reliability updates, season workload states, mean-preserving paired calibration and joint proper-score testing. No claim of proprietary sportsbook algorithms or prospective superiority.",
+    "prospective": [
+      "research_pipeline/vegas-calibration-2027.json",
+      "research_pipeline/season-role-2027.json"
+    ],
+    "currentCalibrationWeights": {
+      "path": ".cache/vegas-methods/91a2978b77126066-current-weights.json.gz",
+      "sha256": "d461af2bfa05e77ba52b4cff9f0ec840c424af37b81b1b40b6359ce9cae7ed1a",
+      "bytes": 8157214
+    },
+    "limits": [
+      "This stage follows the earlier Bayesian/calibration/joint experiments; sequential reuse is disclosed.",
+      "Workload states simplify continuous and uncertain role transitions, and the model does not identify medical or coaching causes.",
+      "Registry metadata and revised source positions are not original publication vintages.",
+      "Adding age and role states together is compared to a same-feature unconditional control, not attributed entirely to one input."
+    ]
+  },
+  "teamEnvironmentReview": {
+    "run": "2c7c46d6fbe8ba3b",
+    "active": false,
+    "decisions": {
+      "QB": {
+        "active": false,
+        "warrantsFurtherEvaluation": false,
+        "failures": [
+          "development_no_active_crps_gain",
+          "development_no_active_rmse_gain",
+          "development_elite_rmse_regression",
+          "development_no_matched_ablation_crps_gain",
+          "diagnostic_no_active_rmse_gain",
+          "crossed_interval_includes_no_gain"
+        ],
+        "activeMinusEnvironmentMseCI": [
+          -2559.307499698574,
+          1609.9796110017014
+        ]
+      },
+      "RB": {
+        "active": false,
+        "warrantsFurtherEvaluation": false,
+        "failures": [
+          "development_no_active_crps_gain",
+          "development_no_active_rmse_gain",
+          "development_elite_rmse_regression",
+          "development_no_matched_ablation_crps_gain",
+          "diagnostic_no_active_crps_gain",
+          "diagnostic_no_active_rmse_gain",
+          "diagnostic_elite_rmse_regression",
+          "diagnostic_no_matched_ablation_crps_gain",
+          "crossed_interval_includes_no_gain"
+        ],
+        "activeMinusEnvironmentMseCI": [
+          -610.5627559498537,
+          65.26802123632778
+        ]
+      },
+      "WR": {
+        "active": false,
+        "warrantsFurtherEvaluation": false,
+        "failures": [
+          "development_no_active_crps_gain",
+          "development_no_active_rmse_gain",
+          "development_elite_rmse_regression",
+          "diagnostic_no_active_crps_gain",
+          "diagnostic_no_active_rmse_gain",
+          "diagnostic_no_matched_ablation_crps_gain",
+          "crossed_interval_includes_no_gain"
+        ],
+        "activeMinusEnvironmentMseCI": [
+          -277.75718839279915,
+          241.51226228274905
+        ]
+      },
+      "TE": {
+        "active": false,
+        "warrantsFurtherEvaluation": false,
+        "failures": [
+          "development_no_active_crps_gain",
+          "development_no_active_rmse_gain",
+          "development_elite_rmse_regression",
+          "development_no_matched_ablation_crps_gain",
+          "diagnostic_no_active_rmse_gain",
+          "diagnostic_elite_rmse_regression",
+          "crossed_interval_includes_no_gain"
+        ],
+        "activeMinusEnvironmentMseCI": [
+          -502.18015331543927,
+          413.93707789414646
+        ]
+      }
+    },
+    "basis": "Separately measure total opportunity, passing/rushing mix, protection outcomes and variance. No candidate clears all checks; no fixed player multiplier is activated."
+  },
+  "rookieSourceReconciliation": {
+    "run": "8db2f1d8a06b9182",
+    "active": true,
+    "checkedMembers": 1345,
+    "recoveredIdentities": 295,
+    "correctedRecords": 11,
+    "rule": "Use the same pinned weekly offensive-stat population for PPR points, receptions and recorded games, joined strictly by canonical GSIS ID/year. Include all recorded source positions. Apply the retained 16/17-game scaling consistently. Rescore half/standard by subtracting paired receptions.",
+    "limits": [
+      "Known canonical IDs with no recorded offensive-stat rows remain zero under the retained data contract, not a medical or employment classification.",
+      "Unresolved IDs remain explicitly unverified zero-coded members from the retained cohort; no name fallback or invented identity is introduced.",
+      "Broad position/draft-band priors are not individual rookie forecasts; prospect registry migration remains open."
+    ]
+  },
+  "reference2026": {
+    "asOf": "2026-11-30",
+    "basis": "Unchanged DDF adjusted source composite and stock pipeline. ESPN and Razzball natives remain source-pure. All reference presets remain pinned."
+  },
+  "currentEvidenceUpdate": {
+    "run": "69f3ca6d27267c30",
+    "active": true,
+    "review": "Apply a conservative position-wide QB update after own-history/level comparisons and coherent paired-score review. Broader historical controls and failures retained. This reduces avoidable regression without forcing Allen to QB1 or selecting a high-case price.",
+    "limits": [
+      "Sequentially designed on reused historical years; not a clean holdout or prospective superiority.",
+      "The 2025-origin reconstruction uses through-Week-11 2025 inputs and revised extracts, not a claimed historical preseason quote. Complete 2026 outcome is unavailable.",
+      "Historical paired update targets points/games; current reception reconciliation lacks separate chronological validation.",
+      "Own-history anchors include future role/exits only through learned residuals; they do not guarantee continued health, starts or rushing output.",
+      "Team opportunity conservation remains unresolved; shared-backfield sensitivities are assumptions, not probabilities."
+    ],
+    "sourceSnapshot": "2026 Week 11; no raw-stat refresh",
+    "headline": "Conservative QB own-history correction with coherent paired outcomes; retained non-QB scoring",
+    "evidence": "value-explanations.html"
+  },
+  "forecast2027": {
+    "basis": "Separate scoring/efficiency channels, career trends, age interactions and joint scoring/game/reception scenarios. Conditional native=P/G; availability=(1-bye)*G/17. No second injury haircut.",
+    "selection": "Apply the same conservative past-error QB rule to all QBs. RB/WR/TE retain their preceding distributions. Anchor/level controls are compared together; aggressive history-only and boosted variants remain unpromoted.",
+    "decisions": {
+      "QB": {
+        "active": true,
+        "status": "provisional review decision; historical gates from earlier studies are not retroactively passed"
+      },
+      "RB": {
+        "active": true,
+        "status": "provisional review decision; historical gates from earlier studies are not retroactively passed"
+      },
+      "WR": {
+        "active": true,
+        "status": "provisional review decision; historical gates from earlier studies are not retroactively passed"
+      },
+      "TE": {
+        "active": true,
+        "status": "provisional review decision; historical gates from earlier studies are not retroactively passed"
+      }
+    },
+    "uncertainty": "Final diagnostic vetoes use previously inspected years. Retrospective sampling intervals are not confirmatory significance or calibrated player probabilities. Role, medical and team-opportunity mechanisms remain unresolved."
+  },
+  "defaultBalancedScenario": {
+    "setting": {
+      "teams": 12,
+      "slots": {
+        "QB": 1,
+        "RB": 2,
+        "WR": 2,
+        "TE": 1
+      },
+      "flex": 1,
+      "superflex": 0,
+      "bench_per_team": 7
+    },
+    "players": 352,
+    "pie": 2352,
+    "benchShare": 0.09115936183956673,
+    "primaryPriceBudgetConserved": true,
+    "simulation": {
+      "sampleRelease": "history-69f3ca6d27267c30",
+      "draftBudget": {
+        "perRoster": 200,
+        "teams": 12,
+        "total": 2400,
+        "pie": 2352,
+        "factor": 1.0204081632653061,
+        "formula": "player DDF / total DDF pie * (200 * teams)",
+        "currency": "USD"
+      },
+      "version": "arc-joint-ddf/6",
+      "seed": 2027,
+      "iterations": 1024,
+      "scoring": "ppr",
+      "playerCount": 352,
+      "setting": {
+        "teams": 12,
+        "slots": {
+          "QB": 1,
+          "RB": 2,
+          "WR": 2,
+          "TE": 1
+        },
+        "flex": 1,
+        "superflex": 0,
+        "bench_per_team": 7
+      },
+      "scenarios": {
+        "rookie2027:Jeremiah Smith": "1–32",
+        "rookie2027:Charlie Becker": "1–32",
+        "rookie2027:Drew Mestemaker": "1–32",
+        "rookie2027:CJ Carr": "1–32",
+        "rookie2027:Cam Coleman": "1–32",
+        "rookie2027:Nick Marsh": "1–32",
+        "rookie2027:Arch Manning": "1–32",
+        "rookie2027:Jadan Baugh": "1–32",
+        "rookie2027:Dante Moore": "1–32",
+        "rookie2027:Trey’Dez Green": "1–32",
+        "rookie2027:Jamari Johnson": "1–32",
+        "rookie2027:Trinidad Chambliss": "1–32",
+        "rookie2027:Jackson Harris": "33–64",
+        "rookie2027:Darian Mensah": "33–64",
+        "rookie2027:Austin Simmons": "33–64",
+        "rookie2027:KJ Duff": "33–64",
+        "rookie2027:Reed Harris": "33–64",
+        "rookie2027:Luke Reynolds": "33–64",
+        "rookie2027:Ryan Coleman-Williams": "33–64",
+        "rookie2027:LaNorris Sellers": "33–64",
+        "rookie2027:Kewan Lacy": "33–64",
+        "rookie2027:Ahmad Hardy": "33–64",
+        "rookie2027:Julian Sayin": "65–100",
+        "rookie2027:Drake Lindsey": "65–100",
+        "rookie2027:Deuce Alexander": "65–100",
+        "rookie2027:Ryan Wingo": "65–100",
+        "rookie2027:Wyatt Young": "65–100",
+        "rookie2027:Mario Craver": "65–100",
+        "rookie2027:Terrance Carter Jr.": "65–100",
+        "rookie2027:LJ Martin": "101+",
+        "rookie2027:Wayshawn Parker": "101+",
+        "rookie2027:Jayden Maiava": "101+",
+        "rookie2027:Isaac Brown": "101+",
+        "rookie2027:Raleek Brown": "101+",
+        "rookie2027:Chris Marshall": "101+",
+        "rookie2027:Nate Frazier": "101+",
+        "rookie2027:Jordan Faison": "101+",
+        "rookie2027:DJ Vonnahme": "101+",
+        "rookie2027:Justice Haynes": "101+",
+        "rookie2027:Gunner Stockton": "101+",
+        "rookie2027:Amare Thomas": "101+",
+        "rookie2027:Junior Sherrill": "101+",
+        "rookie2027:Antwan Raymond": "101+",
+        "rookie2027:Bryant Wesco Jr.": "101+",
+        "rookie2027:Tre Richardson": "101+",
+        "rookie2027:Omarion Miller": "101+",
+        "rookie2027:Sam Leavitt": "101+",
+        "rookie2027:Cam Cook": "101+",
+        "rookie2027:Mark Fletcher Jr.": "101+",
+        "rookie2027:Rocky Beers": "101+",
+        "rookie2027:Dylan Riley": "101+",
+        "rookie2027:Isaiah Sategna III": "101+",
+        "rookie2027:Benjamin Brahmer": "101+",
+        "rookie2027:Wayne Knight": "101+",
+        "rookie2027:Duce Robinson": "101+",
+        "rookie2027:Griffin Wilde": "101+",
+        "rookie2027:Anthony Evans III": "101+",
+        "rookie2027:Brendan Sorsby": "101+",
+        "rookie2027:DeSean Bishop": "101+",
+        "rookie2027:CJ Bailey": "101+",
+        "rookie2027:Jamal Roberts": "101+",
+        "rookie2027:Peter Clarke": "101+",
+        "rookie2027:Cooper Barkate": "101+",
+        "rookie2027:Mike Matthews": "101+",
+        "rookie2027:Demond Williams Jr.": "101+",
+        "rookie2027:Que'Sean Brown": "101+",
+        "rookie2027:Chase Sowell": "101+",
+        "rookie2027:Keyjuan Brown": "101+",
+        "rookie2027:Chris Dawn Jr.": "101+",
+        "rookie2027:DeAndre Moore Jr.": "101+",
+        "rookie2027:King Miller": "101+",
+        "rookie2027:Darius Taylor": "101+",
+        "rookie2027:Hollywood Smothers": "101+",
+        "rookie2027:Jai'Den Thomas": "101+",
+        "rookie2027:T.J. Moore": "101+",
+        "rookie2027:Jalen Buckley": "101+",
+        "rookie2027:Quintrevion Wisner": "101+",
+        "rookie2027:Josh Hoover": "101+",
+        "rookie2027:Cam Edwards": "101+",
+        "rookie2027:DJ Lagway": "101+"
+      },
+      "units": "DDF model-value scale; source draws are season points / 17, not active-game PPG.",
+      "randomStreams": "Per-player keyed streams preserve every other player’s draws when the pool changes.",
+      "drawMethod": "Independent empirical outcome draw for every player, with replacement; supplied nonnegative sample weights apply, otherwise uniform. Rerun the full DDF engine and its waiver levels for each joint draw.",
+      "weightedPlayers": 272,
+      "probabilityDefinition": "Fraction of simulated DDF values greater than 1e-9. Not a calibrated individual probability.",
+      "rookiePooling": "Rookies with identical position, draft scenario and samples share pooled estimates. Outcomes are drawn independently. Monte Carlo SE uses per-trial group averages, preserving within-trial covariance.",
+      "monteCarloError": "Reported standard errors describe finite simulation noise only; they exclude model, sampling and data uncertainty.",
+      "limitations": [
+        "Independent draws omit shared team/QB/role correlations and mutually exclusive roster outcomes.",
+        "Historical comparison marginals have not been calibrated as individual player probability distributions.",
+        "Values depend on the incomplete forecast pool and selected roster/scoring assumptions.",
+        "Model values are not future trade-chart market prices."
+      ],
+      "engine": "DDF projection pipeline, expected-starts mode; ARC paired-exposure extension; scoring and recorded games drawn together; availability applied once.",
+      "valuation": {
+        "version": "arc-ddf-paired-exposure/3",
+        "source": {
+          "repository": "datadrivenfootball/fantasy-tools",
+          "commit": "185a7d5eede184e7a6eb3780693207e2cb4659f1",
+          "path": "app/trade-value-chart/assets/lineup-parameters.json",
+          "gitBlob": "78b7a84120935aecb2ce986f434e5add57f61989",
+          "sha256": "257152367b7ed1c7e328b4a8c912fa6bbbdd1bfe87aa84369b69a1d903039386",
+          "engineGitBlob": "96e59c49ed500d792394c2a980040755ae13ec79"
+        },
+        "lineup": {
+          "objective": "season",
+          "injury_history": "recent",
+          "league_weeks": {
+            "regular_season_end": 14,
+            "playoff_weeks": [
+              15,
+              17
+            ]
+          },
+          "content_week": 0,
+          "projection_confidence": 1,
+          "window": [
+            1,
+            17
+          ],
+          "bye": 0.058823529411764705,
+          "horizon_weeks": 8.5,
+          "positions": {
+            "QB": {
+              "m": 0.1176703516947085,
+              "sigma_rel": 0.1544820720183367,
+              "sigma_floor": 0.8605489527040282
+            },
+            "RB": {
+              "m": 0.14426192675379015,
+              "sigma_rel": 0.36029975819558496,
+              "sigma_floor": 0.8687254665867311
+            },
+            "WR": {
+              "m": 0.10676195477212269,
+              "sigma_rel": 0.2193694256379934,
+              "sigma_floor": 0.8206913640643481
+            },
+            "TE": {
+              "m": 0.15103702474903405,
+              "sigma_rel": 0.21515289151105188,
+              "sigma_floor": 0.7194072212592811
+            }
+          }
+        },
+        "assumptions": {
+          "window": "Full 17-week fantasy season; content_week=0, regular season through week 14, playoffs weeks 15–17.",
+          "byes": "Schedule-neutral planning assumption: one bye per team in the fantasy window, 1/17. No 2026 team bye assignments reused.",
+          "parameters": "DDF projection-spread parameters remain pinned. Original positional injury hazards are retained for reference; ARC contribution availability and starter vacancies use paired player participation. DDF bench-seat usage heuristics remain unchanged.",
+          "units": "Native = normalized season points / paired recorded games. Player calendar availability = (1-bye) * paired games / 17. Their product times 17 equals (1-bye) * the original season points. Each historical draw pairs scoring and games from the same outcome. Positional injury hazards are not multiplied again. Starter vacancy probability is calculated from the current allocation’s player availability. This is an explicit ARC extension of DDF expected starts, not an unchanged upstream projection convention.",
+          "value": "Single ARC projection source; not the published trade-chart blend or a future market-price forecast."
+        },
+        "method": "expected-starts",
+        "benchShare": "Computed within every joint draw; not fixed at 15%."
+      },
+      "requestKey": "{\"release\":\"history-69f3ca6d27267c30\",\"sourceRevision\":\"8db2f1d8a06b9182\",\"engine\":\"0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d\",\"pricing\":{\"extension\":{\"version\":\"arc-paired-exposure/1\",\"schema\":\"arc-ddf-engine-extension/1\",\"upstream\":\"185a7d5eede184e7a6eb3780693207e2cb4659f1\",\"upstreamEngineSha256\":\"7c399b9e3c03962ce8e3be4197b7c64e7838fda30ab29be440ac3c6e3121fe74\",\"derivedEngineSha256\":\"0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d\",\"generator\":\"research_pipeline/build_arc_ddf_engine.cjs\",\"extension\":\"Optional lineup.arc_availability map, for ARC projection source only. Conditional scoring uses paired player participation once; starter vacancy rate is the mean unavailability of this allocation’s starters. Unchanged behavior with no map.\",\"policy\":\"Retains DDF Normal level uncertainty, seven-player waiver band, seat allocation and positional budgets. Binomial vacancies retain the DDF equal-rate independence approximation.\"},\"version\":\"arc-ddf-paired-exposure/3\",\"forecastYear\":2027,\"source\":{\"repository\":\"datadrivenfootball/fantasy-tools\",\"commit\":\"185a7d5eede184e7a6eb3780693207e2cb4659f1\",\"path\":\"app/trade-value-chart/assets/lineup-parameters.json\",\"gitBlob\":\"78b7a84120935aecb2ce986f434e5add57f61989\",\"sha256\":\"257152367b7ed1c7e328b4a8c912fa6bbbdd1bfe87aa84369b69a1d903039386\",\"engineGitBlob\":\"96e59c49ed500d792394c2a980040755ae13ec79\"},\"assumptions\":{\"window\":\"Full 17-week fantasy season; content_week=0, regular season through week 14, playoffs weeks 15–17.\",\"byes\":\"Schedule-neutral planning assumption: one bye per team in the fantasy window, 1/17. No 2026 team bye assignments reused.\",\"parameters\":\"DDF projection-spread parameters remain pinned. Original positional injury hazards are retained for reference; ARC contribution availability and starter vacancies use paired player participation. DDF bench-seat usage heuristics remain unchanged.\",\"units\":\"Native = normalized season points / paired recorded games. Player calendar availability = (1-bye) * paired games / 17. Their product times 17 equals (1-bye) * the original season points. Each historical draw pairs scoring and games from the same outcome. Positional injury hazards are not multiplied again. Starter vacancy probability is calculated from the current allocation’s player availability. This is an explicit ARC extension of DDF expected starts, not an unchanged upstream projection convention.\",\"value\":\"Single ARC projection source; not the published trade-chart blend or a future market-price forecast.\"},\"lineup\":{\"objective\":\"season\",\"injury_history\":\"recent\",\"league_weeks\":{\"regular_season_end\":14,\"playoff_weeks\":[15,17]},\"content_week\":0,\"projection_confidence\":1,\"window\":[1,17],\"bye\":0.058823529411764705,\"horizon_weeks\":8.5,\"positions\":{\"QB\":{\"m\":0.1176703516947085,\"sigma_rel\":0.1544820720183367,\"sigma_floor\":0.8605489527040282},\"RB\":{\"m\":0.14426192675379015,\"sigma_rel\":0.36029975819558496,\"sigma_floor\":0.8687254665867311},\"WR\":{\"m\":0.10676195477212269,\"sigma_rel\":0.2193694256379934,\"sigma_floor\":0.8206913640643481},\"TE\":{\"m\":0.15103702474903405,\"sigma_rel\":0.21515289151105188,\"sigma_floor\":0.7194072212592811}}}},\"setting\":{\"teams\":12,\"slots\":{\"QB\":1,\"RB\":2,\"WR\":2,\"TE\":1},\"flex\":1,\"superflex\":0,\"bench_per_team\":7,\"bench_share_override\":null},\"scoring\":\"ppr\",\"pool\":[\"00-0023459:2026:partial\",\"00-0026498:2026:partial\",\"00-0029604:2026:partial\",\"00-0030279:2026:partial\",\"00-0030506:2026:partial\",\"00-0030565:2026:partial\",\"00-0031381:2026:partial\",\"00-0031408:2026:partial\",\"00-0031503:2026:partial\",\"00-0031588:2026:partial\",\"00-0031610:2026:partial\",\"00-0032104:2026:partial\",\"00-0032464:2026:partial\",\"00-0032764:2026:partial\",\"00-0032950:2026:partial\",\"00-0032951:2026:partial\",\"00-0033077:2026:partial\",\"00-0033090:2026:partial\",\"00-0033106:2026:partial\",\"00-0033110:2026:partial\",\"00-0033119:2026:partial\",\"00-0033280:2026:partial\",\"00-0033288:2026:partial\",\"00-0033293:2026:partial\",\"00-0033307:2026:partial\",\"00-0033526:2026:partial\",\"00-0033537:2026:partial\",\"00-0033555:2026:partial\",\"00-0033699:2026:partial\",\"00-0033873:2026:partial\",\"00-0033881:2026:partial\",\"00-0033906:2026:partial\",\"00-0033908:2026:partial\",\"00-0033921:2026:partial\",\"00-0034348:2026:partial\",\"00-0034351:2026:partial\",\"00-0034383:2026:partial\",\"00-0034753:2026:partial\",\"00-0034796:2026:partial\",\"00-0034827:2026:partial\",\"00-0034829:2026:partial\",\"00-0034844:2026:partial\",\"00-0034855:2026:partial\",\"00-0034857:2026:partial\",\"00-0034869:2026:partial\",\"00-0034960:2026:partial\",\"00-0034975:2026:partial\",\"00-0035208:2026:partial\",\"00-0035228:2026:partial\",\"00-0035229:2026:partial\",\"00-0035250:2026:partial\",\"00-0035261:2026:partial\",\"00-0035537:2026:partial\",\"00-0035640:2026:partial\",\"00-0035644:2026:partial\",\"00-0035659:2026:partial\",\"00-0035676:2026:partial\",\"00-0035685:2026:partial\",\"00-0035689:2026:partial\",\"00-0035704:2026:partial\",\"00-0035710:2026:partial\",\"00-0035719:2026:partial\",\"00-0035891:2026:partial\",\"00-0035993:2026:partial\",\"00-0036040:2026:partial\",\"00-0036139:2026:partial\",\"00-0036158:2026:partial\",\"00-0036223:2026:partial\",\"00-0036244:2026:partial\",\"00-0036264:2026:partial\",\"00-0036275:2026:partial\",\"00-0036309:2026:partial\",\"00-0036322:2026:partial\",\"00-0036355:2026:partial\",\"00-0036358:2026:partial\",\"00-0036389:2026:partial\",\"00-0036407:2026:partial\",\"00-0036410:2026:partial\",\"00-0036442:2026:partial\",\"00-0036550:2026:partial\",\"00-0036554:2026:partial\",\"00-0036555:2026:partial\",\"00-0036613:2026:partial\",\"00-0036637:2026:partial\",\"00-0036875:2026:partial\",\"00-0036893:2026:partial\",\"00-0036894:2026:partial\",\"00-0036900:2026:partial\",\"00-0036912:2026:partial\",\"00-0036919:2026:partial\",\"00-0036963:2026:partial\",\"00-0036970:2026:partial\",\"00-0036971:2026:partial\",\"00-0036973:2026:partial\",\"00-0036997:2026:partial\",\"00-0037005:2026:partial\",\"00-0037120:2026:partial\",\"00-0037157:2026:partial\",\"00-0037228:2026:partial\",\"00-0037238:2026:partial\",\"00-0037239:2026:partial\",\"00-0037240:2026:partial\",\"00-0037247:2026:partial\",\"00-0037248:2026:partial\",\"00-0037252:2026:partial\",\"00-0037256:2026:partial\",\"00-0037261:2026:partial\",\"00-0037263:2026:partial\",\"00-0037291:2026:partial\",\"00-0037525:2026:partial\",\"00-0037545:2026:partial\",\"00-0037614:2026:partial\",\"00-0037740:2026:partial\",\"00-0037741:2026:partial\",\"00-0037742:2026:partial\",\"00-0037744:2026:partial\",\"00-0037746:2026:partial\",\"00-0037809:2026:partial\",\"00-0037816:2026:partial\",\"00-0037834:2026:partial\",\"00-0037838:2026:partial\",\"00-0037840:2026:partial\",\"00-0038041:2026:partial\",\"00-0038046:2026:partial\",\"00-0038098:2026:partial\",\"00-0038117:2026:partial\",\"00-0038120:2026:partial\",\"00-0038124:2026:partial\",\"00-0038128:2026:partial\",\"00-0038129:2026:partial\",\"00-0038134:2026:partial\",\"00-0038393:2026:partial\",\"00-0038454:2026:partial\",\"00-0038542:2026:partial\",\"00-0038543:2026:partial\",\"00-0038544:2026:partial\",\"00-0038551:2026:partial\",\"00-0038555:2026:partial\",\"00-0038558:2026:partial\",\"00-0038559:2026:partial\",\"00-0038563:2026:partial\",\"00-0038597:2026:partial\",\"00-0038606:2026:partial\",\"00-0038608:2026:partial\",\"00-0038611:2026:partial\",\"00-0038618:2026:partial\",\"00-0038621:2026:partial\",\"00-0038685:2026:partial\",\"00-0038705:2026:partial\",\"00-0038797:2026:partial\",\"00-0038933:2026:partial\",\"00-0038935:2026:partial\",\"00-0038976:2026:partial\",\"00-0038977:2026:partial\",\"00-0038994:2026:partial\",\"00-0038996:2026:partial\",\"00-0038997:2026:partial\",\"00-0039021:2026:partial\",\"00-0039032:2026:partial\",\"00-0039041:2026:partial\",\"00-0039064:2026:partial\",\"00-0039065:2026:partial\",\"00-0039066:2026:partial\",\"00-0039067:2026:partial\",\"00-0039075:2026:partial\",\"00-0039139:2026:partial\",\"00-0039150:2026:partial\",\"00-0039163:2026:partial\",\"00-0039299:2026:partial\",\"00-0039337:2026:partial\",\"00-0039338:2026:partial\",\"00-0039361:2026:partial\",\"00-0039364:2026:partial\",\"00-0039384:2026:partial\",\"00-0039391:2026:partial\",\"00-0039410:2026:partial\",\"00-0039424:2026:partial\",\"00-0039451:2026:partial\",\"00-0039491:2026:partial\",\"00-0039530:2026:partial\",\"00-0039732:2026:partial\",\"00-0039738:2026:partial\",\"00-0039739:2026:partial\",\"00-0039746:2026:partial\",\"00-0039793:2026:partial\",\"00-0039794:2026:partial\",\"00-0039798:2026:partial\",\"00-0039811:2026:partial\",\"00-0039849:2026:partial\",\"00-0039851:2026:partial\",\"00-0039874:2026:partial\",\"00-0039875:2026:partial\",\"00-0039880:2026:partial\",\"00-0039890:2026:partial\",\"00-0039893:2026:partial\",\"00-0039894:2026:partial\",\"00-0039901:2026:partial\",\"00-0039910:2026:partial\",\"00-0039915:2026:partial\",\"00-0039917:2026:partial\",\"00-0039918:2026:partial\",\"00-0039919:2026:partial\",\"00-0039923:2026:partial\",\"00-0040009:2026:partial\",\"00-0040024:2026:partial\",\"00-0040122:2026:partial\",\"00-0040124:2026:partial\",\"00-0040126:2026:partial\",\"00-0040128:2026:partial\",\"00-0040129:2026:partial\",\"00-0040134:2026:partial\",\"00-0040138:2026:partial\",\"00-0040142:2026:partial\",\"00-0040154:2026:partial\",\"00-0040162:2026:partial\",\"00-0040170:2026:partial\",\"00-0040187:2026:partial\",\"00-0040189:2026:partial\",\"00-0040198:2026:partial\",\"00-0040236:2026:partial\",\"00-0040237:2026:partial\",\"00-0040242:2026:partial\",\"00-0040466:2026:partial\",\"00-0040556:2026:partial\",\"00-0040563:2026:partial\",\"00-0040583:2026:partial\",\"00-0040584:2026:partial\",\"00-0040590:2026:partial\",\"00-0040644:2026:partial\",\"00-0040663:2026:partial\",\"00-0040666:2026:partial\",\"00-0040667:2026:partial\",\"00-0040669:2026:partial\",\"00-0040676:2026:partial\",\"00-0040705:2026:partial\",\"00-0040715:2026:partial\",\"00-0040719:2026:partial\",\"00-0040727:2026:partial\",\"00-0040729:2026:partial\",\"00-0040730:2026:partial\",\"00-0040734:2026:partial\",\"00-0040735:2026:partial\",\"00-0040736:2026:partial\",\"00-0040743:2026:partial\",\"00-0040784:2026:partial\",\"00-0040785:2026:partial\",\"00-0040867:2026:partial\",\"00-0040870:2026:partial\",\"00-0040878:2026:partial\",\"00-0041013:2026:partial\",\"00-0041027:2026:partial\",\"00-0041032:2026:partial\",\"00-0041037:2026:partial\",\"00-0041040:2026:partial\",\"00-0041042:2026:partial\",\"00-0041048:2026:partial\",\"00-0041052:2026:partial\",\"00-0041067:2026:partial\",\"00-0041100:2026:partial\",\"00-0041125:2026:partial\",\"00-0041251:2026:partial\",\"00-0041326:2026:partial\",\"00-0041395:2026:partial\",\"00-0041438:2026:partial\",\"00-0041489:2026:partial\",\"00-0041496:2026:partial\",\"00-0041511:2026:partial\",\"00-0041512:2026:partial\",\"00-0041523:2026:partial\",\"00-0041525:2026:partial\",\"00-0041529:2026:partial\",\"00-0041547:2026:partial\",\"rookie2027:Ahmad Hardy\",\"rookie2027:Amare Thomas\",\"rookie2027:Anthony Evans III\",\"rookie2027:Antwan Raymond\",\"rookie2027:Arch Manning\",\"rookie2027:Austin Simmons\",\"rookie2027:Benjamin Brahmer\",\"rookie2027:Brendan Sorsby\",\"rookie2027:Bryant Wesco Jr.\",\"rookie2027:CJ Bailey\",\"rookie2027:CJ Carr\",\"rookie2027:Cam Coleman\",\"rookie2027:Cam Cook\",\"rookie2027:Cam Edwards\",\"rookie2027:Charlie Becker\",\"rookie2027:Chase Sowell\",\"rookie2027:Chris Dawn Jr.\",\"rookie2027:Chris Marshall\",\"rookie2027:Cooper Barkate\",\"rookie2027:DJ Lagway\",\"rookie2027:DJ Vonnahme\",\"rookie2027:Dante Moore\",\"rookie2027:Darian Mensah\",\"rookie2027:Darius Taylor\",\"rookie2027:DeAndre Moore Jr.\",\"rookie2027:DeSean Bishop\",\"rookie2027:Demond Williams Jr.\",\"rookie2027:Deuce Alexander\",\"rookie2027:Drake Lindsey\",\"rookie2027:Drew Mestemaker\",\"rookie2027:Duce Robinson\",\"rookie2027:Dylan Riley\",\"rookie2027:Griffin Wilde\",\"rookie2027:Gunner Stockton\",\"rookie2027:Hollywood Smothers\",\"rookie2027:Isaac Brown\",\"rookie2027:Isaiah Sategna III\",\"rookie2027:Jackson Harris\",\"rookie2027:Jadan Baugh\",\"rookie2027:Jai'Den Thomas\",\"rookie2027:Jalen Buckley\",\"rookie2027:Jamal Roberts\",\"rookie2027:Jamari Johnson\",\"rookie2027:Jayden Maiava\",\"rookie2027:Jeremiah Smith\",\"rookie2027:Jordan Faison\",\"rookie2027:Josh Hoover\",\"rookie2027:Julian Sayin\",\"rookie2027:Junior Sherrill\",\"rookie2027:Justice Haynes\",\"rookie2027:KJ Duff\",\"rookie2027:Kewan Lacy\",\"rookie2027:Keyjuan Brown\",\"rookie2027:King Miller\",\"rookie2027:LJ Martin\",\"rookie2027:LaNorris Sellers\",\"rookie2027:Luke Reynolds\",\"rookie2027:Mario Craver\",\"rookie2027:Mark Fletcher Jr.\",\"rookie2027:Mike Matthews\",\"rookie2027:Nate Frazier\",\"rookie2027:Nick Marsh\",\"rookie2027:Omarion Miller\",\"rookie2027:Peter Clarke\",\"rookie2027:Que'Sean Brown\",\"rookie2027:Quintrevion Wisner\",\"rookie2027:Raleek Brown\",\"rookie2027:Reed Harris\",\"rookie2027:Rocky Beers\",\"rookie2027:Ryan Coleman-Williams\",\"rookie2027:Ryan Wingo\",\"rookie2027:Sam Leavitt\",\"rookie2027:T.J. Moore\",\"rookie2027:Terrance Carter Jr.\",\"rookie2027:Tre Richardson\",\"rookie2027:Trey’Dez Green\",\"rookie2027:Trinidad Chambliss\",\"rookie2027:Wayne Knight\",\"rookie2027:Wayshawn Parker\",\"rookie2027:Wyatt Young\"],\"scenarios\":[[\"rookie2027:Ahmad Hardy\",\"33–64\"],[\"rookie2027:Amare Thomas\",\"101+\"],[\"rookie2027:Anthony Evans III\",\"101+\"],[\"rookie2027:Antwan Raymond\",\"101+\"],[\"rookie2027:Arch Manning\",\"1–32\"],[\"rookie2027:Austin Simmons\",\"33–64\"],[\"rookie2027:Benjamin Brahmer\",\"101+\"],[\"rookie2027:Brendan Sorsby\",\"101+\"],[\"rookie2027:Bryant Wesco Jr.\",\"101+\"],[\"rookie2027:Cam Coleman\",\"1–32\"],[\"rookie2027:Cam Cook\",\"101+\"],[\"rookie2027:Cam Edwards\",\"101+\"],[\"rookie2027:Charlie Becker\",\"1–32\"],[\"rookie2027:Chase Sowell\",\"101+\"],[\"rookie2027:Chris Dawn Jr.\",\"101+\"],[\"rookie2027:Chris Marshall\",\"101+\"],[\"rookie2027:CJ Bailey\",\"101+\"],[\"rookie2027:CJ Carr\",\"1–32\"],[\"rookie2027:Cooper Barkate\",\"101+\"],[\"rookie2027:Dante Moore\",\"1–32\"],[\"rookie2027:Darian Mensah\",\"33–64\"],[\"rookie2027:Darius Taylor\",\"101+\"],[\"rookie2027:DeAndre Moore Jr.\",\"101+\"],[\"rookie2027:Demond Williams Jr.\",\"101+\"],[\"rookie2027:DeSean Bishop\",\"101+\"],[\"rookie2027:Deuce Alexander\",\"65–100\"],[\"rookie2027:DJ Lagway\",\"101+\"],[\"rookie2027:DJ Vonnahme\",\"101+\"],[\"rookie2027:Drake Lindsey\",\"65–100\"],[\"rookie2027:Drew Mestemaker\",\"1–32\"],[\"rookie2027:Duce Robinson\",\"101+\"],[\"rookie2027:Dylan Riley\",\"101+\"],[\"rookie2027:Griffin Wilde\",\"101+\"],[\"rookie2027:Gunner Stockton\",\"101+\"],[\"rookie2027:Hollywood Smothers\",\"101+\"],[\"rookie2027:Isaac Brown\",\"101+\"],[\"rookie2027:Isaiah Sategna III\",\"101+\"],[\"rookie2027:Jackson Harris\",\"33–64\"],[\"rookie2027:Jadan Baugh\",\"1–32\"],[\"rookie2027:Jai'Den Thomas\",\"101+\"],[\"rookie2027:Jalen Buckley\",\"101+\"],[\"rookie2027:Jamal Roberts\",\"101+\"],[\"rookie2027:Jamari Johnson\",\"1–32\"],[\"rookie2027:Jayden Maiava\",\"101+\"],[\"rookie2027:Jeremiah Smith\",\"1–32\"],[\"rookie2027:Jordan Faison\",\"101+\"],[\"rookie2027:Josh Hoover\",\"101+\"],[\"rookie2027:Julian Sayin\",\"65–100\"],[\"rookie2027:Junior Sherrill\",\"101+\"],[\"rookie2027:Justice Haynes\",\"101+\"],[\"rookie2027:Kewan Lacy\",\"33–64\"],[\"rookie2027:Keyjuan Brown\",\"101+\"],[\"rookie2027:King Miller\",\"101+\"],[\"rookie2027:KJ Duff\",\"33–64\"],[\"rookie2027:LaNorris Sellers\",\"33–64\"],[\"rookie2027:LJ Martin\",\"101+\"],[\"rookie2027:Luke Reynolds\",\"33–64\"],[\"rookie2027:Mario Craver\",\"65–100\"],[\"rookie2027:Mark Fletcher Jr.\",\"101+\"],[\"rookie2027:Mike Matthews\",\"101+\"],[\"rookie2027:Nate Frazier\",\"101+\"],[\"rookie2027:Nick Marsh\",\"1–32\"],[\"rookie2027:Omarion Miller\",\"101+\"],[\"rookie2027:Peter Clarke\",\"101+\"],[\"rookie2027:Que'Sean Brown\",\"101+\"],[\"rookie2027:Quintrevion Wisner\",\"101+\"],[\"rookie2027:Raleek Brown\",\"101+\"],[\"rookie2027:Reed Harris\",\"33–64\"],[\"rookie2027:Rocky Beers\",\"101+\"],[\"rookie2027:Ryan Coleman-Williams\",\"33–64\"],[\"rookie2027:Ryan Wingo\",\"65–100\"],[\"rookie2027:Sam Leavitt\",\"101+\"],[\"rookie2027:T.J. Moore\",\"101+\"],[\"rookie2027:Terrance Carter Jr.\",\"65–100\"],[\"rookie2027:Tre Richardson\",\"101+\"],[\"rookie2027:Trey’Dez Green\",\"1–32\"],[\"rookie2027:Trinidad Chambliss\",\"1–32\"],[\"rookie2027:Wayne Knight\",\"101+\"],[\"rookie2027:Wayshawn Parker\",\"101+\"],[\"rookie2027:Wyatt Young\",\"65–100\"]],\"overrides\":[]}"
+    }
+  },
+  "beforeAfter": {
+    "baselineSourceCommit": "93cca45817edc3c8a067dbdc3d7ae107985de1cd",
+    "basis": "Primary prices now use the requested projection estimand. Separate model/scoring changes, pricing-target correction and currency conversion; do not attribute every change to one cause.",
+    "players": [
+      {
+        "key": "00-0034857:2026:partial",
+        "name": "Josh Allen",
+        "points": 252.28027563786833,
+        "games": 13.289505591054546,
+        "projectedDdf": 18.82386335447859,
+        "projectedDraftValue": 19.2080238311006,
+        "modelCaseLow": 12.879049249276177,
+        "modelCaseHigh": 34.44010978913859,
+        "modelCases": [
+          {
+            "model": "retained",
+            "label": "Earlier skill forecast",
+            "value": 14.615286598494475,
+            "draftValue": 14.91355775356579
+          },
+          {
+            "model": "paired_repair",
+            "label": "Paired mean repair",
+            "value": 12.621468264290653,
+            "draftValue": 12.879049249276177
+          },
+          {
+            "model": "season_workload",
+            "label": "Season workload mean",
+            "value": 27.59105248722749,
+            "draftValue": 28.154135191048457
+          },
+          {
+            "model": "persistence",
+            "label": "Hold recorded production and participation",
+            "value": 33.75130759335582,
+            "draftValue": 34.44010978913859
+          },
+          {
+            "model": "previous",
+            "label": "Previous active forecast",
+            "value": 14.873338624486362,
+            "draftValue": 15.176876147435063
+          },
+          {
+            "model": "levelRidge",
+            "label": "Season-total level model",
+            "value": 17.824300503405155,
+            "draftValue": 18.188061738168525
+          },
+          {
+            "model": "anchorRidge",
+            "label": "Own-history residual model",
+            "value": 31.715604716980334,
+            "draftValue": 32.36286195610238
+          }
+        ],
+        "outcomeMeanDraftValue": 13.078525960744003,
+        "outcomeMedian": 7.182560920043297,
+        "outcomeP10": 0,
+        "outcomeP90": 37.046257639702226,
+        "observedDrawsAbove100": 0.00390625,
+        "pointsAt2026Pace": 399.806,
+        "sameVeteranPool2026PaceValue": 31.971571226930553,
+        "sameVeteranPool2027ProjectedValue": 18.077038936229886,
+        "frozen2026CompositeDdf": 32.94255184745174,
+        "frozen2026CompositeDraftValue": 33.614848823930345,
+        "skills": {
+          "current": {
+            "passing": 13.908000000000001,
+            "rushing": 9.5,
+            "air": -0.08,
+            "short": 0.19,
+            "finish": 0,
+            "misc": -7.105427357601002e-16
+          },
+          "projectedConditional": {
+            "passing": 15.273293182904311,
+            "rushing": 3.506383048492634,
+            "air": 0.0019859716292329084,
+            "short": 0.00966361735549948,
+            "finish": 0.023176895015178153,
+            "misc": -3.456837407856911e-16
+          },
+          "modelWeights": {
+            "previous": 0.7322249931697877,
+            "levelRidge": 0.0730897266486382,
+            "anchorRidge": 0.194685280181574
+          },
+          "measuredRole": "Position-wide past-error blend; paired support retained",
+          "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+          "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+        }
+      },
+      {
+        "key": "00-0038543:2026:partial",
+        "name": "Jaxon Smith-Njigba",
+        "points": 293.5839156067684,
+        "games": 15.02331498358793,
+        "projectedDdf": 77.53578137797,
+        "projectedDraftValue": 79.1181442632347,
+        "modelCaseLow": 75.94727349434808,
+        "modelCaseHigh": 85.62573625609497,
+        "modelCases": [
+          {
+            "model": "retained",
+            "label": "Earlier skill forecast",
+            "value": 77.02095983204765,
+            "draftValue": 78.59281615515066
+          },
+          {
+            "model": "paired_repair",
+            "label": "Paired mean repair",
+            "value": 83.91322153097308,
+            "draftValue": 85.62573625609497
+          },
+          {
+            "model": "season_workload",
+            "label": "Season workload mean",
+            "value": 76.2837817903753,
+            "draftValue": 77.84059366364826
+          },
+          {
+            "model": "persistence",
+            "label": "Hold recorded production and participation",
+            "value": 74.42832802446111,
+            "draftValue": 75.94727349434808
+          },
+          {
+            "model": "previous",
+            "label": "Previous active forecast",
+            "value": 77.87438258911986,
+            "draftValue": 79.46365570318353
+          },
+          {
+            "model": "levelRidge",
+            "label": "Season-total level model",
+            "value": 78.36709731722651,
+            "draftValue": 79.9664258339046
+          },
+          {
+            "model": "anchorRidge",
+            "label": "Own-history residual model",
+            "value": 77.115163257941,
+            "draftValue": 78.68894209993981
+          }
+        ],
+        "outcomeMeanDraftValue": 49.67268331978069,
+        "outcomeMedian": 50.45860436738202,
+        "outcomeP10": 22.72279454867749,
+        "outcomeP90": 74.66840642100568,
+        "observedDrawsAbove100": 0,
+        "pointsAt2026Pace": 447.372,
+        "sameVeteranPool2026PaceValue": 73.33907144385162,
+        "sameVeteranPool2027ProjectedValue": 77.64818191346673,
+        "frozen2026CompositeDdf": 69.59356324219321,
+        "frozen2026CompositeDraftValue": 71.0138400430543,
+        "skills": {
+          "current": {
+            "passing": 0.05600000000000001,
+            "rushing": 0.29000000000000004,
+            "air": 7.880000000000001,
+            "short": 12.09,
+            "finish": 6,
+            "misc": -5.329070518200751e-16
+          },
+          "projectedConditional": {
+            "passing": 0.01041786924336348,
+            "rushing": 0.21214615680851487,
+            "air": 5.983439269400927,
+            "short": 9.932133118960573,
+            "finish": 3.233294870277932,
+            "misc": 0.01632699240473191
+          },
+          "modelWeights": {
+            "retained": 0.8103331915594373,
+            "pairedRepair": 0.08559817843575021,
+            "seasonWorkload": 0.10406863000481249
+          },
+          "measuredRole": "Position-wide past-error blend; paired support retained",
+          "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+          "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+        }
+      },
+      {
+        "key": "00-0039075:2026:partial",
+        "name": "Puka Nacua",
+        "points": 255.55541538667347,
+        "games": 13.998758895826896,
+        "projectedDdf": 63.94543694104158,
+        "projectedDraftValue": 65.2504458582057,
+        "modelCaseLow": 48.640544805451476,
+        "modelCaseHigh": 75.39620936865497,
+        "modelCases": [
+          {
+            "model": "retained",
+            "label": "Earlier skill forecast",
+            "value": 61.502842000185474,
+            "draftValue": 62.75800204100558
+          },
+          {
+            "model": "paired_repair",
+            "label": "Paired mean repair",
+            "value": 72.87014078543572,
+            "draftValue": 74.35728651575073
+          },
+          {
+            "model": "season_workload",
+            "label": "Season workload mean",
+            "value": 73.88828518128186,
+            "draftValue": 75.39620936865497
+          },
+          {
+            "model": "persistence",
+            "label": "Hold recorded production and participation",
+            "value": 47.667733909342445,
+            "draftValue": 48.640544805451476
+          },
+          {
+            "model": "previous",
+            "label": "Previous active forecast",
+            "value": 64.22486763320943,
+            "draftValue": 65.53557921756064
+          },
+          {
+            "model": "levelRidge",
+            "label": "Season-total level model",
+            "value": 64.63074548863922,
+            "draftValue": 65.94974029452982
+          },
+          {
+            "model": "anchorRidge",
+            "label": "Own-history residual model",
+            "value": 63.59825354763873,
+            "draftValue": 64.89617708942728
+          }
+        ],
+        "outcomeMeanDraftValue": 40.585413810598055,
+        "outcomeMedian": 41.97344919212313,
+        "outcomeP10": 10.628929729352537,
+        "outcomeP90": 64.49966319112616,
+        "observedDrawsAbove100": 0,
+        "pointsAt2026Pace": 295.12,
+        "sameVeteranPool2026PaceValue": 47.140904487178716,
+        "sameVeteranPool2027ProjectedValue": 64.49020696658812,
+        "frozen2026CompositeDdf": 0,
+        "frozen2026CompositeDraftValue": 0,
+        "skills": {
+          "current": {
+            "passing": 0,
+            "rushing": 1.4428571428571428,
+            "air": 4.771428571428572,
+            "short": 15.442857142857145,
+            "finish": 3.142857142857143,
+            "misc": -5.075305255429287e-16
+          },
+          "projectedConditional": {
+            "passing": 0.0229562464787504,
+            "rushing": 0.49357610944409114,
+            "air": 4.96532698351614,
+            "short": 9.695192725229218,
+            "finish": 2.836116486619344,
+            "misc": 0.016984672549314007
+          },
+          "modelWeights": {
+            "retained": 0.8103331915594373,
+            "pairedRepair": 0.08559817843575021,
+            "seasonWorkload": 0.10406863000481249
+          },
+          "measuredRole": "Position-wide past-error blend; paired support retained",
+          "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+          "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+        }
+      },
+      {
+        "key": "00-0038542:2026:partial",
+        "name": "Bijan Robinson",
+        "points": 235.9546883135444,
+        "games": 14.043413487318649,
+        "projectedDdf": 54.2559413340077,
+        "projectedDraftValue": 55.363205442865,
+        "modelCaseLow": 49.71125255961597,
+        "modelCaseHigh": 57.55684408553939,
+        "modelCases": [
+          {
+            "model": "retained",
+            "label": "Earlier skill forecast",
+            "value": 55.824555320921,
+            "draftValue": 56.96383196012347
+          },
+          {
+            "model": "paired_repair",
+            "label": "Paired mean repair",
+            "value": 56.4057072038286,
+            "draftValue": 57.55684408553939
+          },
+          {
+            "model": "season_workload",
+            "label": "Season workload mean",
+            "value": 48.717027508423655,
+            "draftValue": 49.71125255961597
+          },
+          {
+            "model": "persistence",
+            "label": "Hold recorded production and participation",
+            "value": 51.894025918192064,
+            "draftValue": 52.95308767162455
+          },
+          {
+            "model": "previous",
+            "label": "Previous active forecast",
+            "value": 54.492110462820364,
+            "draftValue": 55.604194349816694
+          },
+          {
+            "model": "levelRidge",
+            "label": "Season-total level model",
+            "value": 54.83895929296715,
+            "draftValue": 55.958121727517494
+          },
+          {
+            "model": "anchorRidge",
+            "label": "Own-history residual model",
+            "value": 53.96286960509922,
+            "draftValue": 55.06415265826451
+          }
+        ],
+        "outcomeMeanDraftValue": 35.37328066388779,
+        "outcomeMedian": 32.75073426542955,
+        "outcomeP10": 7.581891768867045,
+        "outcomeP90": 64.22825698181283,
+        "observedDrawsAbove100": 0.0029296875,
+        "pointsAt2026Pace": 336.09,
+        "sameVeteranPool2026PaceValue": 52.323523184026165,
+        "sameVeteranPool2027ProjectedValue": 54.14465471722196,
+        "frozen2026CompositeDdf": 64.38651226472356,
+        "frozen2026CompositeDraftValue": 65.70052271910568,
+        "skills": {
+          "current": {
+            "passing": 0,
+            "rushing": 13.11,
+            "air": -0.29,
+            "short": 6.35,
+            "finish": 0.6,
+            "misc": -2.220446049250313e-15
+          },
+          "projectedConditional": {
+            "passing": 0.009069385629737916,
+            "rushing": 10.164816351435844,
+            "air": -0.06201169771661065,
+            "short": 5.800814036651695,
+            "finish": 0.750608416783877,
+            "misc": 0.0017704564208636479
+          },
+          "modelWeights": {
+            "retained": 0.7514396459218116,
+            "pairedRepair": 0.047307323795463874,
+            "seasonWorkload": 0.20125303028272457
+          },
+          "measuredRole": "Position-wide past-error blend; paired support retained",
+          "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+          "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+        }
+      },
+      {
+        "key": "00-0037744:2026:partial",
+        "name": "Trey McBride",
+        "points": 231.25364725237176,
+        "games": 15.530080593312833,
+        "projectedDdf": 44.38324223098644,
+        "projectedDraftValue": 45.28902268468004,
+        "modelCaseLow": 32.42098941753083,
+        "modelCaseHigh": 48.61143594829474,
+        "modelCases": [
+          {
+            "model": "retained",
+            "label": "Earlier skill forecast",
+            "value": 47.63920722932884,
+            "draftValue": 48.61143594829474
+          },
+          {
+            "model": "paired_repair",
+            "label": "Paired mean repair",
+            "value": 31.77256962918022,
+            "draftValue": 32.42098941753083
+          },
+          {
+            "model": "season_workload",
+            "label": "Season workload mean",
+            "value": 33.411327515071235,
+            "draftValue": 34.093191341909424
+          },
+          {
+            "model": "persistence",
+            "label": "Hold recorded production and participation",
+            "value": 34.782561457058016,
+            "draftValue": 35.4924096500592
+          },
+          {
+            "model": "previous",
+            "label": "Previous active forecast",
+            "value": 44.57606303361734,
+            "draftValue": 45.48577860573197
+          },
+          {
+            "model": "levelRidge",
+            "label": "Season-total level model",
+            "value": 44.86077539264868,
+            "draftValue": 45.77630142107008
+          },
+          {
+            "model": "anchorRidge",
+            "label": "Own-history residual model",
+            "value": 44.144097105920366,
+            "draftValue": 45.04499704685751
+          }
+        ],
+        "outcomeMeanDraftValue": 26.804932948251444,
+        "outcomeMedian": 27.667423833704746,
+        "outcomeP10": 1.0922514145222297,
+        "outcomeP90": 48.07133029113479,
+        "observedDrawsAbove100": 0,
+        "pointsAt2026Pace": 287.91818,
+        "sameVeteranPool2026PaceValue": 34.51462197085637,
+        "sameVeteranPool2027ProjectedValue": 43.853421338812645,
+        "frozen2026CompositeDdf": 22.78542914210429,
+        "frozen2026CompositeDraftValue": 23.250437900106423,
+        "skills": {
+          "current": {
+            "passing": 0,
+            "rushing": 0.03636363636363637,
+            "air": 3.9272727272727277,
+            "short": 10.245454545454546,
+            "finish": 2.727272727272727,
+            "misc": -4.844609562000683e-16
+          },
+          "projectedConditional": {
+            "passing": 0,
+            "rushing": 0.033550984716815564,
+            "air": 3.7367227330746573,
+            "short": 7.672114128766401,
+            "finish": 3.176438151142777,
+            "misc": -4.4070853669181997e-16
+          },
+          "modelWeights": {
+            "retained": 0.7480123432497824,
+            "pairedRepair": 0,
+            "seasonWorkload": 0.2519876567502176
+          },
+          "measuredRole": "Position-wide past-error blend; paired support retained",
+          "definition": "Skill channels summarize the reweighted joint outcomes. Workload state predictions distinguish season opportunity regimes; they are not health probabilities or guaranteed jobs. No automatic adaptation bonus.",
+          "interpretation": "Model case spread measures specification sensitivity; it is not a calibrated probability interval."
+        }
+      }
+    ]
+  },
+  "evidence": {
+    "sealedRegistryInputs": [
+      "dist/profiles.json",
+      "dist/outcomes.json",
+      "dist/projection-board.json",
+      "dist/model-meta.json",
+      ".cache/weekly_2008.csv",
+      "research_pipeline/model-experiments-config.json",
+      "research_pipeline/model_experiments.py"
+    ],
+    "retainedArtifacts": [
+      "dist/ddf-engine.js",
+      "dist/arc-ddf-engine.js",
+      "dist/ddf-pricing-config.js",
+      "dist/ddf-reference-bundle.json",
+      "dist/ddf-reference-values.json",
+      "dist/ddf-identity.json",
+      "dist/ddf-participation.json",
+      "dist/draft-values.json",
+      "dist/ddf-outcome-samples.json",
+      "dist/model-release.json",
+      "dist/landing-spots.json",
+      "dist/redteam-draft-values.json",
+      "dist/redteam-outcome-samples.json",
+      "dist/redteam-report.json",
+      "dist/redteam-default-draws.json"
+    ],
+    "legacyReconstructionMaxError": 1.4210854715202004e-13,
+    "pointReleaseValidator": "PASS: source hashes, promotion gates, all displayed scoring/sample means, chronological cutoffs, coverage and 292-player pool.",
+    "commands": [
+      "python3 test_vegas_methods.py",
+      "python3 test_accuracy_diagnosis.py",
+      "python3 test_player_state.py",
+      "python3 test_practical_repair.py",
+      "python3 test_practical_football.py",
+      "python3 test_defense_policy.py",
+      "python3 test_team_environment.py",
+      "node test_rookie_reconciliation.cjs",
+      "node test_exposure_scaling.cjs",
+      "python3 test_returned_review.py",
+      "node test_rookie_pair_audit.cjs",
+      "python3 test_skill_models.py",
+      "node test_skill_values.cjs",
+      "node test_ddf_methodology.cjs",
+      "node test_ddf_dollars.cjs",
+      "node test_ddf_participation.cjs",
+      "node test_ddf_reference.cjs",
+      "node test_ddf_simulation.cjs",
+      "node test_draft_values.cjs",
+      "node test_landings.cjs",
+      "node test_rookie_assumptions.cjs"
+    ],
+    "limits": "Better scoring-distribution diagnostics are not demonstrated better auction decisions. Dollar-replay results are small and mixed. Legacy rookie source-population conflicts are repaired by canonical ID/year with paired points/games/receptions. Future prospect registry migration remains open. Future prospective evaluation, full-role exposure, correlated teammate outcomes, complete coverage and individual rookie models remain open."
+  },
+  "hashes": {
+    "dist/ddf-dollars.js": "859a37d2ba7bade6bb4311d6855d0a704fc92ed8049913c403f685c4e59e7a5e",
+    "dist/draft.html": "38c24714d239e6dad1758dde0a434b698a0b47ba2a32aadc854ac47d72f365a3",
+    "dist/players.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
+    "dist/projection-board.js": "777bdad30c0b27cdb0031f890c4386d0dffc537006e4d0b47d3c32917a20448d",
+    "dist/model-release.js": "6072aacb4c38cccb90fe60eb0045eb3f067195e9d12b2c2c208818c8eb6d8b96",
+    "dist/rookie-cards.js": "229bdbd94e97281086503c61e16852c82049563732d7809cf1d342f45ade61f2",
+    "dist/table-sort.js": "a98ce095fc51b8f1ba355652d59edcd108936aaf71d53df83f93f10b151d8069",
+    "dist/compact-tables.css": "40e90df8fbcbaa73ef7e5bae5fd9421373d017cea02ce20a16b7499a79414cef",
+    "dist/ddf-engine.js": "7c399b9e3c03962ce8e3be4197b7c64e7838fda30ab29be440ac3c6e3121fe74",
+    "dist/arc-ddf-engine.js": "0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d",
+    "dist/arc-ddf-engine-patch.json": "d2ea66298bc1b3ad46bce5fe3536162d127a475972d07757eee57cb016518710",
+    "dist/ddf-participation.json": "a73bca1d0b7dc5292b9d6a8da169f9de33a54ad57c799ce070e2e92b17c66ab7",
+    "dist/ddf-participation.js": "b1f35a689020204e1ea77b1e405ae94a1a989ede31e32048aa9dcdfb1306bec6",
+    "dist/ddf-pricing.js": "e78273a28d90c04e3fedf148ba458d5d512def8a81fea2de24b242c4c0124665",
+    "dist/ddf-pricing-config.js": "1787628a95e215580c74423b2df2fe715eb4425e1ed0bcb32b10f7055b78ba96",
+    "dist/ddf-reference.js": "5bd46c1812fd3c0334dd158fa57aa636fd9cc8462022c9251bf5c5b677ee0bd6",
+    "dist/ddf-reference-league.js": "22281d95f67a17b11c4ff7a1f5fb30ae3ea4feb89fcb0fbad2b8f6545e063668",
+    "dist/ddf-reference-pipeline.js": "565ee113ac215b27a22664eeb3f8014406ada198986231e083f961c8ab21494b",
+    "dist/ddf-identity.js": "50b26e6e9d1f30b8902e1d4db000766e17d10285d441a2ab7ee3dc5060cec28d",
+    "dist/ddf-identity.json": "a69aaed3248f6b860f57fdce6fb609c134150867142633dc34de12615e5fb903",
+    "dist/ddf-upstream.json": "20d7bd410213c6251ed7ec111f7f54f0ce4efd408cc562a40c191ad65af04e30",
+    "dist/draft-value-engine.js": "a8451930f6065cdd6adbc3658c2e5e7ef79dd3df2a39b175c97a10829ffa2352",
+    "dist/ddf-simulation.js": "030f1da1746a6c25be74bc396b70733cc9e70ceafb0394229a985d1d1b1f44fb",
+    "dist/ddf-worker.js": "9c5eb8cdf40282832bff8c646b3e27d868bb2cbe6b802eae2910edc41ea5c29c",
+    "dist/league-values.js": "9a0d051041117ea7fb4c94cc391d06b32c2dfc56d0b4dff4d58b8f5f12df77cc",
+    "dist/projected-ddf.js": "fcd7db36482c91d7fbc9bd23b4e607bd06cdea148de6cfa3e34944d4251baa3d",
+    "dist/draft.js": "3bf5524a837364149279e7e629d38cd9bba4187563f315d72ef8e9949293dc94",
+    "dist/ddf-methodology.html": "db2edf9b805aa3b4db88548860e82dd1e1c782570230828b4ca86eb47b84a610",
+    "dist/draft-values.json": "7bf82b1e9263b8984fe472e1cd855331f6eae906778e1d502e738c604df7b417",
+    "dist/landing-spots.json": "a71ac0f0697a85872a7bd17de42f73c90dbe969421f0b1ecf5afb4d7f3e58b45",
+    "dist/ddf-outcome-samples.json": "3e43d63015304b9462e1dfb87f8da4ab80123e9a5c9f3a4d742613b625eb10ad",
+    "dist/ddf-2027-inputs.json": "55abc577fd021624bba11fa2ec59d1c7dc43ebd32ef11da2e388ff5512be580b",
+    "dist/ddf-2027.json": "cebdd6196903bb43fdb2feee38918bc1fa161a71d3086d41536e9503d70e1112",
+    "dist/ddf-2027-expected-starts.json": "dcb74c0050c49e8674c39d5e3ffc8e0841108c1f850d0ea527d1a9b3cf5d4704",
+    "dist/ddf-reference-bundle.json": "da748cb5f492abfec055f1239df783d978acd062b5f0b7cf809cd0f773859fc1",
+    "dist/ddf-reference-values.json": "6b3ec9582a345b48c37297998d74d0e75b0738482c10863322077a6d67857cbb",
+    "test-fixtures/ddf-expected-starts.json": "85c3f7a1bc01b00c36d8abdc913460fb6bfae0624da1762f404c9d628288dd99",
+    "dist/ddf-forecast.js": "10a57b6fbede095c171cee98ce49afa9762e0275b395c979a27d50721298bf26",
+    "dist/ddf-client.js": "761e1bfaa73a61f53464c59c552e80d902b9722931bc661876c1e9013da89b1b",
+    "dist/landing-engine.js": "d0f4f21f00562040b442ecc948f4126bbc6e176da1816f3c703eab3b474520e7",
+    "dist/redteam-draft-values.json": "149fae7d79d3e9b003c029f2df4ccc06f0889c1a966d63415346e966adcc6d60",
+    "dist/redteam-outcome-samples.json": "e57699bf2e5763525162652e3f0725dce3de748d19d04ce564677964b5f76e01",
+    "dist/redteam-forecasts.json": "311bba370bad5839a2ec077cb15f300c317eff58326833abf5e93b7f76e5d8f4",
+    "dist/redteam-report.json": "f6d8e4805ef56a999067d12c49aff2eca14c6446a114d932233340ce232b77f4",
+    "dist/redteam-ddf-audit.json": "d52a2e5ff6513947c963065de65826d0866b781e41c5cca3e850b942a30cad52",
+    "dist/redteam-default-draws.json": "9b55201beada4f0122d124be029df080f58e23625dd8223650d8685a51def76f",
+    "research_pipeline/redteam_models.py": "70af240f7fc57174f76c0cdd9858aa70058f1b2f1fc8d72a51cb1446ab9a4bd0",
+    "research_pipeline/redteam_ddf.cjs": "fa03e937c79ffe885e24cd801894a049134c0c2b752db53ba0e8fb0cff67b19b",
+    "research_pipeline/redteam-config.json": "dbde26a24a81225ebd7af105e06afd3f01111164ca5b998c686c5f75c60ec06b",
+    "research_pipeline/redteam-findings.md": "943d5aed02c18a0c1526a5eae7533f4eab76b4d360b17fe7670c36e23ae3eb2d",
+    "research_pipeline/ddf-integration.md": "81d4876fc703ee3c20579e8566c8de3c37138568b155523100d23fdf123d406b",
+    "research_pipeline/build_ddf_valuation_release.cjs": "5d676c67eaddf3af139f0a6b8bcfb6b846ca124eaf35648bb397fbbb1f6b295f",
+    "test_redteam_models.py": "df75472d9e2ad4f59878396be2458413027f506547d0a27f653a485116b6e6c4",
+    "test_redteam_forecast.cjs": "9826073f38279d4409ec2d59d2190f03349834e0160c1ca346fee010ff188ed5",
+    "test_ddf_simulation.cjs": "2b21cb2ebc720b116307030831854adf04748ff79c5d463a0d7a429d6872fad2",
+    "research_pipeline/README.md": "752b3f21292c6c1e49633e756e8510a1140b4ec92b80e990d5f11a4b1e3935e4",
+    "audit-2027/ddf-v6-joint-simulation-test.json": "dafd4c4f6adca506f0e0552076f342c126e9cba09bdab0b31d3c5fe4bfa86fa0",
+    "dist/index.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
+    "dist/lab.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
+    "dist/learn.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
+    "dist/methods.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
+    "dist/models.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
+    "dist/rates.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
+    "dist/recovery.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
+    "dist/review-response.html": "31c66452d34b0d5d62a69144ee4a65b9199b0b235624dcc5dea30850dec5adb8",
+    "dist/returned-review-findings.md": "31cc6fa699a11027f861606e0a3685043d5249ccca86a3d67c5b46fce4457b0e",
+    "research_pipeline/returned-review-findings.md": "31cc6fa699a11027f861606e0a3685043d5249ccca86a3d67c5b46fce4457b0e",
+    "dist/returned-review-benchmark.json": "443856f7626bfe46a4044300298a8a03a78a69903d56203e0fca415af5c7888e",
+    "research_pipeline/returned-review-protocol.json": "67b0f32cfa825ec3882e2e369e2e602127bfc06bcfb6e702a54c470e2cf7b4f8",
+    "research_pipeline/returned_review_benchmark.py": "8ce75bea9b8190ea46e411c4057aa92723626a5e1b9b0081e9fa270850621a47",
+    "research_pipeline/runs/dae31d0e7455ffe8/all-outcome-rows.json": "34464e5834a5798fe32850616fa7d3faba5951f587e60030dff76272cc8de381",
+    "research_pipeline/runs/dae31d0e7455ffe8/returned-review-benchmark.json": "443856f7626bfe46a4044300298a8a03a78a69903d56203e0fca415af5c7888e",
+    "dist/rookie-pair-audit.json": "1f9a8bf6920dba6341373141ee5f1e392fbdd1134fc23731795991dc25da229f",
+    "research_pipeline/audit_rookie_pairs.cjs": "b827cdc467a5e62f9a8b5a6920da4efbe1bbd2bfd25296eb0b661d4c3bd2dccc",
+    "dist/exposure-scaling.js": "e4c236a9fb9265f72751f57dba32a8bf305f6d4c010068eff35a3a1bf07aea4f",
+    "test_exposure_scaling.cjs": "b54851f6548fc43031c3b75cf596ffea3842b802690fcfa7e1b2576d023a0049",
+    "test_returned_review.py": "82abc2e2e7ca83b846c8f7b9fac24569aae4400ae8cbe3aa7e2ccaa3af42e5d6",
+    "test_rookie_pair_audit.cjs": "5d341a6bb5a03828aee6f1faeb842f02ed04bd47b2d0a9fdda195eef1c39f4b3",
+    "dist/redteam-review.json": "821d8b7a974840e4ac65b7419fe8fb0e133b9a2d6da87f82ce3c6732d6e941a8",
+    "research_pipeline/redteam-handoff.md": "5f68fae285a02757c01f816359bea9dcccec955a6d504ba3747a8f1485672836",
+    "research_pipeline/redteam-protocol.json": "e9dd01a40603f5d9c93beff65e89e953fd8ac9d72bb43436004b1fdb30ce96a5",
+    "research_pipeline/review_features.py": "297b9a06e5a32d0704a63b12464b7baafa7504c400de6f408d27a4d87a2088c0",
+    "research_pipeline/redteam_eval.py": "7702f4d6efe6c57f17d271731f9b6747a491895dc58bcade25f920848927ff14",
+    "test_redteam_review.py": "23c0130e44a5720c2579de83bea3be5be1aec0607b35aebb0b202ce2673248bd",
+    "dist/role-retention-review.json": "9d2f6bc7e922c56d78d0a0d37d56e0a7d7ebd4f713c64bfce903008e8e08017f",
+    "dist/role-rate-decomposition.json": "dc96b4a17374df42b7aa6dc4cf0a9835358ac5c5197bd206862641ed001b25e9",
+    "research_pipeline/snap-role-findings.md": "d5906b3f112e097a423f561d4ea2b1d46bf50a1a82a831c159b4f6d406c88bfc",
+    "research_pipeline/fetch_role_inputs.py": "798a1ac6db3abcd9f7a9866d33b527cdc68b102c8844f1121bbbf2664dd14607",
+    "research_pipeline/build_role_inputs.py": "420c42b2ceb644490127ebd297a1d7ad0bbd33787bcfbfb7996630a67cf629c7",
+    "research_pipeline/role-input-manifest.json": "5677feffe5c47d9c6bd0b3c4564373c7343fbe8ee0d9ebad6cecb589cc9543a1",
+    "research_pipeline/role-weekly-inputs.json": "e591c0917c2e0cf7b8edc492feba5a6938df4e87004a10d73be36bbe58131ccb",
+    "research_pipeline/role_features.py": "c49569236a059ea7485f763497a6d794311d7704921b7b2201b6f037ea3483bc",
+    "research_pipeline/role-retention-protocol.json": "66ddfa2430c321894ec83a27e2b96511d880f49829453ca9e7ebe41bd53e8bd1",
+    "research_pipeline/role_retention_review.py": "9b4852ee0d3e43f078199111812f1e8e20e06cc4e0c84e0cb94988569292cc65",
+    "research_pipeline/role_rate_decomposition.py": "41541900fcdb6e6d672fd138cf41c958ba0ec564c6e205605e3563246e05e96b",
+    "test_role_retention.py": "68b24c5ce20a6a4452016693dd9431c40713d777ee1e66ac628c368a573cb6d6",
+    "dist/exposure-review.json": "541eaf220d68037c59b7fdea3459801a82c7fbbe57e42c34c3f56d126d42ee78",
+    "dist/playing-record.js": "e858a3256ba976f3827d35d1f50df9ac7a4b7cbedffd6afd949be932e81fc417",
+    "research_pipeline/exposure_review.py": "3774e32ceddb62057bcdf67788cc426c3e09515964ad7032503dc063f53ae694",
+    "research_pipeline/exposure-protocol.json": "fc30c8856c5edff6352c9014eb6db7935d2cb5b4e769ab850134d05c3b991d25",
+    "research_pipeline/playing-record-findings.md": "a6418880c5ad85378e5dcb8d71802065272058357ee9f43139cff33157727839",
+    "test_exposure_review.py": "b4ee7ae812864857b23ab58508169e82c586669ba428819b16cf261bca57a992",
+    "dist/active-forecast-release.json": "b2843ef1028b0f85355d26e40d51ead140ed5f1729c716bdd733c148c378201c",
+    "dist/history-69f3ca6d27267c30-data.json": "34d8ae0ebd812f153a75faf22808a614a7e51e216af04da891cd117ebcd8e5e0",
+    "dist/history-69f3ca6d27267c30-forecasts.json": "41436fe67f580e9023fadf044cf60bd9e134c6effcae8019f63dc100754add43",
+    "dist/history-69f3ca6d27267c30-report.json": "b28df3a5a315a248888a94c2a43f7d192989d35f40cdddfb845a63a00524f77f",
+    "dist/history-69f3ca6d27267c30-ddf-default.json": "e90d11c21b5b25ac9f1b2bc5c18a31d483a0d7a3a3f819f726e8849d480e9ca3",
+    "dist/history-69f3ca6d27267c30-ddf-audit.json": "8a071294cd89e7c64fc4f9630bbbfed09d6656d4f7f347afe6140fc3560c0826",
+    "dist/history-69f3ca6d27267c30-samples-QB.json": "29842d252f51353dc8a6896d37ed334800179d1ad2296b3627e5ae94d9fcd0f6",
+    "dist/evidence-dd873ffb10882807-samples-RB.json": "67dd093cc192c05ad020785bc901d91a00732b44a392b33cbffe3139adc6cffb",
+    "dist/evidence-dd873ffb10882807-samples-WR.json": "e6144a0b7e3244a39fa819662d99e3b6c46539fdf6ebf89d694094e604a62aca",
+    "dist/evidence-dd873ffb10882807-samples-TE.json": "809d1cbcabd65b5299d8975445d76352b0cb8bbb4fec01128392b3c1649058df",
+    "dist/skill-validation-summary.json": "1be089f7b6e70fca3aae0bb980bb2814489d88717f4b9f10e0185fd0d0b9f07a",
+    "dist/skill-price-replay.json": "0dddb1d7dc19a12c72bd7301862d97c09a14501d7fbfe8337c3de64eb3562cf5",
+    "research_pipeline/skill-model-findings.md": "7d9534eb628eabaafb19c79118b393bc050285fe437bc9fa8ae3cdd9e261efc8",
+    "research_pipeline/skill-component-dataset.json": "4ddd5ee62a62286ea5fae7515ddbd76c4ae4c58b651f2396141846c23d7be639",
+    "research_pipeline/skill-input-manifest.json": "47340b8bf3b873c5d53986d46e13d04e4e630089c9e29fc19db504ae835b90b5",
+    "research_pipeline/skill-online-config.json": "1dd0242f12a796ab0b746cb5e4d2585b482d69dacdbb1904304db8b324515c24",
+    "research_pipeline/skill-role-config.json": "df5e6fa86662f840ba4f8d920ff30012eee2f19e45882301148d32bc977c1ce6",
+    "research_pipeline/skill-archive-index.json": "bd3f46df0e010dda513b24a3f6166541b8f38e8ed354858dfab2ffb6a21a290d",
+    "research_pipeline/online_skill_ensemble.py": "b64c67393cfdc55cfe01bdaeb68ca720a3eb45dd832c4bcc69721c6e1fda7597",
+    "research_pipeline/role_skill_ensemble.py": "c78b2c67f50167468db06f34491a581afd82a014cec931ef242cf522c5c5e51d",
+    "research_pipeline/online_hurdle_model.py": "f49c031a26f15bcc79323e6fabdedd01cbf047b5e7bf7439d8e2eb6cc030f338",
+    "research_pipeline/online_forest_model.py": "84725de0481091b9c07631d7f22b27c5ceaa34b8f6dc99d024e1e48a870552e2",
+    "research_pipeline/finalize_skill_model.py": "cb30ca116464f7d19cf53a028035e8814a08eb779a5ee03e995987348c608089",
+    "research_pipeline/build_skill_release.py": "8839d488e438ee33c9aa9939b31c3694defa1a63a029c627d59c7e2d1809ea5a",
+    "research_pipeline/pack_skill_samples.py": "ef29efea1022398cda919452b51f500aff4e9f96ec006223f0f87bace33906b7",
+    "research_pipeline/build_skill_ddf.cjs": "4c24b8777d3afd16adfaa3100561b966941ba6785e12fbd5a576be091894780a",
+    "research_pipeline/audit_skill_model.py": "f7db9d224245c9f19ec93eda952077316a86bd6f33ea8d3b1c7faa80157d9cd8",
+    "research_pipeline/skill_value_audit.cjs": "51f1dfb77854a55981561947c1694f999dea7dcd0a715e4ce507b866a29b90b8",
+    "research_pipeline/compact_skill_artifacts.py": "16b76a8a94373e2f3b1a31eb49c54f60a703a6b45ed380b0b199c814111d0bcd",
+    "research_pipeline/materialize_skill_artifacts.py": "16d8df72d159d32f89064ed4bb2a6a1b947fa1a859e06d9c65a0d33366919053",
+    "test_skill_models.py": "7768c1d22fe6fc6966fd8b1be09182d85c367fbfd9515737aa43d66fe361932f",
+    "test_skill_values.cjs": "f5a1bd82dcabc373c1e2810c48a7c6755ff38e6783c30ea493d8a73db49421f5",
+    "dist/forecast-review.js": "fe0c0d54f3a5976c00e7e21bb65575b20512addb601d63cd1ca87de89a357c45",
+    "dist/draft.css": "695da58fe35cbf627281625a556ae95fd4115a1d8d88a4f7e3f88597dac95ad1",
+    "dist/team-environment-review.json": "e6b692e28156d99926e8883094b589b99d2f84a3422b8da4fdd184b068031667",
+    "dist/team-environment.html": "0ab3d31f7e68a5477b6e3f88b10f0f6176bda0c221ecdb055f50ccfb7b7e9aa7",
+    "dist/team-environment.js": "1d801a0d4531e9d0dd9a7a4027cd1da8ea8ecff71fbfa13be191f2ccca7ad036",
+    "dist/team-environment-findings.md": "f23a7dc1f5900810b5a6cfd710c549d8a516ef7354e8a392acf93ae32177e250",
+    "dist/rookie-reconciliation.json": "d81294e357ae4afde9207321fbb9246bf7f3447331cb2f540f072282a8a9c81e",
+    "dist/rookie-reconciliation.js": "97ee0ad114f8e3cf5ca9dd7bfcd2744f1528d2d3b8dbeaa1fe0857a0fbbbb2df",
+    "research_pipeline/team-environment-findings.md": "f23a7dc1f5900810b5a6cfd710c549d8a516ef7354e8a392acf93ae32177e250",
+    "research_pipeline/team-environment-protocol.json": "b45e70c49d8148d77bbf1326323697fb64585806024c95ed5f2a1d1b4f3deef8",
+    "research_pipeline/team-environment-input-manifest.json": "ca6070869b47a60f4c0d89db9f51d3dd37113c2a1702dd7d1953387c184420cd",
+    "research_pipeline/team-game-inputs.json": "eb8674e5f1ed2680a96e21622af0045a31ba9043ce668139d0bec28fc6792d83",
+    "research_pipeline/build_team_environment.py": "fed36ee71de80805118261f905111993f23cfc12ac85070e223729ed432ef139",
+    "research_pipeline/fetch_team_environment.py": "4463ce7061c88439abd481db0a9a81a9fbfd90d3aee94443f709d8fe6249ea38",
+    "research_pipeline/team_environment_features.py": "3a11ef6c680365467b52dc33a52e616fdc070f47d319398b9b833966877c8b26",
+    "research_pipeline/team_environment_review.py": "783d2acd5a4d9263053fc5c8a592bd90db307f148e5a4cc569ce52a7643229e6",
+    "research_pipeline/reconcile_rookie_cohorts.py": "0f800965f4aa23ad2815c85af76109d25f5b8c457c9c7e4d04dfb0f2acfa56bc",
+    "research_pipeline/runs/2c7c46d6fbe8ba3b/team-environment-rows.json": "a646c8110c716b2e2601c71689f2e2dae9f740b4f8d5ec09082d5591e53cc402",
+    "research_pipeline/runs/2c7c46d6fbe8ba3b/team-environment-review.json": "e6b692e28156d99926e8883094b589b99d2f84a3422b8da4fdd184b068031667",
+    "test_team_environment.py": "0ebac3ddde8ea8d468bf90dabd852a597a938f09add8f62605cff002fb4aedb3",
+    "test_rookie_reconciliation.cjs": "fca90e9f000ecea02c0b352233b47236e4fd3ba640de58c004cb12f3f8eed222",
+    "dist/defense-policy-review.json": "461be34c2493635450af4986aeb2bcb7f987e2ce088a489caddb47949fe31e64",
+    "research_pipeline/defense-policy-protocol.json": "2425f520e787f3b3e114ca3e44df26b6fb26973e68ad3e21e774c298cb439117",
+    "research_pipeline/defense_policy_review.py": "7eb04002bff728104ad6d6d7f3a4ec6f48b770565ffb093131d417fde3f0204a",
+    "research_pipeline/runs/06e3cc4af4e6352c/defense-policy-rows.json": "8c6cd80c51d89a5e0dac6a024e5250665c01767c5b18dd52d0e051545432343f",
+    "research_pipeline/runs/06e3cc4af4e6352c/defense-policy-review.json": "461be34c2493635450af4986aeb2bcb7f987e2ce088a489caddb47949fe31e64",
+    "test_defense_policy.py": "ad5eba8d312c5c365fcf9f2276144f2e358c01154f411999370f3b909be3b931",
+    "dist/practical-football-review.json": "155479b583424a27b0c135945b84a69b516be1e331542b1d2db1deb38ee8d949",
+    "dist/practical-football-evidence.json": "960662b1a5fb1602a1372c9612bf94f83b8157f0d7638a6cb26eefb291a8112c",
+    "dist/practical-football-findings.md": "7a3535d8d157c0cb5e29c4e6263173de6d61a479ce29c74f1497a66aba187aec",
+    "research_pipeline/practical-football-findings.md": "7a3535d8d157c0cb5e29c4e6263173de6d61a479ce29c74f1497a66aba187aec",
+    "research_pipeline/practical-football-protocol.json": "f6529b58f909cb69d3f02c7e56976f6af4d90fb90021d31ca58c0f1eb5a79d46",
+    "research_pipeline/practical-football-inputs.json": "e8b71bc1d227b40d4049479a177f5879f849763cea3d17d3fe9b3098ff17a148",
+    "research_pipeline/practical_football_features.py": "9e8e9525e16dce4c2ab0384f2c51b83b28caa57ce03cb45829b2c7259820978a",
+    "research_pipeline/practical_football_review.py": "5df6776463bb6f77e187937b165d17ddafd61761ebecf5cf7aa5b1f3cfe5c8fb",
+    "research_pipeline/publish_practical_evidence.py": "ab5ca27feaae389f095f5a7f3a46a89278619e21d80e0904bddba4d4bc014463",
+    "research_pipeline/runs/3177e22056424a25/practical-football-rows.json": "4cbe334e95e5263ca6a753aa8ac3a88e7b215d58b76b564185019c9b7606b5e3",
+    "research_pipeline/runs/3177e22056424a25/practical-football-review.json": "155479b583424a27b0c135945b84a69b516be1e331542b1d2db1deb38ee8d949",
+    "test_practical_football.py": "3c937fe82a1d52780305b401b38abe69067f427d5e2e3871825b4f827cf78b61",
+    "CHANGELOG.md": "5b7a9e38d30a83747dfd7e4d6bd6a16a8f3d7c92d737b5a6b2b00380a5f55404",
+    "dist/practical-repair-review.json": "4791ca3bacbe5681b80de5b0d6fde8c206ec71e215f35f134beeba2fe3bc9b3c",
+    "dist/practical-repair-evidence.json": "30af0280b1be3cca81114974691312dc1365dc50cefc54da7806b07912a2a694",
+    "dist/practical-review-disposition.json": "87ae52ec8c517bb2a7fa21a786d78f5415d617f91ba46f905a91385ef77f7274",
+    "dist/practical-repair-findings.md": "1666545d59b0a870481dda8c1a51abb2439f131c93c8bbb96aba9570d29dc2ab",
+    "dist/practical-prospective-2027.json": "3a8dca9b80b985c160adc7bd2388b6f99193b6f8590c33fecb4a16bbfea5c2e3",
+    "research_pipeline/practical-repair-findings.md": "1666545d59b0a870481dda8c1a51abb2439f131c93c8bbb96aba9570d29dc2ab",
+    "research_pipeline/practical-prospective-2027.json": "3a8dca9b80b985c160adc7bd2388b6f99193b6f8590c33fecb4a16bbfea5c2e3",
+    "research_pipeline/practical-review-responses.json": "aa62e2570d844b91bde5f15eb3efd7fe785bbaf10d03ea52d039c8356c80a426",
+    "research_pipeline/practical-repair-protocol.json": "fa300b4a57511c116b53e06e7ee75d9c188bcc914fb1aa132399b05c69c1db9c",
+    "research_pipeline/practical-repair-inputs.json": "9d4601aa93e6cf92e4e75dadcbc4ca734ddf3a5a971f4492fa030c202a9fe186",
+    "research_pipeline/practical_repair_features.py": "3901dbb1838dcdadf48d9bd2a2193b849ab59c8fe92663db0ea3d7a968e590f2",
+    "research_pipeline/practical_repair_review.py": "5650acd6bd767c90d3f60935b7e6e72867fd617d57fbccf37c878506e9c8b484",
+    "research_pipeline/publish_practical_repair.py": "d4a6ca695afb4ec8683fa693532d4bdd18cdd817d1a848483767a8514667e6a4",
+    "research_pipeline/runs/42d07812b4ab6af4/practical-repair-rows.json": "9e8f2b47ec45037c404165927c5af65247885749282fb9677e39e594b51d76e1",
+    "research_pipeline/runs/42d07812b4ab6af4/practical-repair-review.json": "4791ca3bacbe5681b80de5b0d6fde8c206ec71e215f35f134beeba2fe3bc9b3c",
+    "test_practical_repair.py": "a5aefdebe09f3b91754956c63cb9678ef4e425a57d3fb877b3684c3e884db92d",
+    "dist/player-state-review.json": "33cf432e0f405265d818db767cd7bde64c6f6737e018026752c84d39ced2f827",
+    "dist/player-state-evidence.json": "f1e4b38044b9cc716c3557dbfb00d1a3c1d239bdb53198d58ce1614c56890113",
+    "dist/player-state-findings.md": "86ab4f1a803cbe6b5e55a07a091778ca02db7b6d2c63d9b06f09e75cf1b68e40",
+    "research_pipeline/player-state-findings.md": "86ab4f1a803cbe6b5e55a07a091778ca02db7b6d2c63d9b06f09e75cf1b68e40",
+    "research_pipeline/player-state-dataset.json": "43060141edd3c49809562b3925e295b2f1802b46ca673286597441fb2e915c26",
+    "research_pipeline/player-state-input-manifest.json": "e701a6be0f0d9adf2afa6e0a058b0f9d265ab2ec2cb58f475a47579a928f4213",
+    "research_pipeline/player-state-source-semantics.json": "cd71ca3b45b2c9808a959e67a80cf024cb62f7583474561b64bf2927f489abfb",
+    "research_pipeline/player-state-protocol.json": "93eafc48725f60c3e7804126d0eea12585a8c1d074ba4d9a85c8334b752b3ea8",
+    "research_pipeline/player-state-quality-revision.json": "44683588ca7b159acda49f4552f2484b3b5f2c99dd8d9730bc8decabbac3b4f9",
+    "research_pipeline/player-state-requirements.txt": "192a6d623e40c391e35ba00f9cea93f6a2d657636f6c37a8383b47b479fe7f4a",
+    "research_pipeline/fetch_player_state.py": "10719c21b8880fa4caff0cb156051191daa11499f55e8971f9a5be751bb4dcdd",
+    "research_pipeline/build_player_state.py": "95b2d4c57fc74fe7e921779f05893b9e874aefc0e33aa4ce0607aa5291f02d4e",
+    "research_pipeline/player_state_review.py": "cb48d58d3edb6c025fe6f873bdd4af1e0992ed638f6be6c779c688c0f94852cf",
+    "research_pipeline/publish_player_state.py": "b49422f8ce552d3b17a367b61fdb7736af5177fba58a2095e7c18bd4838aa0ef",
+    "test_player_state.py": "41fc27be0c27d05ac96e68c460824af23595b66a655dfdce85f73798e9405c81",
+    "research_pipeline/skill_transition_model.py": "ab4907c95c8897a1276a497af6e7cba504d883075f533e3162277f3c469d8211",
+    "research_pipeline/runs/1d6e886be0fcf4cc/skill-evaluation-rows.json": "a326b9cb796282553e83eccbe957c71546e61dac1dcf4b211796f68f57af08c4",
+    "dist/skill-forecasts.json": "6208eefab779d9e0e2618a983ba7433c5e11af17920a15560b56d5f8258c9fe6",
+    "dist/era-profiles.json": "19b425e74b182b6b4bdc7e551d4bde242901f564a430ea11e28963b7efbedd0c",
+    "dist/era-outcomes.json": "7e6426edbf1f433c15ea19aa2da2d21389448dd02179f8862e7a0474cab6e9b5",
+    "research_pipeline/runs/0a0f1a277d76210a/player-state-review.json": "33cf432e0f405265d818db767cd7bde64c6f6737e018026752c84d39ced2f827",
+    "research_pipeline/runs/0a0f1a277d76210a/player-state-rows.json": "053c9ad46dfb800081d76167619459ae7ffc3f95bcb71d90cfbc0756ef9a19a1",
+    "research_pipeline/runs/e2ba0d467b1dcacb/player-state-review.json": "52f5f888b29d31b2222976f11461d3d6f3c2ca61b34f884c657d1ed3dd78ff41",
+    "research_pipeline/runs/e2ba0d467b1dcacb/player-state-rows.json": "053c9ad46dfb800081d76167619459ae7ffc3f95bcb71d90cfbc0756ef9a19a1",
+    "research_pipeline/runs/e2ba0d467b1dcacb/source/build_player_state.py": "781b28cf0d85706abe5aab233a7c5fb9936b34f42a429325ef8eecda01993ee0",
+    "dist/accuracy.html": "a55d30f147e8fb543f65c0bc544b9d14e1c279181895d69ef4fdc9e93142d56d",
+    "dist/accuracy-findings.md": "568b0eae6ba5b47344c83caa42943a1d410c0fed1df8d368b48ff972e83f8ec5",
+    "research_pipeline/accuracy-findings.md": "568b0eae6ba5b47344c83caa42943a1d410c0fed1df8d368b48ff972e83f8ec5",
+    "research_pipeline/publish_accuracy_diagnosis.py": "d3b56004b2ff0dd4f8f1462eae9817ea78d3845f25774ab0fcddc8ca93ad540e",
+    "research_pipeline/accuracy-diagnosis-protocol.json": "8ddc53ace2961a3123e75577acb0e5e6e3787d63c52de6d9d7bd1c47870888c2",
+    "research_pipeline/accuracy-mean-controls-protocol.json": "13d051cd0d2681e683cee4d825849eaccf5afab65824fd12831c349a0e2ce0b1",
+    "research_pipeline/accuracy-paired-repair-protocol.json": "ddbae4c5ecc405054a185793a76ed0953325c039b0be1b3005f664f44988bd01",
+    "research_pipeline/expanded-veteran-protocol.json": "4f61eb8ffe62a6371d2e4782a82fd40ef58e8f9c1744ffdd290a74dc27fb60d4",
+    "research_pipeline/accuracy-prospective-2027.json": "80050c56a511a3345bf3c027eeddc90189744cd44c8f06ba848637fe2bbe3282",
+    "research_pipeline/accuracy-numerical-revision.json": "a61d3c9f7d8b4a1d94e490f934b577cb9200ed3ca7eacf77124ffff35e5176db",
+    "research_pipeline/accuracy_population_audit.py": "de27fbb31b2ff7cac3b06a16ce2e1fa304d0f87cc2354a409670e058e3ab948f",
+    "research_pipeline/expanded_controls_audit.py": "8ada0a9dacbce030341d0c77490802071e8bdf91137bedd83d4ffc8765be07ca",
+    "test_accuracy_diagnosis.py": "32e4a28ed3e8705117e37332c86d39720bcdf788c02484792dc9a9f4e2869b1f",
+    "dist/accuracy-diagnosis-review.json": "647a990a928c4227f5dad446e8fd1abea3efad7594595f7f227487b354e4c427",
+    "dist/accuracy-mean-controls-review.json": "8ff97faa4d18a2cd7adf7a851467093b248646494928f543c3702aac0ae362c5",
+    "dist/accuracy-paired-repair-review.json": "a51dd64ddb4aea9a4cda6b0ee313a19eef291dc11cd76957cd735d22409715b1",
+    "dist/accuracy-population-audit.json": "abd6489db9be4b68cf02d3f16c0e79bd3e2e9bd593705650f6c55d21d62941a0",
+    "dist/expanded-veteran-review.json": "a9893a58aba21184cf9a6cfb5da49e0f5cdb47e865cc75baeb824cfc4f04e935",
+    "dist/expanded-controls-audit.json": "bc79810f6228acf4035273b678bdb1b683908c6bf449dab438e9a5fefe585ece",
+    "research_pipeline/accuracy_diagnosis.py": "d614334ebcc15af908d18ea6b1a39185abe6c6a309907ef266f4c3c9064a5e9e",
+    "research_pipeline/skill_value_support.py": "1d91bd0817c0284de23da4c9a4b7c58666598e7deb733b0354d9eae8900f7962",
+    "dist/skill-samples-QB.json": "75e1d0461669f4b48d2bec30eec0fdea258b5da06b44dfcd38c765f30b95f06c",
+    "dist/skill-samples-RB.json": "e21e79d46d50c691fa8fb8b1481fc44617d294387a17682cecf4fd5643624b85",
+    "dist/skill-samples-WR.json": "1beb67ac54c6c747212d13ccadd782088a137c7db5a06dc93028c86a53b841ab",
+    "dist/skill-samples-TE.json": "34d3298863bc5e4e1900975631eae861aeceda5be0d5a807c3b3abfb031d0fcf",
+    "research_pipeline/accuracy_mean_controls.py": "228d53d6c283059e38e4ff33446475ccad281f6e5484073826bcc365bfa47b57",
+    "research_pipeline/runs/927a8507cd3dac49/accuracy-diagnosis-rows.json": "a3d4e52896e82b53c58fbf295230aa3ea50ebda91c7c05d295723d81820fa13f",
+    "research_pipeline/accuracy_paired_repair.py": "f8df6933026d64da18cbf6fe3b76dfd86ab13a047b6d69744db818db220d23da",
+    "research_pipeline/runs/375a150d6ef7d77c/accuracy-mean-controls-rows.json": "4a161f290f8a5609321c7a934370424fc321b6868e5c91e31034e33f73d845cb",
+    "research_pipeline/expanded_veteran_review.py": "07f6ca27a278f28295ea111171b85796e1345d12e5a07e3d108faf28460dab92",
+    "research_pipeline/runs/df3d0399ff9cffb3/expanded-veteran-rows.json": "5088b9cfb1a1a021589d818c10443aae610d45a1873461f50f4558c5a79267fa",
+    "research_pipeline/runs/927a8507cd3dac49/accuracy-diagnosis-review.json": "647a990a928c4227f5dad446e8fd1abea3efad7594595f7f227487b354e4c427",
+    "research_pipeline/runs/375a150d6ef7d77c/accuracy-mean-controls-review.json": "8ff97faa4d18a2cd7adf7a851467093b248646494928f543c3702aac0ae362c5",
+    "research_pipeline/runs/c1b2d1f43b51fccd/accuracy-paired-repair-review.json": "a51dd64ddb4aea9a4cda6b0ee313a19eef291dc11cd76957cd735d22409715b1",
+    "research_pipeline/runs/c1b2d1f43b51fccd/accuracy-paired-repair-rows.json": "529d53273a2e8db6c3cd1e291aba0411a48d51390d712a4837489925ef01539e",
+    "research_pipeline/runs/df3d0399ff9cffb3/expanded-veteran-review.json": "a9893a58aba21184cf9a6cfb5da49e0f5cdb47e865cc75baeb824cfc4f04e935",
+    "research_pipeline/runs/f8377904741a0d64/accuracy-paired-repair-review.json": "00be0afdf9624f160a6f0ee0e052a57bd82b9de9c2fcdfbc91de761017fb89b8",
+    "research_pipeline/runs/f8377904741a0d64/accuracy-paired-repair-rows.json": "11afa6670fe513fdb76e89e8af683810274bf8a2c632941632d23e26cce044f0",
+    "research_pipeline/runs/f8377904741a0d64/source/accuracy_paired_repair.py": "afac6c1037e76a7a26454a628fbfa5d22a4ec6bcbeb70a05b750e5a9d64fde86",
+    "dist/season-models.html": "ee2f46e5e6c4ec1d04bdb9d944d5ba41609a1508c5e96b2e6ecb7f2b417b9807",
+    "dist/vegas-methods-findings.md": "b8cd36d4db951362e10ea9e42b0f5735c06cdae40ca9601d739c49828e51909b",
+    "dist/vegas-research-sources.json": "0a53e3a970849cb6c2bfc0cbcfff78d05b1990aef5d0f4d0c62ec54660427fc6",
+    "research_pipeline/vegas-methods-findings.md": "b8cd36d4db951362e10ea9e42b0f5735c06cdae40ca9601d739c49828e51909b",
+    "research_pipeline/vegas-research-sources.json": "0a53e3a970849cb6c2bfc0cbcfff78d05b1990aef5d0f4d0c62ec54660427fc6",
+    "research_pipeline/vegas-disposition.json": "f947b8b6a743d54768ce096c9870eceb4cb16556f591bf210dc23b4e5f963160",
+    "research_pipeline/vegas-feature-dataset.json": "62803a377ae219c8f9665f127abe8d53488b9e9e055ea11587134364258073de",
+    "research_pipeline/vegas-methods-protocol.json": "971f99edfa337bf02f25f6a29749e9c1c5020f17e619df7f48a333757ceb4d83",
+    "research_pipeline/vegas-joint-protocol.json": "6d482973fdf1412a91cd452fbd1bf885b1f3b5c5a232ccaa8ad5b90adeb101e3",
+    "research_pipeline/vegas-calibration-protocol.json": "94b2605189a588c1d30cb56adcff2412fbb391fbe6dddf8a574c65be825f6d2b",
+    "research_pipeline/season-role-transition-protocol.json": "84c122c13544cf2b5988ce5c54c669a378daaf5eec874ce201e6407a3135f609",
+    "research_pipeline/vegas-calibration-2027.json": "a6ff1f056b6086e98d4abfd0b03eaa8c87d06fd16ffa692147e751557612e23c",
+    "research_pipeline/season-role-2027.json": "bc49f277630bb978e9de0fc20d693a82fffdc3a68f5bcb82ec4003bfcec83036",
+    "research_pipeline/market_probability.py": "a5bad7fb519966f5465740026e4ed64e043414466e2d3f07027dda74019564e8",
+    "research_pipeline/publish_vegas_methods.py": "0eb1b5f047e54b0f20b1ea991fde80b6c0cd838455277f30355b99fdc86cdc7f",
+    "test_vegas_methods.py": "e5d15737411a0e7fcc3e9b927be0e7fbab227fbb076597983d459af456ddd986",
+    "dist/vegas-mean-review.json": "5fac9256d7dee32debfb821048280223af2501edf4851a226e3f58f1bc47c0f2",
+    "dist/vegas-joint-review.json": "79755d42ee50b778045aa43f101e2b4286e056d8e1ce3e7139b84042b9794dd0",
+    "dist/vegas-calibration-review.json": "20128c894549c1d849f58584977b0fa2e2e735aac7d7565cbfb7dbe07aee0e81",
+    "dist/season-role-transition-review.json": "0d477b5d79c3a0b7aef34d1e1e6488e4cefce73e971ed70d14230a51c38f685f",
+    "dist/role-state-probability-audit.json": "e0e93a40e6dec37f07468d0c59d5efb677cf83cf394fa0a6d17715e039299f42",
+    "research_pipeline/vegas_mean_review.py": "7b3ebea09553c7f08520130537e9f2606a7e5bcd64431b007d04116c03e5de1d",
+    "research_pipeline/vegas_joint_review.py": "5f2c5c84d3f198858f7777b3adaf4be100e4a682b380805b56f7fe2591e6fb86",
+    "research_pipeline/vegas_calibration_review.py": "d2a8a410197455e3f17569335657c4dc9960594cbaa49e5fd901235d18fff4e1",
+    "research_pipeline/season_role_transition.py": "3b30c859297b70535e49b419f1803fc08a6fddd1b8fa5ab23734e7c18e83e1e0",
+    "research_pipeline/vegas_features.py": "5b232c6c69732b3925a3816ca8654b4d9fc6f1a56800708e6cc113c577593326",
+    "research_pipeline/role_state_probability_audit.py": "459c602ac6e4b2185d6ee146804be2bae76f51a7289251428026276090366b3a",
+    "research_pipeline/runs/2a1755f49c1c052a/season-role-transition-rows.json": "805bb85ea5ff3d9a1feb11325659e4a05e9d9a864db2403406b7534d350946cc",
+    "research_pipeline/runs/bac16d9433c3f7e7/vegas-mean-review.json": "5fac9256d7dee32debfb821048280223af2501edf4851a226e3f58f1bc47c0f2",
+    "research_pipeline/runs/bac16d9433c3f7e7/vegas-mean-rows.json": "2a647d832bfc52fc3a680188ed592d5081d5b267efdd97f69eaf700430b60a66",
+    "research_pipeline/runs/765c01792ad8d962/vegas-joint-review.json": "79755d42ee50b778045aa43f101e2b4286e056d8e1ce3e7139b84042b9794dd0",
+    "research_pipeline/runs/765c01792ad8d962/vegas-joint-rows.json": "481d8a9ae019a40e21d72549bb55e52d4da1ec6c3db044caa46a024db1b528c0",
+    "research_pipeline/runs/91a2978b77126066/vegas-calibration-review.json": "20128c894549c1d849f58584977b0fa2e2e735aac7d7565cbfb7dbe07aee0e81",
+    "research_pipeline/runs/91a2978b77126066/vegas-calibration-rows.json": "f81f9795b7de5f39b72e27ab52f15545453b4a4f3c89aba66c2314b778e52b86",
+    "research_pipeline/runs/2a1755f49c1c052a/season-role-transition-review.json": "0d477b5d79c3a0b7aef34d1e1e6488e4cefce73e971ed70d14230a51c38f685f",
+    "dist/forecast-update.html": "fb0663da8d3537cbef25cfc9c362994b73ba199b0ba43a6320585521b9970402",
+    "research_pipeline/build_evidence_release.py": "5fff125f6598239f908aa09abcbd86834fd29eb2ce9a3615af794312a1210683",
+    "research_pipeline/integrate_evidence_release.py": "fd2a5537edff86b867b15b26fdff6af5434c7a81da8db849ab166d0e6829885f",
+    "research_pipeline/publish_evidence_update.py": "affc6d45852c800e3fedd5bd7ea8e392689bfbf1492113dcad781f647af37aca",
+    "research_pipeline/build_evidence_ddf.cjs": "2921ccb9dce6b4e0a7e1526c994ebd6df657f1d7371384b6d227bb88679edf82",
+    "dist/history-69f3ca6d27267c30-runtime.js": "1347cd1708ece09f910c901af495141ba925d849a780f123e3e000b3a528b038",
+    "dist/history-69f3ca6d27267c30-reconciliation.js": "8bab5d20400da2c0320c3be1d6aa722228028501c58cdd58f91eef5b4270570c",
+    "research_pipeline/releases/skill-1d6e886be0fcf4cc/active-forecast-release.json": "768cb6bf9e74e7aa8d935614e578cb258183f67f4a6d16a4f8053ba66bbda5b4",
+    "research_pipeline/runs/69f3ca6d27267c30/evidence-evaluation-rows.json": "38d88a17387181f5fde0ba310d9929a00854128fcb99a065783730384b04008f",
+    "research_pipeline/runs/69f3ca6d27267c30/prospective-2027.json": "1e5958d2f2dc33f1db63cc08e260e7d1d990d5788e2603fc0cf7b1cdf1fe14af",
+    "test_evidence_release.cjs": "7f3606275537a031aadf41df179ace732c81d712289f1ff954524a302c074f91",
+    "research_pipeline/runs/69f3ca6d27267c30/build-input-audit.json": "4dec6c766d6ad84172c632173d1eb8d58bebe7a193f4bb0e5df6e62197433f09",
+    "test_evidence_release.py": "24232d40d116ed386d2b54a15ab4c5e8a6e97663e5bd9d586f55a36ff3f3f116",
+    "dist/value-explanations.html": "a0a693e4048d7c396587bde976479d05d7ce751c996bb1128ce47eb38d6a8da6",
+    "dist/value-explanations.json": "632b85b34a637129610d9e48eab06ac33030a5a3873138d7fac6bd3d0e6116e5",
+    "dist/history-anchor-review.json": "b400c59b47edd22af9778d9ed9cd10fb3462f8cbec301e298ed3dc8ba72bae73",
+    "dist/backfield-evidence.json": "8507e425a84688697fb54916942cc2e5e76a8cee30a071342a617a3d7b053b2d",
+    "dist/team-context.js": "5da7d643f4ad7ee5ffc543550c38e3656914f8b5808864d6e7411430ad0a5f92",
+    "dist/backfield-view.js": "53fcfaa6ea884597aab96be36e092aecc1424c0c079465559a4ec9c7ab2527d2",
+    "dist/stable-tables.js": "6d9f7a229b0584f5cbc613b1da3f199cbc966bd7ee1d5f4a7749619bd60ed82a",
+    "dist/site-pages.js": "68f7fbe57288fcf1b770d735b29cd6d04f37e975841e4d5c41fce909fa0c98a8",
+    "dist/research-governance.js": "286e51969d0dcb41922a688d3dd802d94bd2a3804e10d06836eddbcb1c7f32dd",
+    "dist/stable-tables.css": "9f055c5dafa57e052182209c7a0fb6bcd7136774686a4edbf341e75b16a347b7",
+    "research_pipeline/history-anchor-protocol.json": "b968f3aeb29602642a7909b1ff6d426daa9d344729d6f3ee0f79a28a180844a0",
+    "research_pipeline/history_anchor_review.py": "cd019f52ea509ead8bd3d845e8a7264fc0e3739108065176ecb4ffe1a52b2c43",
+    "research_pipeline/build_history_release.py": "f4a48989c784f9e6a117a21ec15e06c19f57d55a165b1c713c8c3449de824515",
+    "research_pipeline/activate_history_release.py": "304643264ec44f438b11c7c26417ce818ac17221533959408190ef411ee32ba3",
+    "research_pipeline/retain_model_cases.py": "9bcf12cca1ab6397b225d0b0b436488678ef8d85c5a9cd888d7d839f0c5aa105",
+    "dist/history-69f3ca6d27267c30-cases.js": "844363774333eed003fd4855f9b565974ce1f84642a2b538b221fc21e31a8f28",
+    "research_pipeline/build_history_ddf.cjs": "93ae76b19183bfda412013a133f1d45f36b224c96876a6dd18afed051a6b24e9",
+    "research_pipeline/build_backfield_evidence.py": "6b1f2989c1202ffeff63e33e2cf81692420ca3275b7382b8e0905d06a64aea73",
+    "research_pipeline/build_value_explanations.cjs": "465fc695fefb7e60b5f0b2b03306b6c5616c4e121de14f4ffd446caf2ecf8ae4",
+    "research_pipeline/publish_value_explanations.py": "2d32b505b24d7a497848d11bdedfc3ca2e4d6df2a2b3a50976efbe3f6433cbaa",
+    "research_pipeline/runs/2de611b5de747df4/history-anchor-rows.json": "299e4c1c6766e580dfbb8899e15820855f5de63c89faaa56fba0c8a683035bc6",
+    "research_pipeline/runs/2de611b5de747df4/history-anchor-review.json": "b400c59b47edd22af9778d9ed9cd10fb3462f8cbec301e298ed3dc8ba72bae73",
+    "test_history_release.py": "53af6557160a1940f6f8d2888d29d4ef5479c390f77e36695f1c2140e3f55293",
+    "test_team_context.cjs": "2fbd31e036abcac37d33652f05b348df52b6eee4cf4d62bbe68a10a672a53f89",
+    "research_pipeline/releases/evidence-dd873ffb10882807/active-forecast-release.json": "45b1c8fff2f228c818312e04f7ceaaa86c63b75659e458ec7ed131f055c8122c",
+    "research_pipeline/historical_source.py": "dfb2a922ae6fa8629fa508019ded41302b13da6c7bd01b243f037a35dc5dd25c",
+    "dist/evidence-player-record.js": "e2e3b96b79e06b2e7a71026ac15a6dcdb0fbbdc3b649471d548094904e32014e"
+  },
+  "releaseId": "658901b728a2fdb3"
+}
