@@ -15,12 +15,20 @@ and UI-rewrite scripts are excluded from the data archive.
 
 ## Current state
 
-- Active forecast: `history-69f3ca6d27267c30`.
+- Active forecast: `fullpool-0f4173d708fc3b5f` (JEG-1789 full pool; Jeremy, 2026-12-02:
+  "Activate now"). It is `history-69f3ca6d27267c30` plus every returning player with an NFL
+  roster status as of 2026 Week 11; the history release is archived under
+  `research_pipeline/releases/history-69f3ca6d27267c30/` and its files stay in `dist/`.
 - Rookie reconciliation: `8db2f1d8a06b9182`.
-- Statistics: 2026 through Week 11; frozen 2026 DDF reference as of November 30.
-- Default: 12 teams, PPR, 1 QB, 2 RB, 2 WR, 1 TE, 1 flex, 7 bench; 272 veterans
-  and 80 assumed rookies. DDF pie 2,352; draft budget $2,400.
-- Josh Allen: default QB1, $19.2080, 252.2803 points and 13.2895 paired games.
+- Statistics: raw statistics still end at 2026 Week 11; frozen 2026 DDF reference as of November 30.
+- Default: 12 teams, PPR, 1 QB, 2 RB, 2 WR, 1 TE, 1 flex, 7 bench. Priced pool 731 =
+  272 veterans + 80 assumed rookies + 380 added returners - 1 (Najee Harris, excluded by the
+  Week 11 roster rule). 5 returners are listed missing (paired support failed the gate).
+  DDF pie 2,352; draft budget $2,400. Added players: F3 shadow boostedMean forecasts with paired
+  S2/S3a supports (`research_pipeline/jeg1789/full-pool-2027/protocol.md`); 3 use the
+  placeholder `arc:` DDF key (no exact snapshot match): VanSumeren, Hurleman, Conner.
+- Josh Allen: default QB1, $20.5545 (was $19.2080; the forecast is unchanged, 252.2803 points
+  and 13.2895 paired games; the larger pool moves waiver baselines).
   The former $33.61 reference was an in-season composite, not a comparable ARC
   preseason forecast. The reconstruction for 2026 is explicitly dated and unscored.
 - QB correction: past-only conservative mean weights: previous 73.2%, level ridge

@@ -1,6 +1,6 @@
 {
   "schema": "arc-value-explanation/1",
-  "release": "history-69f3ca6d27267c30",
+  "release": "fullpool-0f4173d708fc3b5f",
   "setting": {
     "teams": 12,
     "slots": {
@@ -21,10 +21,10 @@
       "native": 18.983420708117514,
       "games": 13.289505591054546,
       "points": 252.28027563786836,
-      "ddf": 18.82386335447861,
-      "dollars": 19.208023831100626
+      "ddf": 20.14342127532811,
+      "dollars": 20.554511505436846
     },
-    "previous": 15.176876147435063,
+    "previous": 19.2080238311006,
     "frozen2026Composite": 33.614848823930345,
     "comparisonPolicy": "The November-30 2026 composite is an in-season source composite; it is not a preseason 2026 ARC forecast. Do not describe its difference from the 2027 forecast as a measured year-over-year decline.",
     "controlledBridge": {
@@ -32,62 +32,62 @@
       "name": "Josh Allen",
       "points": 252.28027563786833,
       "games": 13.289505591054546,
-      "projectedDdf": 18.82386335447859,
-      "projectedDraftValue": 19.2080238311006,
-      "modelCaseLow": 12.879049249276177,
-      "modelCaseHigh": 34.44010978913859,
+      "projectedDdf": 20.143421275328077,
+      "projectedDraftValue": 20.554511505436814,
+      "modelCaseLow": 13.940008300705848,
+      "modelCaseHigh": 38.76783626860939,
       "modelCases": [
         {
           "model": "retained",
           "label": "Earlier skill forecast",
-          "value": 14.615286598494475,
-          "draftValue": 14.91355775356579
+          "value": 15.152243380276804,
+          "draftValue": 15.461472837017148
         },
         {
           "model": "paired_repair",
           "label": "Paired mean repair",
-          "value": 12.621468264290653,
-          "draftValue": 12.879049249276177
+          "value": 13.661208134691732,
+          "draftValue": 13.940008300705848
         },
         {
           "model": "season_workload",
           "label": "Season workload mean",
-          "value": 27.59105248722749,
-          "draftValue": 28.154135191048457
+          "value": 32.02755467950938,
+          "draftValue": 32.68117824439732
         },
         {
           "model": "persistence",
           "label": "Hold recorded production and participation",
-          "value": 33.75130759335582,
-          "draftValue": 34.44010978913859
+          "value": 37.9924795432372,
+          "draftValue": 38.76783626860939
         },
         {
           "model": "previous",
           "label": "Previous active forecast",
-          "value": 14.873338624486362,
-          "draftValue": 15.176876147435063
+          "value": 15.807892340227639,
+          "draftValue": 16.130502387987388
         },
         {
           "model": "levelRidge",
           "label": "Season-total level model",
-          "value": 17.824300503405155,
-          "draftValue": 18.188061738168525
+          "value": 19.556286428184023,
+          "draftValue": 19.955394314473494
         },
         {
           "model": "anchorRidge",
           "label": "Own-history residual model",
-          "value": 31.715604716980334,
-          "draftValue": 32.36286195610238
+          "value": 34.84390633653383,
+          "draftValue": 35.555006465850845
         }
       ],
-      "outcomeMeanDraftValue": 13.078525960744003,
-      "outcomeMedian": 7.182560920043297,
+      "outcomeMeanDraftValue": 13.050443784138052,
+      "outcomeMedian": 6.342855662450796,
       "outcomeP10": 0,
-      "outcomeP90": 37.046257639702226,
-      "observedDrawsAbove100": 0.00390625,
+      "outcomeP90": 38.263271414795106,
+      "observedDrawsAbove100": 0.0048828125,
       "pointsAt2026Pace": 399.806,
       "sameVeteranPool2026PaceValue": 31.971571226930553,
-      "sameVeteranPool2027ProjectedValue": 18.077038936229886,
+      "sameVeteranPool2027ProjectedValue": 18.077038936229624,
       "frozen2026CompositeDdf": 32.94255184745174,
       "frozen2026CompositeDraftValue": 33.614848823930345,
       "skills": {
@@ -122,35 +122,35 @@
         "native": 23.518,
         "games": 17,
         "points": 399.80600000000004,
-        "ddf": 61.084293513518304,
-        "dollars": 62.33091174848806
+        "ddf": 67.36414385881719,
+        "dollars": 68.73892230491549
       },
       "forecastRateOnly": {
         "native": 18.983420708117514,
         "games": 17,
         "points": 322.71815203799775,
-        "ddf": 23.965961408518325,
-        "dollars": 24.455062661753395
+        "ddf": 25.64743817860778,
+        "dollars": 26.17085528429365
       },
       "forecastGamesOnly": {
         "native": 23.518,
         "games": 13.289505591054546,
         "points": 312.5425924904208,
-        "ddf": 48.026285520349276,
-        "dollars": 49.00641379627478
+        "ddf": 52.99477486443275,
+        "dollars": 54.076300882074236
       },
       "forecast": {
         "native": 18.983420708117514,
         "games": 13.289505591054546,
         "points": 252.28027563786836,
-        "ddf": 18.82386335447861,
-        "dollars": 19.208023831100626
+        "ddf": 20.14342127532811,
+        "dollars": 20.554511505436846
       }
     },
     "shapleyDollarChange": {
-      "rate": -33.83711952595441,
-      "participation": -9.285768391433027,
-      "total": -43.12288791738743,
+      "rate": -38.04492819862961,
+      "participation": -10.13948260084903,
+      "total": -48.18441079947864,
       "method": "Average each factor’s marginal dollar effect over both possible orders. Only Allen changes; every other 2027 mean input, selected rookie and league setting stays fixed. These are deterministic sensitivities, not causal or probability estimates."
     },
     "reconstruction": [
@@ -191,14 +191,14 @@
     ]
   },
   "sources": {
-    "dist/active-forecast-release.json": "b2843ef1028b0f85355d26e40d51ead140ed5f1729c716bdd733c148c378201c",
-    "dist/history-69f3ca6d27267c30-data.json": "34d8ae0ebd812f153a75faf22808a614a7e51e216af04da891cd117ebcd8e5e0",
-    "dist/history-69f3ca6d27267c30-report.json": "b28df3a5a315a248888a94c2a43f7d192989d35f40cdddfb845a63a00524f77f",
-    "dist/history-69f3ca6d27267c30-ddf-audit.json": "8a071294cd89e7c64fc4f9630bbbfed09d6656d4f7f347afe6140fc3560c0826",
+    "dist/active-forecast-release.json": "0ece01e491876c802246d14a50ca8e6c4e921606a6c37eb4e23c275c8bfc103e",
+    "dist/fullpool-0f4173d708fc3b5f-data.json": "479e4dd4c8196e41dec2ecef831308d9cafbc55e875c4db5adc88e1e2ef77163",
+    "dist/fullpool-0f4173d708fc3b5f-report.json": "618206bb9135f1d472be129b4690f2e99a9ba552cc1d4f615ddb755b1732b653",
+    "dist/fullpool-0f4173d708fc3b5f-ddf-pricing-audit.json": "d71386077739f464d1e4095e304c472668d1ccdb33d92ffaf0694e4d74e4bd3f",
     "dist/history-anchor-review.json": "b400c59b47edd22af9778d9ed9cd10fb3462f8cbec301e298ed3dc8ba72bae73",
     "dist/draft-value-engine.js": "a8451930f6065cdd6adbc3658c2e5e7ef79dd3df2a39b175c97a10829ffa2352",
     "dist/ddf-pricing.js": "e78273a28d90c04e3fedf148ba458d5d512def8a81fea2de24b242c4c0124665",
     "dist/arc-ddf-engine.js": "0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d",
-    "research_pipeline/build_value_explanations.cjs": "465fc695fefb7e60b5f0b2b03306b6c5616c4e121de14f4ffd446caf2ecf8ae4"
+    "research_pipeline/build_value_explanations.cjs": "25d1bbbae2088d06e3786222b0d6a4bf112df1e78984f6cf80dd4f0d3ed4eb4b"
   }
 }

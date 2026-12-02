@@ -1,9 +1,9 @@
 {
   "schema": "arc-ddf-valuation/16",
   "releasePolicy": "Reviewed working projection; no claim of calibrated individual fair auction prices.",
-  "activeScoringRelease": "history-69f3ca6d27267c30",
+  "activeScoringRelease": "fullpool-0f4173d708fc3b5f",
   "activeSourceRevision": "8db2f1d8a06b9182",
-  "modelStudy": "69f3ca6d27267c30",
+  "modelStudy": "0f4173d708fc3b5f",
   "projectionMethod": {
     "extension": {
       "version": "arc-paired-exposure/1",
@@ -1068,7 +1068,7 @@
     "basis": "Unchanged DDF adjusted source composite and stock pipeline. ESPN and Razzball natives remain source-pure. All reference presets remain pinned."
   },
   "currentEvidenceUpdate": {
-    "run": "69f3ca6d27267c30",
+    "run": "0f4173d708fc3b5f",
     "active": true,
     "review": "Apply a conservative position-wide QB update after own-history/level comparisons and coherent paired-score review. Broader historical controls and failures retained. This reduces avoidable regression without forcing Allen to QB1 or selecting a high-case price.",
     "limits": [
@@ -1118,12 +1118,12 @@
       "superflex": 0,
       "bench_per_team": 7
     },
-    "players": 352,
+    "players": 731,
     "pie": 2352,
-    "benchShare": 0.09115936183956673,
+    "benchShare": 0.08471620312354015,
     "primaryPriceBudgetConserved": true,
     "simulation": {
-      "sampleRelease": "history-69f3ca6d27267c30",
+      "sampleRelease": "fullpool-0f4173d708fc3b5f",
       "draftBudget": {
         "perRoster": 200,
         "teams": 12,
@@ -1137,7 +1137,7 @@
       "seed": 2027,
       "iterations": 1024,
       "scoring": "ppr",
-      "playerCount": 352,
+      "playerCount": 731,
       "setting": {
         "teams": 12,
         "slots": {
@@ -1235,7 +1235,7 @@
       "units": "DDF model-value scale; source draws are season points / 17, not active-game PPG.",
       "randomStreams": "Per-player keyed streams preserve every other player’s draws when the pool changes.",
       "drawMethod": "Independent empirical outcome draw for every player, with replacement; supplied nonnegative sample weights apply, otherwise uniform. Rerun the full DDF engine and its waiver levels for each joint draw.",
-      "weightedPlayers": 272,
+      "weightedPlayers": 651,
       "probabilityDefinition": "Fraction of simulated DDF values greater than 1e-9. Not a calibrated individual probability.",
       "rookiePooling": "Rookies with identical position, draft scenario and samples share pooled estimates. Outcomes are drawn independently. Monte Carlo SE uses per-trial group averages, preserving within-trial covariance.",
       "monteCarloError": "Reported standard errors describe finite simulation noise only; they exclude model, sampling and data uncertainty.",
@@ -1307,7 +1307,7 @@
         "method": "expected-starts",
         "benchShare": "Computed within every joint draw; not fixed at 15%."
       },
-      "requestKey": "{\"release\":\"history-69f3ca6d27267c30\",\"sourceRevision\":\"8db2f1d8a06b9182\",\"engine\":\"0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d\",\"pricing\":{\"extension\":{\"version\":\"arc-paired-exposure/1\",\"schema\":\"arc-ddf-engine-extension/1\",\"upstream\":\"185a7d5eede184e7a6eb3780693207e2cb4659f1\",\"upstreamEngineSha256\":\"7c399b9e3c03962ce8e3be4197b7c64e7838fda30ab29be440ac3c6e3121fe74\",\"derivedEngineSha256\":\"0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d\",\"generator\":\"research_pipeline/build_arc_ddf_engine.cjs\",\"extension\":\"Optional lineup.arc_availability map, for ARC projection source only. Conditional scoring uses paired player participation once; starter vacancy rate is the mean unavailability of this allocation’s starters. Unchanged behavior with no map.\",\"policy\":\"Retains DDF Normal level uncertainty, seven-player waiver band, seat allocation and positional budgets. Binomial vacancies retain the DDF equal-rate independence approximation.\"},\"version\":\"arc-ddf-paired-exposure/3\",\"forecastYear\":2027,\"source\":{\"repository\":\"datadrivenfootball/fantasy-tools\",\"commit\":\"185a7d5eede184e7a6eb3780693207e2cb4659f1\",\"path\":\"app/trade-value-chart/assets/lineup-parameters.json\",\"gitBlob\":\"78b7a84120935aecb2ce986f434e5add57f61989\",\"sha256\":\"257152367b7ed1c7e328b4a8c912fa6bbbdd1bfe87aa84369b69a1d903039386\",\"engineGitBlob\":\"96e59c49ed500d792394c2a980040755ae13ec79\"},\"assumptions\":{\"window\":\"Full 17-week fantasy season; content_week=0, regular season through week 14, playoffs weeks 15–17.\",\"byes\":\"Schedule-neutral planning assumption: one bye per team in the fantasy window, 1/17. No 2026 team bye assignments reused.\",\"parameters\":\"DDF projection-spread parameters remain pinned. Original positional injury hazards are retained for reference; ARC contribution availability and starter vacancies use paired player participation. DDF bench-seat usage heuristics remain unchanged.\",\"units\":\"Native = normalized season points / paired recorded games. Player calendar availability = (1-bye) * paired games / 17. Their product times 17 equals (1-bye) * the original season points. Each historical draw pairs scoring and games from the same outcome. Positional injury hazards are not multiplied again. Starter vacancy probability is calculated from the current allocation’s player availability. This is an explicit ARC extension of DDF expected starts, not an unchanged upstream projection convention.\",\"value\":\"Single ARC projection source; not the published trade-chart blend or a future market-price forecast.\"},\"lineup\":{\"objective\":\"season\",\"injury_history\":\"recent\",\"league_weeks\":{\"regular_season_end\":14,\"playoff_weeks\":[15,17]},\"content_week\":0,\"projection_confidence\":1,\"window\":[1,17],\"bye\":0.058823529411764705,\"horizon_weeks\":8.5,\"positions\":{\"QB\":{\"m\":0.1176703516947085,\"sigma_rel\":0.1544820720183367,\"sigma_floor\":0.8605489527040282},\"RB\":{\"m\":0.14426192675379015,\"sigma_rel\":0.36029975819558496,\"sigma_floor\":0.8687254665867311},\"WR\":{\"m\":0.10676195477212269,\"sigma_rel\":0.2193694256379934,\"sigma_floor\":0.8206913640643481},\"TE\":{\"m\":0.15103702474903405,\"sigma_rel\":0.21515289151105188,\"sigma_floor\":0.7194072212592811}}}},\"setting\":{\"teams\":12,\"slots\":{\"QB\":1,\"RB\":2,\"WR\":2,\"TE\":1},\"flex\":1,\"superflex\":0,\"bench_per_team\":7,\"bench_share_override\":null},\"scoring\":\"ppr\",\"pool\":[\"00-0023459:2026:partial\",\"00-0026498:2026:partial\",\"00-0029604:2026:partial\",\"00-0030279:2026:partial\",\"00-0030506:2026:partial\",\"00-0030565:2026:partial\",\"00-0031381:2026:partial\",\"00-0031408:2026:partial\",\"00-0031503:2026:partial\",\"00-0031588:2026:partial\",\"00-0031610:2026:partial\",\"00-0032104:2026:partial\",\"00-0032464:2026:partial\",\"00-0032764:2026:partial\",\"00-0032950:2026:partial\",\"00-0032951:2026:partial\",\"00-0033077:2026:partial\",\"00-0033090:2026:partial\",\"00-0033106:2026:partial\",\"00-0033110:2026:partial\",\"00-0033119:2026:partial\",\"00-0033280:2026:partial\",\"00-0033288:2026:partial\",\"00-0033293:2026:partial\",\"00-0033307:2026:partial\",\"00-0033526:2026:partial\",\"00-0033537:2026:partial\",\"00-0033555:2026:partial\",\"00-0033699:2026:partial\",\"00-0033873:2026:partial\",\"00-0033881:2026:partial\",\"00-0033906:2026:partial\",\"00-0033908:2026:partial\",\"00-0033921:2026:partial\",\"00-0034348:2026:partial\",\"00-0034351:2026:partial\",\"00-0034383:2026:partial\",\"00-0034753:2026:partial\",\"00-0034796:2026:partial\",\"00-0034827:2026:partial\",\"00-0034829:2026:partial\",\"00-0034844:2026:partial\",\"00-0034855:2026:partial\",\"00-0034857:2026:partial\",\"00-0034869:2026:partial\",\"00-0034960:2026:partial\",\"00-0034975:2026:partial\",\"00-0035208:2026:partial\",\"00-0035228:2026:partial\",\"00-0035229:2026:partial\",\"00-0035250:2026:partial\",\"00-0035261:2026:partial\",\"00-0035537:2026:partial\",\"00-0035640:2026:partial\",\"00-0035644:2026:partial\",\"00-0035659:2026:partial\",\"00-0035676:2026:partial\",\"00-0035685:2026:partial\",\"00-0035689:2026:partial\",\"00-0035704:2026:partial\",\"00-0035710:2026:partial\",\"00-0035719:2026:partial\",\"00-0035891:2026:partial\",\"00-0035993:2026:partial\",\"00-0036040:2026:partial\",\"00-0036139:2026:partial\",\"00-0036158:2026:partial\",\"00-0036223:2026:partial\",\"00-0036244:2026:partial\",\"00-0036264:2026:partial\",\"00-0036275:2026:partial\",\"00-0036309:2026:partial\",\"00-0036322:2026:partial\",\"00-0036355:2026:partial\",\"00-0036358:2026:partial\",\"00-0036389:2026:partial\",\"00-0036407:2026:partial\",\"00-0036410:2026:partial\",\"00-0036442:2026:partial\",\"00-0036550:2026:partial\",\"00-0036554:2026:partial\",\"00-0036555:2026:partial\",\"00-0036613:2026:partial\",\"00-0036637:2026:partial\",\"00-0036875:2026:partial\",\"00-0036893:2026:partial\",\"00-0036894:2026:partial\",\"00-0036900:2026:partial\",\"00-0036912:2026:partial\",\"00-0036919:2026:partial\",\"00-0036963:2026:partial\",\"00-0036970:2026:partial\",\"00-0036971:2026:partial\",\"00-0036973:2026:partial\",\"00-0036997:2026:partial\",\"00-0037005:2026:partial\",\"00-0037120:2026:partial\",\"00-0037157:2026:partial\",\"00-0037228:2026:partial\",\"00-0037238:2026:partial\",\"00-0037239:2026:partial\",\"00-0037240:2026:partial\",\"00-0037247:2026:partial\",\"00-0037248:2026:partial\",\"00-0037252:2026:partial\",\"00-0037256:2026:partial\",\"00-0037261:2026:partial\",\"00-0037263:2026:partial\",\"00-0037291:2026:partial\",\"00-0037525:2026:partial\",\"00-0037545:2026:partial\",\"00-0037614:2026:partial\",\"00-0037740:2026:partial\",\"00-0037741:2026:partial\",\"00-0037742:2026:partial\",\"00-0037744:2026:partial\",\"00-0037746:2026:partial\",\"00-0037809:2026:partial\",\"00-0037816:2026:partial\",\"00-0037834:2026:partial\",\"00-0037838:2026:partial\",\"00-0037840:2026:partial\",\"00-0038041:2026:partial\",\"00-0038046:2026:partial\",\"00-0038098:2026:partial\",\"00-0038117:2026:partial\",\"00-0038120:2026:partial\",\"00-0038124:2026:partial\",\"00-0038128:2026:partial\",\"00-0038129:2026:partial\",\"00-0038134:2026:partial\",\"00-0038393:2026:partial\",\"00-0038454:2026:partial\",\"00-0038542:2026:partial\",\"00-0038543:2026:partial\",\"00-0038544:2026:partial\",\"00-0038551:2026:partial\",\"00-0038555:2026:partial\",\"00-0038558:2026:partial\",\"00-0038559:2026:partial\",\"00-0038563:2026:partial\",\"00-0038597:2026:partial\",\"00-0038606:2026:partial\",\"00-0038608:2026:partial\",\"00-0038611:2026:partial\",\"00-0038618:2026:partial\",\"00-0038621:2026:partial\",\"00-0038685:2026:partial\",\"00-0038705:2026:partial\",\"00-0038797:2026:partial\",\"00-0038933:2026:partial\",\"00-0038935:2026:partial\",\"00-0038976:2026:partial\",\"00-0038977:2026:partial\",\"00-0038994:2026:partial\",\"00-0038996:2026:partial\",\"00-0038997:2026:partial\",\"00-0039021:2026:partial\",\"00-0039032:2026:partial\",\"00-0039041:2026:partial\",\"00-0039064:2026:partial\",\"00-0039065:2026:partial\",\"00-0039066:2026:partial\",\"00-0039067:2026:partial\",\"00-0039075:2026:partial\",\"00-0039139:2026:partial\",\"00-0039150:2026:partial\",\"00-0039163:2026:partial\",\"00-0039299:2026:partial\",\"00-0039337:2026:partial\",\"00-0039338:2026:partial\",\"00-0039361:2026:partial\",\"00-0039364:2026:partial\",\"00-0039384:2026:partial\",\"00-0039391:2026:partial\",\"00-0039410:2026:partial\",\"00-0039424:2026:partial\",\"00-0039451:2026:partial\",\"00-0039491:2026:partial\",\"00-0039530:2026:partial\",\"00-0039732:2026:partial\",\"00-0039738:2026:partial\",\"00-0039739:2026:partial\",\"00-0039746:2026:partial\",\"00-0039793:2026:partial\",\"00-0039794:2026:partial\",\"00-0039798:2026:partial\",\"00-0039811:2026:partial\",\"00-0039849:2026:partial\",\"00-0039851:2026:partial\",\"00-0039874:2026:partial\",\"00-0039875:2026:partial\",\"00-0039880:2026:partial\",\"00-0039890:2026:partial\",\"00-0039893:2026:partial\",\"00-0039894:2026:partial\",\"00-0039901:2026:partial\",\"00-0039910:2026:partial\",\"00-0039915:2026:partial\",\"00-0039917:2026:partial\",\"00-0039918:2026:partial\",\"00-0039919:2026:partial\",\"00-0039923:2026:partial\",\"00-0040009:2026:partial\",\"00-0040024:2026:partial\",\"00-0040122:2026:partial\",\"00-0040124:2026:partial\",\"00-0040126:2026:partial\",\"00-0040128:2026:partial\",\"00-0040129:2026:partial\",\"00-0040134:2026:partial\",\"00-0040138:2026:partial\",\"00-0040142:2026:partial\",\"00-0040154:2026:partial\",\"00-0040162:2026:partial\",\"00-0040170:2026:partial\",\"00-0040187:2026:partial\",\"00-0040189:2026:partial\",\"00-0040198:2026:partial\",\"00-0040236:2026:partial\",\"00-0040237:2026:partial\",\"00-0040242:2026:partial\",\"00-0040466:2026:partial\",\"00-0040556:2026:partial\",\"00-0040563:2026:partial\",\"00-0040583:2026:partial\",\"00-0040584:2026:partial\",\"00-0040590:2026:partial\",\"00-0040644:2026:partial\",\"00-0040663:2026:partial\",\"00-0040666:2026:partial\",\"00-0040667:2026:partial\",\"00-0040669:2026:partial\",\"00-0040676:2026:partial\",\"00-0040705:2026:partial\",\"00-0040715:2026:partial\",\"00-0040719:2026:partial\",\"00-0040727:2026:partial\",\"00-0040729:2026:partial\",\"00-0040730:2026:partial\",\"00-0040734:2026:partial\",\"00-0040735:2026:partial\",\"00-0040736:2026:partial\",\"00-0040743:2026:partial\",\"00-0040784:2026:partial\",\"00-0040785:2026:partial\",\"00-0040867:2026:partial\",\"00-0040870:2026:partial\",\"00-0040878:2026:partial\",\"00-0041013:2026:partial\",\"00-0041027:2026:partial\",\"00-0041032:2026:partial\",\"00-0041037:2026:partial\",\"00-0041040:2026:partial\",\"00-0041042:2026:partial\",\"00-0041048:2026:partial\",\"00-0041052:2026:partial\",\"00-0041067:2026:partial\",\"00-0041100:2026:partial\",\"00-0041125:2026:partial\",\"00-0041251:2026:partial\",\"00-0041326:2026:partial\",\"00-0041395:2026:partial\",\"00-0041438:2026:partial\",\"00-0041489:2026:partial\",\"00-0041496:2026:partial\",\"00-0041511:2026:partial\",\"00-0041512:2026:partial\",\"00-0041523:2026:partial\",\"00-0041525:2026:partial\",\"00-0041529:2026:partial\",\"00-0041547:2026:partial\",\"rookie2027:Ahmad Hardy\",\"rookie2027:Amare Thomas\",\"rookie2027:Anthony Evans III\",\"rookie2027:Antwan Raymond\",\"rookie2027:Arch Manning\",\"rookie2027:Austin Simmons\",\"rookie2027:Benjamin Brahmer\",\"rookie2027:Brendan Sorsby\",\"rookie2027:Bryant Wesco Jr.\",\"rookie2027:CJ Bailey\",\"rookie2027:CJ Carr\",\"rookie2027:Cam Coleman\",\"rookie2027:Cam Cook\",\"rookie2027:Cam Edwards\",\"rookie2027:Charlie Becker\",\"rookie2027:Chase Sowell\",\"rookie2027:Chris Dawn Jr.\",\"rookie2027:Chris Marshall\",\"rookie2027:Cooper Barkate\",\"rookie2027:DJ Lagway\",\"rookie2027:DJ Vonnahme\",\"rookie2027:Dante Moore\",\"rookie2027:Darian Mensah\",\"rookie2027:Darius Taylor\",\"rookie2027:DeAndre Moore Jr.\",\"rookie2027:DeSean Bishop\",\"rookie2027:Demond Williams Jr.\",\"rookie2027:Deuce Alexander\",\"rookie2027:Drake Lindsey\",\"rookie2027:Drew Mestemaker\",\"rookie2027:Duce Robinson\",\"rookie2027:Dylan Riley\",\"rookie2027:Griffin Wilde\",\"rookie2027:Gunner Stockton\",\"rookie2027:Hollywood Smothers\",\"rookie2027:Isaac Brown\",\"rookie2027:Isaiah Sategna III\",\"rookie2027:Jackson Harris\",\"rookie2027:Jadan Baugh\",\"rookie2027:Jai'Den Thomas\",\"rookie2027:Jalen Buckley\",\"rookie2027:Jamal Roberts\",\"rookie2027:Jamari Johnson\",\"rookie2027:Jayden Maiava\",\"rookie2027:Jeremiah Smith\",\"rookie2027:Jordan Faison\",\"rookie2027:Josh Hoover\",\"rookie2027:Julian Sayin\",\"rookie2027:Junior Sherrill\",\"rookie2027:Justice Haynes\",\"rookie2027:KJ Duff\",\"rookie2027:Kewan Lacy\",\"rookie2027:Keyjuan Brown\",\"rookie2027:King Miller\",\"rookie2027:LJ Martin\",\"rookie2027:LaNorris Sellers\",\"rookie2027:Luke Reynolds\",\"rookie2027:Mario Craver\",\"rookie2027:Mark Fletcher Jr.\",\"rookie2027:Mike Matthews\",\"rookie2027:Nate Frazier\",\"rookie2027:Nick Marsh\",\"rookie2027:Omarion Miller\",\"rookie2027:Peter Clarke\",\"rookie2027:Que'Sean Brown\",\"rookie2027:Quintrevion Wisner\",\"rookie2027:Raleek Brown\",\"rookie2027:Reed Harris\",\"rookie2027:Rocky Beers\",\"rookie2027:Ryan Coleman-Williams\",\"rookie2027:Ryan Wingo\",\"rookie2027:Sam Leavitt\",\"rookie2027:T.J. Moore\",\"rookie2027:Terrance Carter Jr.\",\"rookie2027:Tre Richardson\",\"rookie2027:Trey’Dez Green\",\"rookie2027:Trinidad Chambliss\",\"rookie2027:Wayne Knight\",\"rookie2027:Wayshawn Parker\",\"rookie2027:Wyatt Young\"],\"scenarios\":[[\"rookie2027:Ahmad Hardy\",\"33–64\"],[\"rookie2027:Amare Thomas\",\"101+\"],[\"rookie2027:Anthony Evans III\",\"101+\"],[\"rookie2027:Antwan Raymond\",\"101+\"],[\"rookie2027:Arch Manning\",\"1–32\"],[\"rookie2027:Austin Simmons\",\"33–64\"],[\"rookie2027:Benjamin Brahmer\",\"101+\"],[\"rookie2027:Brendan Sorsby\",\"101+\"],[\"rookie2027:Bryant Wesco Jr.\",\"101+\"],[\"rookie2027:Cam Coleman\",\"1–32\"],[\"rookie2027:Cam Cook\",\"101+\"],[\"rookie2027:Cam Edwards\",\"101+\"],[\"rookie2027:Charlie Becker\",\"1–32\"],[\"rookie2027:Chase Sowell\",\"101+\"],[\"rookie2027:Chris Dawn Jr.\",\"101+\"],[\"rookie2027:Chris Marshall\",\"101+\"],[\"rookie2027:CJ Bailey\",\"101+\"],[\"rookie2027:CJ Carr\",\"1–32\"],[\"rookie2027:Cooper Barkate\",\"101+\"],[\"rookie2027:Dante Moore\",\"1–32\"],[\"rookie2027:Darian Mensah\",\"33–64\"],[\"rookie2027:Darius Taylor\",\"101+\"],[\"rookie2027:DeAndre Moore Jr.\",\"101+\"],[\"rookie2027:Demond Williams Jr.\",\"101+\"],[\"rookie2027:DeSean Bishop\",\"101+\"],[\"rookie2027:Deuce Alexander\",\"65–100\"],[\"rookie2027:DJ Lagway\",\"101+\"],[\"rookie2027:DJ Vonnahme\",\"101+\"],[\"rookie2027:Drake Lindsey\",\"65–100\"],[\"rookie2027:Drew Mestemaker\",\"1–32\"],[\"rookie2027:Duce Robinson\",\"101+\"],[\"rookie2027:Dylan Riley\",\"101+\"],[\"rookie2027:Griffin Wilde\",\"101+\"],[\"rookie2027:Gunner Stockton\",\"101+\"],[\"rookie2027:Hollywood Smothers\",\"101+\"],[\"rookie2027:Isaac Brown\",\"101+\"],[\"rookie2027:Isaiah Sategna III\",\"101+\"],[\"rookie2027:Jackson Harris\",\"33–64\"],[\"rookie2027:Jadan Baugh\",\"1–32\"],[\"rookie2027:Jai'Den Thomas\",\"101+\"],[\"rookie2027:Jalen Buckley\",\"101+\"],[\"rookie2027:Jamal Roberts\",\"101+\"],[\"rookie2027:Jamari Johnson\",\"1–32\"],[\"rookie2027:Jayden Maiava\",\"101+\"],[\"rookie2027:Jeremiah Smith\",\"1–32\"],[\"rookie2027:Jordan Faison\",\"101+\"],[\"rookie2027:Josh Hoover\",\"101+\"],[\"rookie2027:Julian Sayin\",\"65–100\"],[\"rookie2027:Junior Sherrill\",\"101+\"],[\"rookie2027:Justice Haynes\",\"101+\"],[\"rookie2027:Kewan Lacy\",\"33–64\"],[\"rookie2027:Keyjuan Brown\",\"101+\"],[\"rookie2027:King Miller\",\"101+\"],[\"rookie2027:KJ Duff\",\"33–64\"],[\"rookie2027:LaNorris Sellers\",\"33–64\"],[\"rookie2027:LJ Martin\",\"101+\"],[\"rookie2027:Luke Reynolds\",\"33–64\"],[\"rookie2027:Mario Craver\",\"65–100\"],[\"rookie2027:Mark Fletcher Jr.\",\"101+\"],[\"rookie2027:Mike Matthews\",\"101+\"],[\"rookie2027:Nate Frazier\",\"101+\"],[\"rookie2027:Nick Marsh\",\"1–32\"],[\"rookie2027:Omarion Miller\",\"101+\"],[\"rookie2027:Peter Clarke\",\"101+\"],[\"rookie2027:Que'Sean Brown\",\"101+\"],[\"rookie2027:Quintrevion Wisner\",\"101+\"],[\"rookie2027:Raleek Brown\",\"101+\"],[\"rookie2027:Reed Harris\",\"33–64\"],[\"rookie2027:Rocky Beers\",\"101+\"],[\"rookie2027:Ryan Coleman-Williams\",\"33–64\"],[\"rookie2027:Ryan Wingo\",\"65–100\"],[\"rookie2027:Sam Leavitt\",\"101+\"],[\"rookie2027:T.J. Moore\",\"101+\"],[\"rookie2027:Terrance Carter Jr.\",\"65–100\"],[\"rookie2027:Tre Richardson\",\"101+\"],[\"rookie2027:Trey’Dez Green\",\"1–32\"],[\"rookie2027:Trinidad Chambliss\",\"1–32\"],[\"rookie2027:Wayne Knight\",\"101+\"],[\"rookie2027:Wayshawn Parker\",\"101+\"],[\"rookie2027:Wyatt Young\",\"65–100\"]],\"overrides\":[]}"
+      "requestKey": "{\"release\":\"fullpool-0f4173d708fc3b5f\",\"sourceRevision\":\"8db2f1d8a06b9182\",\"engine\":\"0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d\",\"pricing\":{\"extension\":{\"version\":\"arc-paired-exposure/1\",\"schema\":\"arc-ddf-engine-extension/1\",\"upstream\":\"185a7d5eede184e7a6eb3780693207e2cb4659f1\",\"upstreamEngineSha256\":\"7c399b9e3c03962ce8e3be4197b7c64e7838fda30ab29be440ac3c6e3121fe74\",\"derivedEngineSha256\":\"0c12d5c09a4103d99f2cbab17f32d7f1badebba30433aea2f90b381848e6d10d\",\"generator\":\"research_pipeline/build_arc_ddf_engine.cjs\",\"extension\":\"Optional lineup.arc_availability map, for ARC projection source only. Conditional scoring uses paired player participation once; starter vacancy rate is the mean unavailability of this allocation’s starters. Unchanged behavior with no map.\",\"policy\":\"Retains DDF Normal level uncertainty, seven-player waiver band, seat allocation and positional budgets. Binomial vacancies retain the DDF equal-rate independence approximation.\"},\"version\":\"arc-ddf-paired-exposure/3\",\"forecastYear\":2027,\"source\":{\"repository\":\"datadrivenfootball/fantasy-tools\",\"commit\":\"185a7d5eede184e7a6eb3780693207e2cb4659f1\",\"path\":\"app/trade-value-chart/assets/lineup-parameters.json\",\"gitBlob\":\"78b7a84120935aecb2ce986f434e5add57f61989\",\"sha256\":\"257152367b7ed1c7e328b4a8c912fa6bbbdd1bfe87aa84369b69a1d903039386\",\"engineGitBlob\":\"96e59c49ed500d792394c2a980040755ae13ec79\"},\"assumptions\":{\"window\":\"Full 17-week fantasy season; content_week=0, regular season through week 14, playoffs weeks 15–17.\",\"byes\":\"Schedule-neutral planning assumption: one bye per team in the fantasy window, 1/17. No 2026 team bye assignments reused.\",\"parameters\":\"DDF projection-spread parameters remain pinned. Original positional injury hazards are retained for reference; ARC contribution availability and starter vacancies use paired player participation. DDF bench-seat usage heuristics remain unchanged.\",\"units\":\"Native = normalized season points / paired recorded games. Player calendar availability = (1-bye) * paired games / 17. Their product times 17 equals (1-bye) * the original season points. Each historical draw pairs scoring and games from the same outcome. Positional injury hazards are not multiplied again. Starter vacancy probability is calculated from the current allocation’s player availability. This is an explicit ARC extension of DDF expected starts, not an unchanged upstream projection convention.\",\"value\":\"Single ARC projection source; not the published trade-chart blend or a future market-price forecast.\"},\"lineup\":{\"objective\":\"season\",\"injury_history\":\"recent\",\"league_weeks\":{\"regular_season_end\":14,\"playoff_weeks\":[15,17]},\"content_week\":0,\"projection_confidence\":1,\"window\":[1,17],\"bye\":0.058823529411764705,\"horizon_weeks\":8.5,\"positions\":{\"QB\":{\"m\":0.1176703516947085,\"sigma_rel\":0.1544820720183367,\"sigma_floor\":0.8605489527040282},\"RB\":{\"m\":0.14426192675379015,\"sigma_rel\":0.36029975819558496,\"sigma_floor\":0.8687254665867311},\"WR\":{\"m\":0.10676195477212269,\"sigma_rel\":0.2193694256379934,\"sigma_floor\":0.8206913640643481},\"TE\":{\"m\":0.15103702474903405,\"sigma_rel\":0.21515289151105188,\"sigma_floor\":0.7194072212592811}}}},\"setting\":{\"teams\":12,\"slots\":{\"QB\":1,\"RB\":2,\"WR\":2,\"TE\":1},\"flex\":1,\"superflex\":0,\"bench_per_team\":7,\"bench_share_override\":null},\"scoring\":\"ppr\",\"pool\":[\"00-0023459:2026:partial\",\"00-0026158:2026:partial\",\"00-0026300:2026:partial\",\"00-0026498:2026:partial\",\"00-0027973:2026:partial\",\"00-0028118:2026:partial\",\"00-0028986:2026:partial\",\"00-0029604:2026:partial\",\"00-0030061:2026:partial\",\"00-0030279:2026:partial\",\"00-0030506:2026:partial\",\"00-0030565:2026:partial\",\"00-0031235:2026:partial\",\"00-0031381:2026:partial\",\"00-0031408:2026:partial\",\"00-0031484:2026:partial\",\"00-0031503:2026:partial\",\"00-0031588:2026:partial\",\"00-0031610:2026:partial\",\"00-0031763:2026:partial\",\"00-0032104:2026:partial\",\"00-0032208:2026:partial\",\"00-0032268:2026:partial\",\"00-0032385:2026:partial\",\"00-0032392:2026:partial\",\"00-0032394:2026:partial\",\"00-0032398:2026:partial\",\"00-0032464:2026:partial\",\"00-0032764:2026:partial\",\"00-0032775:2026:partial\",\"00-0032950:2026:partial\",\"00-0032951:2026:partial\",\"00-0033077:2026:partial\",\"00-0033090:2026:partial\",\"00-0033106:2026:partial\",\"00-0033110:2026:partial\",\"00-0033119:2026:partial\",\"00-0033217:2026:partial\",\"00-0033246:2026:partial\",\"00-0033280:2026:partial\",\"00-0033288:2026:partial\",\"00-0033293:2026:partial\",\"00-0033307:2026:partial\",\"00-0033319:2026:partial\",\"00-0033375:2026:partial\",\"00-0033376:2026:partial\",\"00-0033439:2026:partial\",\"00-0033526:2026:partial\",\"00-0033537:2026:partial\",\"00-0033553:2026:partial\",\"00-0033555:2026:partial\",\"00-0033576:2026:partial\",\"00-0033589:2026:partial\",\"00-0033662:2026:partial\",\"00-0033699:2026:partial\",\"00-0033757:2026:partial\",\"00-0033854:2026:partial\",\"00-0033858:2026:partial\",\"00-0033869:2026:partial\",\"00-0033873:2026:partial\",\"00-0033881:2026:partial\",\"00-0033885:2026:partial\",\"00-0033891:2026:partial\",\"00-0033906:2026:partial\",\"00-0033908:2026:partial\",\"00-0033921:2026:partial\",\"00-0033949:2026:partial\",\"00-0033955:2026:partial\",\"00-0034270:2026:partial\",\"00-0034272:2026:partial\",\"00-0034348:2026:partial\",\"00-0034351:2026:partial\",\"00-0034365:2026:partial\",\"00-0034383:2026:partial\",\"00-0034386:2026:partial\",\"00-0034419:2026:partial\",\"00-0034487:2026:partial\",\"00-0034577:2026:partial\",\"00-0034613:2026:partial\",\"00-0034753:2026:partial\",\"00-0034771:2026:partial\",\"00-0034796:2026:partial\",\"00-0034798:2026:partial\",\"00-0034827:2026:partial\",\"00-0034829:2026:partial\",\"00-0034837:2026:partial\",\"00-0034844:2026:partial\",\"00-0034854:2026:partial\",\"00-0034855:2026:partial\",\"00-0034857:2026:partial\",\"00-0034869:2026:partial\",\"00-0034955:2026:partial\",\"00-0034960:2026:partial\",\"00-0034975:2026:partial\",\"00-0034981:2026:partial\",\"00-0035021:2026:partial\",\"00-0035045:2026:partial\",\"00-0035100:2026:partial\",\"00-0035140:2026:partial\",\"00-0035208:2026:partial\",\"00-0035228:2026:partial\",\"00-0035229:2026:partial\",\"00-0035249:2026:partial\",\"00-0035250:2026:partial\",\"00-0035261:2026:partial\",\"00-0035264:2026:partial\",\"00-0035282:2026:partial\",\"00-0035289:2026:partial\",\"00-0035298:2026:partial\",\"00-0035359:2026:partial\",\"00-0035406:2026:partial\",\"00-0035500:2026:partial\",\"00-0035537:2026:partial\",\"00-0035544:2026:partial\",\"00-0035594:2026:partial\",\"00-0035602:2026:partial\",\"00-0035631:2026:partial\",\"00-0035640:2026:partial\",\"00-0035644:2026:partial\",\"00-0035645:2026:partial\",\"00-0035659:2026:partial\",\"00-0035676:2026:partial\",\"00-0035685:2026:partial\",\"00-0035689:2026:partial\",\"00-0035700:2026:partial\",\"00-0035704:2026:partial\",\"00-0035710:2026:partial\",\"00-0035719:2026:partial\",\"00-0035891:2026:partial\",\"00-0035993:2026:partial\",\"00-0036020:2026:partial\",\"00-0036040:2026:partial\",\"00-0036139:2026:partial\",\"00-0036158:2026:partial\",\"00-0036182:2026:partial\",\"00-0036187:2026:partial\",\"00-0036212:2026:partial\",\"00-0036223:2026:partial\",\"00-0036232:2026:partial\",\"00-0036244:2026:partial\",\"00-0036252:2026:partial\",\"00-0036259:2026:partial\",\"00-0036261:2026:partial\",\"00-0036264:2026:partial\",\"00-0036265:2026:partial\",\"00-0036271:2026:partial\",\"00-0036275:2026:partial\",\"00-0036290:2026:partial\",\"00-0036309:2026:partial\",\"00-0036322:2026:partial\",\"00-0036331:2026:partial\",\"00-0036332:2026:partial\",\"00-0036345:2026:partial\",\"00-0036355:2026:partial\",\"00-0036358:2026:partial\",\"00-0036387:2026:partial\",\"00-0036389:2026:partial\",\"00-0036407:2026:partial\",\"00-0036410:2026:partial\",\"00-0036415:2026:partial\",\"00-0036422:2026:partial\",\"00-0036425:2026:partial\",\"00-0036429:2026:partial\",\"00-0036442:2026:partial\",\"00-0036463:2026:partial\",\"00-0036497:2026:partial\",\"00-0036510:2026:partial\",\"00-0036550:2026:partial\",\"00-0036554:2026:partial\",\"00-0036555:2026:partial\",\"00-0036556:2026:partial\",\"00-0036567:2026:partial\",\"00-0036590:2026:partial\",\"00-0036613:2026:partial\",\"00-0036620:2026:partial\",\"00-0036626:2026:partial\",\"00-0036628:2026:partial\",\"00-0036630:2026:partial\",\"00-0036637:2026:partial\",\"00-0036646:2026:partial\",\"00-0036679:2026:partial\",\"00-0036741:2026:partial\",\"00-0036754:2026:partial\",\"00-0036755:2026:partial\",\"00-0036825:2026:partial\",\"00-0036841:2026:partial\",\"00-0036842:2026:partial\",\"00-0036849:2026:partial\",\"00-0036862:2026:partial\",\"00-0036875:2026:partial\",\"00-0036876:2026:partial\",\"00-0036887:2026:partial\",\"00-0036894:2026:partial\",\"00-0036898:2026:partial\",\"00-0036900:2026:partial\",\"00-0036906:2026:partial\",\"00-0036912:2026:partial\",\"00-0036919:2026:partial\",\"00-0036924:2026:partial\",\"00-0036928:2026:partial\",\"00-0036945:2026:partial\",\"00-0036959:2026:partial\",\"00-0036963:2026:partial\",\"00-0036970:2026:partial\",\"00-0036971:2026:partial\",\"00-0036972:2026:partial\",\"00-0036973:2026:partial\",\"00-0036980:2026:partial\",\"00-0036984:2026:partial\",\"00-0036988:2026:partial\",\"00-0036997:2026:partial\",\"00-0037004:2026:partial\",\"00-0037005:2026:partial\",\"00-0037012:2026:partial\",\"00-0037013:2026:partial\",\"00-0037077:2026:partial\",\"00-0037078:2026:partial\",\"00-0037085:2026:partial\",\"00-0037086:2026:partial\",\"00-0037091:2026:partial\",\"00-0037093:2026:partial\",\"00-0037098:2026:partial\",\"00-0037112:2026:partial\",\"00-0037120:2026:partial\",\"00-0037132:2026:partial\",\"00-0037156:2026:partial\",\"00-0037157:2026:partial\",\"00-0037228:2026:partial\",\"00-0037231:2026:partial\",\"00-0037238:2026:partial\",\"00-0037239:2026:partial\",\"00-0037240:2026:partial\",\"00-0037247:2026:partial\",\"00-0037248:2026:partial\",\"00-0037252:2026:partial\",\"00-0037256:2026:partial\",\"00-0037261:2026:partial\",\"00-0037263:2026:partial\",\"00-0037267:2026:partial\",\"00-0037276:2026:partial\",\"00-0037277:2026:partial\",\"00-0037282:2026:partial\",\"00-0037291:2026:partial\",\"00-0037292:2026:partial\",\"00-0037306:2026:partial\",\"00-0037311:2026:partial\",\"00-0037317:2026:partial\",\"00-0037327:2026:partial\",\"00-0037329:2026:partial\",\"00-0037340:2026:partial\",\"00-0037348:2026:partial\",\"00-0037382:2026:partial\",\"00-0037410:2026:partial\",\"00-0037475:2026:partial\",\"00-0037487:2026:partial\",\"00-0037509:2026:partial\",\"00-0037524:2026:partial\",\"00-0037525:2026:partial\",\"00-0037539:2026:partial\",\"00-0037545:2026:partial\",\"00-0037557:2026:partial\",\"00-0037563:2026:partial\",\"00-0037594:2026:partial\",\"00-0037614:2026:partial\",\"00-0037617:2026:partial\",\"00-0037664:2026:partial\",\"00-0037666:2026:partial\",\"00-0037740:2026:partial\",\"00-0037741:2026:partial\",\"00-0037742:2026:partial\",\"00-0037744:2026:partial\",\"00-0037745:2026:partial\",\"00-0037746:2026:partial\",\"00-0037755:2026:partial\",\"00-0037801:2026:partial\",\"00-0037805:2026:partial\",\"00-0037809:2026:partial\",\"00-0037816:2026:partial\",\"00-0037834:2026:partial\",\"00-0037837:2026:partial\",\"00-0037838:2026:partial\",\"00-0037840:2026:partial\",\"00-0038040:2026:partial\",\"00-0038041:2026:partial\",\"00-0038046:2026:partial\",\"00-0038090:2026:partial\",\"00-0038092:2026:partial\",\"00-0038098:2026:partial\",\"00-0038102:2026:partial\",\"00-0038104:2026:partial\",\"00-0038115:2026:partial\",\"00-0038117:2026:partial\",\"00-0038120:2026:partial\",\"00-0038124:2026:partial\",\"00-0038128:2026:partial\",\"00-0038129:2026:partial\",\"00-0038134:2026:partial\",\"00-0038359:2026:partial\",\"00-0038389:2026:partial\",\"00-0038391:2026:partial\",\"00-0038393:2026:partial\",\"00-0038394:2026:partial\",\"00-0038397:2026:partial\",\"00-0038400:2026:partial\",\"00-0038409:2026:partial\",\"00-0038416:2026:partial\",\"00-0038440:2026:partial\",\"00-0038454:2026:partial\",\"00-0038458:2026:partial\",\"00-0038465:2026:partial\",\"00-0038476:2026:partial\",\"00-0038488:2026:partial\",\"00-0038489:2026:partial\",\"00-0038492:2026:partial\",\"00-0038496:2026:partial\",\"00-0038498:2026:partial\",\"00-0038519:2026:partial\",\"00-0038542:2026:partial\",\"00-0038543:2026:partial\",\"00-0038544:2026:partial\",\"00-0038547:2026:partial\",\"00-0038550:2026:partial\",\"00-0038551:2026:partial\",\"00-0038555:2026:partial\",\"00-0038558:2026:partial\",\"00-0038559:2026:partial\",\"00-0038563:2026:partial\",\"00-0038573:2026:partial\",\"00-0038579:2026:partial\",\"00-0038589:2026:partial\",\"00-0038597:2026:partial\",\"00-0038606:2026:partial\",\"00-0038608:2026:partial\",\"00-0038611:2026:partial\",\"00-0038614:2026:partial\",\"00-0038618:2026:partial\",\"00-0038619:2026:partial\",\"00-0038621:2026:partial\",\"00-0038640:2026:partial\",\"00-0038643:2026:partial\",\"00-0038647:2026:partial\",\"00-0038658:2026:partial\",\"00-0038679:2026:partial\",\"00-0038685:2026:partial\",\"00-0038705:2026:partial\",\"00-0038710:2026:partial\",\"00-0038720:2026:partial\",\"00-0038728:2026:partial\",\"00-0038738:2026:partial\",\"00-0038752:2026:partial\",\"00-0038783:2026:partial\",\"00-0038794:2026:partial\",\"00-0038797:2026:partial\",\"00-0038809:2026:partial\",\"00-0038824:2026:partial\",\"00-0038839:2026:partial\",\"00-0038840:2026:partial\",\"00-0038891:2026:partial\",\"00-0038896:2026:partial\",\"00-0038930:2026:partial\",\"00-0038933:2026:partial\",\"00-0038935:2026:partial\",\"00-0038938:2026:partial\",\"00-0038941:2026:partial\",\"00-0038951:2026:partial\",\"00-0038953:2026:partial\",\"00-0038976:2026:partial\",\"00-0038977:2026:partial\",\"00-0038994:2026:partial\",\"00-0038996:2026:partial\",\"00-0038997:2026:partial\",\"00-0038998:2026:partial\",\"00-0039021:2026:partial\",\"00-0039032:2026:partial\",\"00-0039040:2026:partial\",\"00-0039041:2026:partial\",\"00-0039050:2026:partial\",\"00-0039062:2026:partial\",\"00-0039064:2026:partial\",\"00-0039065:2026:partial\",\"00-0039066:2026:partial\",\"00-0039067:2026:partial\",\"00-0039074:2026:partial\",\"00-0039075:2026:partial\",\"00-0039107:2026:partial\",\"00-0039139:2026:partial\",\"00-0039144:2026:partial\",\"00-0039146:2026:partial\",\"00-0039150:2026:partial\",\"00-0039152:2026:partial\",\"00-0039163:2026:partial\",\"00-0039164:2026:partial\",\"00-0039165:2026:partial\",\"00-0039236:2026:partial\",\"00-0039266:2026:partial\",\"00-0039299:2026:partial\",\"00-0039305:2026:partial\",\"00-0039337:2026:partial\",\"00-0039338:2026:partial\",\"00-0039342:2026:partial\",\"00-0039344:2026:partial\",\"00-0039355:2026:partial\",\"00-0039356:2026:partial\",\"00-0039359:2026:partial\",\"00-0039361:2026:partial\",\"00-0039363:2026:partial\",\"00-0039364:2026:partial\",\"00-0039365:2026:partial\",\"00-0039373:2026:partial\",\"00-0039376:2026:partial\",\"00-0039379:2026:partial\",\"00-0039384:2026:partial\",\"00-0039386:2026:partial\",\"00-0039391:2026:partial\",\"00-0039394:2026:partial\",\"00-0039398:2026:partial\",\"00-0039405:2026:partial\",\"00-0039407:2026:partial\",\"00-0039410:2026:partial\",\"00-0039424:2026:partial\",\"00-0039451:2026:partial\",\"00-0039458:2026:partial\",\"00-0039471:2026:partial\",\"00-0039489:2026:partial\",\"00-0039491:2026:partial\",\"00-0039518:2026:partial\",\"00-0039530:2026:partial\",\"00-0039577:2026:partial\",\"00-0039589:2026:partial\",\"00-0039603:2026:partial\",\"00-0039623:2026:partial\",\"00-0039631:2026:partial\",\"00-0039648:2026:partial\",\"00-0039650:2026:partial\",\"00-0039686:2026:partial\",\"00-0039703:2026:partial\",\"00-0039710:2026:partial\",\"00-0039732:2026:partial\",\"00-0039737:2026:partial\",\"00-0039738:2026:partial\",\"00-0039739:2026:partial\",\"00-0039746:2026:partial\",\"00-0039751:2026:partial\",\"00-0039754:2026:partial\",\"00-0039757:2026:partial\",\"00-0039792:2026:partial\",\"00-0039793:2026:partial\",\"00-0039794:2026:partial\",\"00-0039796:2026:partial\",\"00-0039798:2026:partial\",\"00-0039811:2026:partial\",\"00-0039814:2026:partial\",\"00-0039816:2026:partial\",\"00-0039824:2026:partial\",\"00-0039847:2026:partial\",\"00-0039849:2026:partial\",\"00-0039851:2026:partial\",\"00-0039855:2026:partial\",\"00-0039868:2026:partial\",\"00-0039874:2026:partial\",\"00-0039875:2026:partial\",\"00-0039880:2026:partial\",\"00-0039890:2026:partial\",\"00-0039893:2026:partial\",\"00-0039894:2026:partial\",\"00-0039901:2026:partial\",\"00-0039910:2026:partial\",\"00-0039912:2026:partial\",\"00-0039915:2026:partial\",\"00-0039916:2026:partial\",\"00-0039917:2026:partial\",\"00-0039918:2026:partial\",\"00-0039919:2026:partial\",\"00-0039920:2026:partial\",\"00-0039921:2026:partial\",\"00-0039923:2026:partial\",\"00-0040009:2026:partial\",\"00-0040014:2026:partial\",\"00-0040021:2026:partial\",\"00-0040024:2026:partial\",\"00-0040039:2026:partial\",\"00-0040058:2026:partial\",\"00-0040067:2026:partial\",\"00-0040075:2026:partial\",\"00-0040078:2026:partial\",\"00-0040081:2026:partial\",\"00-0040122:2026:partial\",\"00-0040124:2026:partial\",\"00-0040126:2026:partial\",\"00-0040128:2026:partial\",\"00-0040129:2026:partial\",\"00-0040130:2026:partial\",\"00-0040131:2026:partial\",\"00-0040134:2026:partial\",\"00-0040138:2026:partial\",\"00-0040142:2026:partial\",\"00-0040154:2026:partial\",\"00-0040162:2026:partial\",\"00-0040164:2026:partial\",\"00-0040170:2026:partial\",\"00-0040172:2026:partial\",\"00-0040177:2026:partial\",\"00-0040179:2026:partial\",\"00-0040184:2026:partial\",\"00-0040187:2026:partial\",\"00-0040189:2026:partial\",\"00-0040194:2026:partial\",\"00-0040198:2026:partial\",\"00-0040202:2026:partial\",\"00-0040205:2026:partial\",\"00-0040206:2026:partial\",\"00-0040208:2026:partial\",\"00-0040215:2026:partial\",\"00-0040218:2026:partial\",\"00-0040225:2026:partial\",\"00-0040234:2026:partial\",\"00-0040236:2026:partial\",\"00-0040237:2026:partial\",\"00-0040238:2026:partial\",\"00-0040242:2026:partial\",\"00-0040244:2026:partial\",\"00-0040259:2026:partial\",\"00-0040265:2026:partial\",\"00-0040277:2026:partial\",\"00-0040298:2026:partial\",\"00-0040311:2026:partial\",\"00-0040363:2026:partial\",\"00-0040390:2026:partial\",\"00-0040394:2026:partial\",\"00-0040398:2026:partial\",\"00-0040406:2026:partial\",\"00-0040429:2026:partial\",\"00-0040432:2026:partial\",\"00-0040464:2026:partial\",\"00-0040466:2026:partial\",\"00-0040488:2026:partial\",\"00-0040494:2026:partial\",\"00-0040506:2026:partial\",\"00-0040509:2026:partial\",\"00-0040522:2026:partial\",\"00-0040534:2026:partial\",\"00-0040547:2026:partial\",\"00-0040556:2026:partial\",\"00-0040563:2026:partial\",\"00-0040568:2026:partial\",\"00-0040581:2026:partial\",\"00-0040582:2026:partial\",\"00-0040583:2026:partial\",\"00-0040584:2026:partial\",\"00-0040586:2026:partial\",\"00-0040590:2026:partial\",\"00-0040598:2026:partial\",\"00-0040618:2026:partial\",\"00-0040628:2026:partial\",\"00-0040644:2026:partial\",\"00-0040646:2026:partial\",\"00-0040648:2026:partial\",\"00-0040663:2026:partial\",\"00-0040666:2026:partial\",\"00-0040667:2026:partial\",\"00-0040668:2026:partial\",\"00-0040669:2026:partial\",\"00-0040673:2026:partial\",\"00-0040676:2026:partial\",\"00-0040691:2026:partial\",\"00-0040704:2026:partial\",\"00-0040705:2026:partial\",\"00-0040715:2026:partial\",\"00-0040719:2026:partial\",\"00-0040727:2026:partial\",\"00-0040729:2026:partial\",\"00-0040730:2026:partial\",\"00-0040734:2026:partial\",\"00-0040735:2026:partial\",\"00-0040736:2026:partial\",\"00-0040737:2026:partial\",\"00-0040739:2026:partial\",\"00-0040743:2026:partial\",\"00-0040782:2026:partial\",\"00-0040784:2026:partial\",\"00-0040785:2026:partial\",\"00-0040867:2026:partial\",\"00-0040870:2026:partial\",\"00-0040876:2026:partial\",\"00-0040878:2026:partial\",\"00-0040879:2026:partial\",\"00-0040886:2026:partial\",\"00-0040887:2026:partial\",\"00-0040890:2026:partial\",\"00-0040894:2026:partial\",\"00-0040934:2026:partial\",\"00-0040948:2026:partial\",\"00-0040959:2026:partial\",\"00-0040981:2026:partial\",\"00-0041013:2026:partial\",\"00-0041027:2026:partial\",\"00-0041029:2026:partial\",\"00-0041032:2026:partial\",\"00-0041037:2026:partial\",\"00-0041040:2026:partial\",\"00-0041041:2026:partial\",\"00-0041042:2026:partial\",\"00-0041044:2026:partial\",\"00-0041048:2026:partial\",\"00-0041051:2026:partial\",\"00-0041052:2026:partial\",\"00-0041056:2026:partial\",\"00-0041067:2026:partial\",\"00-0041069:2026:partial\",\"00-0041070:2026:partial\",\"00-0041081:2026:partial\",\"00-0041084:2026:partial\",\"00-0041094:2026:partial\",\"00-0041096:2026:partial\",\"00-0041099:2026:partial\",\"00-0041100:2026:partial\",\"00-0041104:2026:partial\",\"00-0041116:2026:partial\",\"00-0041117:2026:partial\",\"00-0041125:2026:partial\",\"00-0041132:2026:partial\",\"00-0041176:2026:partial\",\"00-0041178:2026:partial\",\"00-0041194:2026:partial\",\"00-0041251:2026:partial\",\"00-0041326:2026:partial\",\"00-0041368:2026:partial\",\"00-0041376:2026:partial\",\"00-0041395:2026:partial\",\"00-0041399:2026:partial\",\"00-0041436:2026:partial\",\"00-0041438:2026:partial\",\"00-0041443:2026:partial\",\"00-0041467:2026:partial\",\"00-0041472:2026:partial\",\"00-0041483:2026:partial\",\"00-0041489:2026:partial\",\"00-0041496:2026:partial\",\"00-0041503:2026:partial\",\"00-0041511:2026:partial\",\"00-0041512:2026:partial\",\"00-0041523:2026:partial\",\"00-0041524:2026:partial\",\"00-0041525:2026:partial\",\"00-0041529:2026:partial\",\"00-0041547:2026:partial\",\"00-0041550:2026:partial\",\"00-0041558:2026:partial\",\"00-0041561:2026:partial\",\"00-0041562:2026:partial\",\"00-0041579:2026:partial\",\"rookie2027:Ahmad Hardy\",\"rookie2027:Amare Thomas\",\"rookie2027:Anthony Evans III\",\"rookie2027:Antwan Raymond\",\"rookie2027:Arch Manning\",\"rookie2027:Austin Simmons\",\"rookie2027:Benjamin Brahmer\",\"rookie2027:Brendan Sorsby\",\"rookie2027:Bryant Wesco Jr.\",\"rookie2027:CJ Bailey\",\"rookie2027:CJ Carr\",\"rookie2027:Cam Coleman\",\"rookie2027:Cam Cook\",\"rookie2027:Cam Edwards\",\"rookie2027:Charlie Becker\",\"rookie2027:Chase Sowell\",\"rookie2027:Chris Dawn Jr.\",\"rookie2027:Chris Marshall\",\"rookie2027:Cooper Barkate\",\"rookie2027:DJ Lagway\",\"rookie2027:DJ Vonnahme\",\"rookie2027:Dante Moore\",\"rookie2027:Darian Mensah\",\"rookie2027:Darius Taylor\",\"rookie2027:DeAndre Moore Jr.\",\"rookie2027:DeSean Bishop\",\"rookie2027:Demond Williams Jr.\",\"rookie2027:Deuce Alexander\",\"rookie2027:Drake Lindsey\",\"rookie2027:Drew Mestemaker\",\"rookie2027:Duce Robinson\",\"rookie2027:Dylan Riley\",\"rookie2027:Griffin Wilde\",\"rookie2027:Gunner Stockton\",\"rookie2027:Hollywood Smothers\",\"rookie2027:Isaac Brown\",\"rookie2027:Isaiah Sategna III\",\"rookie2027:Jackson Harris\",\"rookie2027:Jadan Baugh\",\"rookie2027:Jai'Den Thomas\",\"rookie2027:Jalen Buckley\",\"rookie2027:Jamal Roberts\",\"rookie2027:Jamari Johnson\",\"rookie2027:Jayden Maiava\",\"rookie2027:Jeremiah Smith\",\"rookie2027:Jordan Faison\",\"rookie2027:Josh Hoover\",\"rookie2027:Julian Sayin\",\"rookie2027:Junior Sherrill\",\"rookie2027:Justice Haynes\",\"rookie2027:KJ Duff\",\"rookie2027:Kewan Lacy\",\"rookie2027:Keyjuan Brown\",\"rookie2027:King Miller\",\"rookie2027:LJ Martin\",\"rookie2027:LaNorris Sellers\",\"rookie2027:Luke Reynolds\",\"rookie2027:Mario Craver\",\"rookie2027:Mark Fletcher Jr.\",\"rookie2027:Mike Matthews\",\"rookie2027:Nate Frazier\",\"rookie2027:Nick Marsh\",\"rookie2027:Omarion Miller\",\"rookie2027:Peter Clarke\",\"rookie2027:Que'Sean Brown\",\"rookie2027:Quintrevion Wisner\",\"rookie2027:Raleek Brown\",\"rookie2027:Reed Harris\",\"rookie2027:Rocky Beers\",\"rookie2027:Ryan Coleman-Williams\",\"rookie2027:Ryan Wingo\",\"rookie2027:Sam Leavitt\",\"rookie2027:T.J. Moore\",\"rookie2027:Terrance Carter Jr.\",\"rookie2027:Tre Richardson\",\"rookie2027:Trey’Dez Green\",\"rookie2027:Trinidad Chambliss\",\"rookie2027:Wayne Knight\",\"rookie2027:Wayshawn Parker\",\"rookie2027:Wyatt Young\"],\"scenarios\":[[\"rookie2027:Ahmad Hardy\",\"33–64\"],[\"rookie2027:Amare Thomas\",\"101+\"],[\"rookie2027:Anthony Evans III\",\"101+\"],[\"rookie2027:Antwan Raymond\",\"101+\"],[\"rookie2027:Arch Manning\",\"1–32\"],[\"rookie2027:Austin Simmons\",\"33–64\"],[\"rookie2027:Benjamin Brahmer\",\"101+\"],[\"rookie2027:Brendan Sorsby\",\"101+\"],[\"rookie2027:Bryant Wesco Jr.\",\"101+\"],[\"rookie2027:Cam Coleman\",\"1–32\"],[\"rookie2027:Cam Cook\",\"101+\"],[\"rookie2027:Cam Edwards\",\"101+\"],[\"rookie2027:Charlie Becker\",\"1–32\"],[\"rookie2027:Chase Sowell\",\"101+\"],[\"rookie2027:Chris Dawn Jr.\",\"101+\"],[\"rookie2027:Chris Marshall\",\"101+\"],[\"rookie2027:CJ Bailey\",\"101+\"],[\"rookie2027:CJ Carr\",\"1–32\"],[\"rookie2027:Cooper Barkate\",\"101+\"],[\"rookie2027:Dante Moore\",\"1–32\"],[\"rookie2027:Darian Mensah\",\"33–64\"],[\"rookie2027:Darius Taylor\",\"101+\"],[\"rookie2027:DeAndre Moore Jr.\",\"101+\"],[\"rookie2027:Demond Williams Jr.\",\"101+\"],[\"rookie2027:DeSean Bishop\",\"101+\"],[\"rookie2027:Deuce Alexander\",\"65–100\"],[\"rookie2027:DJ Lagway\",\"101+\"],[\"rookie2027:DJ Vonnahme\",\"101+\"],[\"rookie2027:Drake Lindsey\",\"65–100\"],[\"rookie2027:Drew Mestemaker\",\"1–32\"],[\"rookie2027:Duce Robinson\",\"101+\"],[\"rookie2027:Dylan Riley\",\"101+\"],[\"rookie2027:Griffin Wilde\",\"101+\"],[\"rookie2027:Gunner Stockton\",\"101+\"],[\"rookie2027:Hollywood Smothers\",\"101+\"],[\"rookie2027:Isaac Brown\",\"101+\"],[\"rookie2027:Isaiah Sategna III\",\"101+\"],[\"rookie2027:Jackson Harris\",\"33–64\"],[\"rookie2027:Jadan Baugh\",\"1–32\"],[\"rookie2027:Jai'Den Thomas\",\"101+\"],[\"rookie2027:Jalen Buckley\",\"101+\"],[\"rookie2027:Jamal Roberts\",\"101+\"],[\"rookie2027:Jamari Johnson\",\"1–32\"],[\"rookie2027:Jayden Maiava\",\"101+\"],[\"rookie2027:Jeremiah Smith\",\"1–32\"],[\"rookie2027:Jordan Faison\",\"101+\"],[\"rookie2027:Josh Hoover\",\"101+\"],[\"rookie2027:Julian Sayin\",\"65–100\"],[\"rookie2027:Junior Sherrill\",\"101+\"],[\"rookie2027:Justice Haynes\",\"101+\"],[\"rookie2027:Kewan Lacy\",\"33–64\"],[\"rookie2027:Keyjuan Brown\",\"101+\"],[\"rookie2027:King Miller\",\"101+\"],[\"rookie2027:KJ Duff\",\"33–64\"],[\"rookie2027:LaNorris Sellers\",\"33–64\"],[\"rookie2027:LJ Martin\",\"101+\"],[\"rookie2027:Luke Reynolds\",\"33–64\"],[\"rookie2027:Mario Craver\",\"65–100\"],[\"rookie2027:Mark Fletcher Jr.\",\"101+\"],[\"rookie2027:Mike Matthews\",\"101+\"],[\"rookie2027:Nate Frazier\",\"101+\"],[\"rookie2027:Nick Marsh\",\"1–32\"],[\"rookie2027:Omarion Miller\",\"101+\"],[\"rookie2027:Peter Clarke\",\"101+\"],[\"rookie2027:Que'Sean Brown\",\"101+\"],[\"rookie2027:Quintrevion Wisner\",\"101+\"],[\"rookie2027:Raleek Brown\",\"101+\"],[\"rookie2027:Reed Harris\",\"33–64\"],[\"rookie2027:Rocky Beers\",\"101+\"],[\"rookie2027:Ryan Coleman-Williams\",\"33–64\"],[\"rookie2027:Ryan Wingo\",\"65–100\"],[\"rookie2027:Sam Leavitt\",\"101+\"],[\"rookie2027:T.J. Moore\",\"101+\"],[\"rookie2027:Terrance Carter Jr.\",\"65–100\"],[\"rookie2027:Tre Richardson\",\"101+\"],[\"rookie2027:Trey’Dez Green\",\"1–32\"],[\"rookie2027:Trinidad Chambliss\",\"1–32\"],[\"rookie2027:Wayne Knight\",\"101+\"],[\"rookie2027:Wayshawn Parker\",\"101+\"],[\"rookie2027:Wyatt Young\",\"65–100\"]],\"overrides\":[]}"
     }
   },
   "beforeAfter": {
@@ -1319,62 +1319,62 @@
         "name": "Josh Allen",
         "points": 252.28027563786833,
         "games": 13.289505591054546,
-        "projectedDdf": 18.82386335447859,
-        "projectedDraftValue": 19.2080238311006,
-        "modelCaseLow": 12.879049249276177,
-        "modelCaseHigh": 34.44010978913859,
+        "projectedDdf": 20.143421275328077,
+        "projectedDraftValue": 20.554511505436814,
+        "modelCaseLow": 13.940008300705848,
+        "modelCaseHigh": 38.76783626860939,
         "modelCases": [
           {
             "model": "retained",
             "label": "Earlier skill forecast",
-            "value": 14.615286598494475,
-            "draftValue": 14.91355775356579
+            "value": 15.152243380276804,
+            "draftValue": 15.461472837017148
           },
           {
             "model": "paired_repair",
             "label": "Paired mean repair",
-            "value": 12.621468264290653,
-            "draftValue": 12.879049249276177
+            "value": 13.661208134691732,
+            "draftValue": 13.940008300705848
           },
           {
             "model": "season_workload",
             "label": "Season workload mean",
-            "value": 27.59105248722749,
-            "draftValue": 28.154135191048457
+            "value": 32.02755467950938,
+            "draftValue": 32.68117824439732
           },
           {
             "model": "persistence",
             "label": "Hold recorded production and participation",
-            "value": 33.75130759335582,
-            "draftValue": 34.44010978913859
+            "value": 37.9924795432372,
+            "draftValue": 38.76783626860939
           },
           {
             "model": "previous",
             "label": "Previous active forecast",
-            "value": 14.873338624486362,
-            "draftValue": 15.176876147435063
+            "value": 15.807892340227639,
+            "draftValue": 16.130502387987388
           },
           {
             "model": "levelRidge",
             "label": "Season-total level model",
-            "value": 17.824300503405155,
-            "draftValue": 18.188061738168525
+            "value": 19.556286428184023,
+            "draftValue": 19.955394314473494
           },
           {
             "model": "anchorRidge",
             "label": "Own-history residual model",
-            "value": 31.715604716980334,
-            "draftValue": 32.36286195610238
+            "value": 34.84390633653383,
+            "draftValue": 35.555006465850845
           }
         ],
-        "outcomeMeanDraftValue": 13.078525960744003,
-        "outcomeMedian": 7.182560920043297,
+        "outcomeMeanDraftValue": 13.050443784138052,
+        "outcomeMedian": 6.342855662450796,
         "outcomeP10": 0,
-        "outcomeP90": 37.046257639702226,
-        "observedDrawsAbove100": 0.00390625,
+        "outcomeP90": 38.263271414795106,
+        "observedDrawsAbove100": 0.0048828125,
         "pointsAt2026Pace": 399.806,
         "sameVeteranPool2026PaceValue": 31.971571226930553,
-        "sameVeteranPool2027ProjectedValue": 18.077038936229886,
+        "sameVeteranPool2027ProjectedValue": 18.077038936229624,
         "frozen2026CompositeDdf": 32.94255184745174,
         "frozen2026CompositeDraftValue": 33.614848823930345,
         "skills": {
@@ -1409,62 +1409,62 @@
         "name": "Jaxon Smith-Njigba",
         "points": 293.5839156067684,
         "games": 15.02331498358793,
-        "projectedDdf": 77.53578137797,
-        "projectedDraftValue": 79.1181442632347,
-        "modelCaseLow": 75.94727349434808,
-        "modelCaseHigh": 85.62573625609497,
+        "projectedDdf": 83.62356775334322,
+        "projectedDraftValue": 85.33017117688085,
+        "modelCaseLow": 84.27211992174396,
+        "modelCaseHigh": 93.78280815914856,
         "modelCases": [
           {
             "model": "retained",
             "label": "Earlier skill forecast",
-            "value": 77.02095983204765,
-            "draftValue": 78.59281615515066
+            "value": 82.58667752330908,
+            "draftValue": 84.27211992174396
           },
           {
             "model": "paired_repair",
             "label": "Paired mean repair",
-            "value": 83.91322153097308,
-            "draftValue": 85.62573625609497
+            "value": 91.90715199596559,
+            "draftValue": 93.78280815914856
           },
           {
             "model": "season_workload",
             "label": "Season workload mean",
-            "value": 76.2837817903753,
-            "draftValue": 77.84059366364826
+            "value": 86.07924546131649,
+            "draftValue": 87.8359647564454
           },
           {
             "model": "persistence",
             "label": "Hold recorded production and participation",
-            "value": 74.42832802446111,
-            "draftValue": 75.94727349434808
+            "value": 82.71562202065638,
+            "draftValue": 84.40369593944529
           },
           {
             "model": "previous",
             "label": "Previous active forecast",
-            "value": 77.87438258911986,
-            "draftValue": 79.46365570318353
+            "value": 83.98130877036294,
+            "draftValue": 85.69521303098259
           },
           {
             "model": "levelRidge",
             "label": "Season-total level model",
-            "value": 78.36709731722651,
-            "draftValue": 79.9664258339046
+            "value": 84.34564895676068,
+            "draftValue": 86.06698873138845
           },
           {
             "model": "anchorRidge",
             "label": "Own-history residual model",
-            "value": 77.115163257941,
-            "draftValue": 78.68894209993981
+            "value": 83.0012154314269,
+            "draftValue": 84.6951177871703
           }
         ],
-        "outcomeMeanDraftValue": 49.67268331978069,
-        "outcomeMedian": 50.45860436738202,
-        "outcomeP10": 22.72279454867749,
-        "outcomeP90": 74.66840642100568,
-        "observedDrawsAbove100": 0,
+        "outcomeMeanDraftValue": 50.72191586458449,
+        "outcomeMedian": 51.61234722498654,
+        "outcomeP10": 21.173473132113724,
+        "outcomeP90": 78.12378080526064,
+        "observedDrawsAbove100": 0.0078125,
         "pointsAt2026Pace": 447.372,
         "sameVeteranPool2026PaceValue": 73.33907144385162,
-        "sameVeteranPool2027ProjectedValue": 77.64818191346673,
+        "sameVeteranPool2027ProjectedValue": 77.64818191346782,
         "frozen2026CompositeDdf": 69.59356324219321,
         "frozen2026CompositeDraftValue": 71.0138400430543,
         "skills": {
@@ -1499,62 +1499,62 @@
         "name": "Puka Nacua",
         "points": 255.55541538667347,
         "games": 13.998758895826896,
-        "projectedDdf": 63.94543694104158,
-        "projectedDraftValue": 65.2504458582057,
-        "modelCaseLow": 48.640544805451476,
-        "modelCaseHigh": 75.39620936865497,
+        "projectedDdf": 68.5320949556212,
+        "projectedDraftValue": 69.93070913838899,
+        "modelCaseLow": 53.873360446686604,
+        "modelCaseHigh": 84.95475361902048,
         "modelCases": [
           {
             "model": "retained",
             "label": "Earlier skill forecast",
-            "value": 61.502842000185474,
-            "draftValue": 62.75800204100558
+            "value": 65.41378623584716,
+            "draftValue": 66.74876146515015
           },
           {
             "model": "paired_repair",
             "label": "Paired mean repair",
-            "value": 72.87014078543572,
-            "draftValue": 74.35728651575073
+            "value": 79.49249053528601,
+            "draftValue": 81.11478626049593
           },
           {
             "model": "season_workload",
             "label": "Season workload mean",
-            "value": 73.88828518128186,
-            "draftValue": 75.39620936865497
+            "value": 83.25565854664008,
+            "draftValue": 84.95475361902048
           },
           {
             "model": "persistence",
             "label": "Hold recorded production and participation",
-            "value": 47.667733909342445,
-            "draftValue": 48.640544805451476
+            "value": 52.79589323775287,
+            "draftValue": 53.873360446686604
           },
           {
             "model": "previous",
             "label": "Previous active forecast",
-            "value": 64.22486763320943,
-            "draftValue": 65.53557921756064
+            "value": 68.82593940616394,
+            "draftValue": 70.230550414453
           },
           {
             "model": "levelRidge",
             "label": "Season-total level model",
-            "value": 64.63074548863922,
-            "draftValue": 65.94974029452982
+            "value": 69.12214413626891,
+            "draftValue": 70.53280013904991
           },
           {
             "model": "anchorRidge",
             "label": "Own-history residual model",
-            "value": 63.59825354763873,
-            "draftValue": 64.89617708942728
+            "value": 68.02056213607692,
+            "draftValue": 69.40873687354788
           }
         ],
-        "outcomeMeanDraftValue": 40.585413810598055,
-        "outcomeMedian": 41.97344919212313,
-        "outcomeP10": 10.628929729352537,
-        "outcomeP90": 64.49966319112616,
+        "outcomeMeanDraftValue": 40.828614369116245,
+        "outcomeMedian": 41.9086122434215,
+        "outcomeP10": 8.860121442236984,
+        "outcomeP90": 66.52458240005566,
         "observedDrawsAbove100": 0,
         "pointsAt2026Pace": 295.12,
         "sameVeteranPool2026PaceValue": 47.140904487178716,
-        "sameVeteranPool2027ProjectedValue": 64.49020696658812,
+        "sameVeteranPool2027ProjectedValue": 64.4902069665893,
         "frozen2026CompositeDdf": 0,
         "frozen2026CompositeDraftValue": 0,
         "skills": {
@@ -1589,62 +1589,62 @@
         "name": "Bijan Robinson",
         "points": 235.9546883135444,
         "games": 14.043413487318649,
-        "projectedDdf": 54.2559413340077,
-        "projectedDraftValue": 55.363205442865,
-        "modelCaseLow": 49.71125255961597,
-        "modelCaseHigh": 57.55684408553939,
+        "projectedDdf": 54.5907328887499,
+        "projectedDraftValue": 55.70482947831622,
+        "modelCaseLow": 48.87879847252033,
+        "modelCaseHigh": 58.43310986859441,
         "modelCases": [
           {
             "model": "retained",
             "label": "Earlier skill forecast",
-            "value": 55.824555320921,
-            "draftValue": 56.96383196012347
+            "value": 56.78585101737274,
+            "draftValue": 57.944745936094634
           },
           {
             "model": "paired_repair",
             "label": "Paired mean repair",
-            "value": 56.4057072038286,
-            "draftValue": 57.55684408553939
+            "value": 57.26444767122252,
+            "draftValue": 58.43310986859441
           },
           {
             "model": "season_workload",
             "label": "Season workload mean",
-            "value": 48.717027508423655,
-            "draftValue": 49.71125255961597
+            "value": 47.901222503069924,
+            "draftValue": 48.87879847252033
           },
           {
             "model": "persistence",
             "label": "Hold recorded production and participation",
-            "value": 51.894025918192064,
-            "draftValue": 52.95308767162455
+            "value": 51.639232393308816,
+            "draftValue": 52.69309427888655
           },
           {
             "model": "previous",
             "label": "Previous active forecast",
-            "value": 54.492110462820364,
-            "draftValue": 55.604194349816694
+            "value": 54.822020149453124,
+            "draftValue": 55.940836887197065
           },
           {
             "model": "levelRidge",
             "label": "Season-total level model",
-            "value": 54.83895929296715,
-            "draftValue": 55.958121727517494
+            "value": 55.069093003200365,
+            "draftValue": 56.192952044082006
           },
           {
             "model": "anchorRidge",
             "label": "Own-history residual model",
-            "value": 53.96286960509922,
-            "draftValue": 55.06415265826451
+            "value": 54.190520838295704,
+            "draftValue": 55.29644983499561
           }
         ],
-        "outcomeMeanDraftValue": 35.37328066388779,
-        "outcomeMedian": 32.75073426542955,
-        "outcomeP10": 7.581891768867045,
-        "outcomeP90": 64.22825698181283,
+        "outcomeMeanDraftValue": 35.48648201368181,
+        "outcomeMedian": 32.32880469182876,
+        "outcomeP10": 5.9640811713572255,
+        "outcomeP90": 67.04891493722884,
         "observedDrawsAbove100": 0.0029296875,
         "pointsAt2026Pace": 336.09,
         "sameVeteranPool2026PaceValue": 52.323523184026165,
-        "sameVeteranPool2027ProjectedValue": 54.14465471722196,
+        "sameVeteranPool2027ProjectedValue": 54.144654717219204,
         "frozen2026CompositeDdf": 64.38651226472356,
         "frozen2026CompositeDraftValue": 65.70052271910568,
         "skills": {
@@ -1679,62 +1679,62 @@
         "name": "Trey McBride",
         "points": 231.25364725237176,
         "games": 15.530080593312833,
-        "projectedDdf": 44.38324223098644,
-        "projectedDraftValue": 45.28902268468004,
-        "modelCaseLow": 32.42098941753083,
-        "modelCaseHigh": 48.61143594829474,
+        "projectedDdf": 49.23947806224072,
+        "projectedDraftValue": 50.244365369633385,
+        "modelCaseLow": 35.67470505136986,
+        "modelCaseHigh": 53.465499519754424,
         "modelCases": [
           {
             "model": "retained",
             "label": "Earlier skill forecast",
-            "value": 47.63920722932884,
-            "draftValue": 48.61143594829474
+            "value": 52.39618952935934,
+            "draftValue": 53.465499519754424
           },
           {
             "model": "paired_repair",
             "label": "Paired mean repair",
-            "value": 31.77256962918022,
-            "draftValue": 32.42098941753083
+            "value": 34.96121095034246,
+            "draftValue": 35.67470505136986
           },
           {
             "model": "season_workload",
             "label": "Season workload mean",
-            "value": 33.411327515071235,
-            "draftValue": 34.093191341909424
+            "value": 37.94046953228506,
+            "draftValue": 38.7147648288623
           },
           {
             "model": "persistence",
             "label": "Hold recorded production and participation",
-            "value": 34.782561457058016,
-            "draftValue": 35.4924096500592
+            "value": 37.82753210255914,
+            "draftValue": 38.59952255363177
           },
           {
             "model": "previous",
             "label": "Previous active forecast",
-            "value": 44.57606303361734,
-            "draftValue": 45.48577860573197
+            "value": 49.446813222887776,
+            "draftValue": 50.455931860089564
           },
           {
             "model": "levelRidge",
             "label": "Season-total level model",
-            "value": 44.86077539264868,
-            "draftValue": 45.77630142107008
+            "value": 49.67448931039273,
+            "draftValue": 50.68825439835993
           },
           {
             "model": "anchorRidge",
             "label": "Own-history residual model",
-            "value": 44.144097105920366,
-            "draftValue": 45.04499704685751
+            "value": 48.88161967131814,
+            "draftValue": 49.879203746243
           }
         ],
-        "outcomeMeanDraftValue": 26.804932948251444,
-        "outcomeMedian": 27.667423833704746,
-        "outcomeP10": 1.0922514145222297,
-        "outcomeP90": 48.07133029113479,
+        "outcomeMeanDraftValue": 27.135834688608348,
+        "outcomeMedian": 27.105212889482438,
+        "outcomeP10": 0.06419067099684235,
+        "outcomeP90": 50.36503642496184,
         "observedDrawsAbove100": 0,
         "pointsAt2026Pace": 287.91818,
         "sameVeteranPool2026PaceValue": 34.51462197085637,
-        "sameVeteranPool2027ProjectedValue": 43.853421338812645,
+        "sameVeteranPool2027ProjectedValue": 43.85342133881051,
         "frozen2026CompositeDdf": 22.78542914210429,
         "frozen2026CompositeDraftValue": 23.250437900106423,
         "skills": {
@@ -1822,8 +1822,8 @@
   },
   "hashes": {
     "dist/ddf-dollars.js": "859a37d2ba7bade6bb4311d6855d0a704fc92ed8049913c403f685c4e59e7a5e",
-    "dist/draft.html": "38c24714d239e6dad1758dde0a434b698a0b47ba2a32aadc854ac47d72f365a3",
-    "dist/players.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
+    "dist/draft.html": "55ae2712d6e7922b04088873e88a91cad09513a47f3f8e6be82b057e660d616e",
+    "dist/players.html": "928694066bd313e074983cc283f1c21db48b5780a1915d0b5db4220cd97866e7",
     "dist/projection-board.js": "777bdad30c0b27cdb0031f890c4386d0dffc537006e4d0b47d3c32917a20448d",
     "dist/model-release.js": "6072aacb4c38cccb90fe60eb0045eb3f067195e9d12b2c2c208818c8eb6d8b96",
     "dist/rookie-cards.js": "229bdbd94e97281086503c61e16852c82049563732d7809cf1d342f45ade61f2",
@@ -1872,19 +1872,19 @@
     "research_pipeline/redteam-config.json": "dbde26a24a81225ebd7af105e06afd3f01111164ca5b998c686c5f75c60ec06b",
     "research_pipeline/redteam-findings.md": "943d5aed02c18a0c1526a5eae7533f4eab76b4d360b17fe7670c36e23ae3eb2d",
     "research_pipeline/ddf-integration.md": "81d4876fc703ee3c20579e8566c8de3c37138568b155523100d23fdf123d406b",
-    "research_pipeline/build_ddf_valuation_release.cjs": "5d676c67eaddf3af139f0a6b8bcfb6b846ca124eaf35648bb397fbbb1f6b295f",
+    "research_pipeline/build_ddf_valuation_release.cjs": "b3e8c1d86e9956b43fc48583e44e0102e3eba61584b9e9f5de3e562622cbd0ca",
     "test_redteam_models.py": "df75472d9e2ad4f59878396be2458413027f506547d0a27f653a485116b6e6c4",
     "test_redteam_forecast.cjs": "9826073f38279d4409ec2d59d2190f03349834e0160c1ca346fee010ff188ed5",
     "test_ddf_simulation.cjs": "2b21cb2ebc720b116307030831854adf04748ff79c5d463a0d7a429d6872fad2",
     "research_pipeline/README.md": "752b3f21292c6c1e49633e756e8510a1140b4ec92b80e990d5f11a4b1e3935e4",
     "audit-2027/ddf-v6-joint-simulation-test.json": "dafd4c4f6adca506f0e0552076f342c126e9cba09bdab0b31d3c5fe4bfa86fa0",
-    "dist/index.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
-    "dist/lab.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
-    "dist/learn.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
-    "dist/methods.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
-    "dist/models.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
-    "dist/rates.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
-    "dist/recovery.html": "4ee82d50c434edbb5d0e6db4dae9772263d3ea2086a592d801588b4572ee43f7",
+    "dist/index.html": "928694066bd313e074983cc283f1c21db48b5780a1915d0b5db4220cd97866e7",
+    "dist/lab.html": "928694066bd313e074983cc283f1c21db48b5780a1915d0b5db4220cd97866e7",
+    "dist/learn.html": "928694066bd313e074983cc283f1c21db48b5780a1915d0b5db4220cd97866e7",
+    "dist/methods.html": "928694066bd313e074983cc283f1c21db48b5780a1915d0b5db4220cd97866e7",
+    "dist/models.html": "928694066bd313e074983cc283f1c21db48b5780a1915d0b5db4220cd97866e7",
+    "dist/rates.html": "928694066bd313e074983cc283f1c21db48b5780a1915d0b5db4220cd97866e7",
+    "dist/recovery.html": "928694066bd313e074983cc283f1c21db48b5780a1915d0b5db4220cd97866e7",
     "dist/review-response.html": "31c66452d34b0d5d62a69144ee4a65b9199b0b235624dcc5dea30850dec5adb8",
     "dist/returned-review-findings.md": "31cc6fa699a11027f861606e0a3685043d5249ccca86a3d67c5b46fce4457b0e",
     "research_pipeline/returned-review-findings.md": "31cc6fa699a11027f861606e0a3685043d5249ccca86a3d67c5b46fce4457b0e",
@@ -1923,16 +1923,17 @@
     "research_pipeline/exposure-protocol.json": "fc30c8856c5edff6352c9014eb6db7935d2cb5b4e769ab850134d05c3b991d25",
     "research_pipeline/playing-record-findings.md": "a6418880c5ad85378e5dcb8d71802065272058357ee9f43139cff33157727839",
     "test_exposure_review.py": "b4ee7ae812864857b23ab58508169e82c586669ba428819b16cf261bca57a992",
-    "dist/active-forecast-release.json": "b2843ef1028b0f85355d26e40d51ead140ed5f1729c716bdd733c148c378201c",
-    "dist/history-69f3ca6d27267c30-data.json": "34d8ae0ebd812f153a75faf22808a614a7e51e216af04da891cd117ebcd8e5e0",
-    "dist/history-69f3ca6d27267c30-forecasts.json": "41436fe67f580e9023fadf044cf60bd9e134c6effcae8019f63dc100754add43",
-    "dist/history-69f3ca6d27267c30-report.json": "b28df3a5a315a248888a94c2a43f7d192989d35f40cdddfb845a63a00524f77f",
-    "dist/history-69f3ca6d27267c30-ddf-default.json": "e90d11c21b5b25ac9f1b2bc5c18a31d483a0d7a3a3f819f726e8849d480e9ca3",
-    "dist/history-69f3ca6d27267c30-ddf-audit.json": "8a071294cd89e7c64fc4f9630bbbfed09d6656d4f7f347afe6140fc3560c0826",
+    "dist/active-forecast-release.json": "0ece01e491876c802246d14a50ca8e6c4e921606a6c37eb4e23c275c8bfc103e",
+    "dist/fullpool-0f4173d708fc3b5f-data.json": "479e4dd4c8196e41dec2ecef831308d9cafbc55e875c4db5adc88e1e2ef77163",
+    "dist/fullpool-0f4173d708fc3b5f-forecasts.json": "d72bc7463b0c077d932d4dbb0224a7cf23c9d28a683f7a53202529d7fa472dcb",
+    "dist/fullpool-0f4173d708fc3b5f-report.json": "618206bb9135f1d472be129b4690f2e99a9ba552cc1d4f615ddb755b1732b653",
+    "dist/fullpool-0f4173d708fc3b5f-ddf-default.json": "cbf3bd3e844e1eb77e29f3191a5973109d371188a9fb058209e1c983321b204e",
+    "dist/fullpool-0f4173d708fc3b5f-ddf-pricing-audit.json": "d71386077739f464d1e4095e304c472668d1ccdb33d92ffaf0694e4d74e4bd3f",
     "dist/history-69f3ca6d27267c30-samples-QB.json": "29842d252f51353dc8a6896d37ed334800179d1ad2296b3627e5ae94d9fcd0f6",
     "dist/evidence-dd873ffb10882807-samples-RB.json": "67dd093cc192c05ad020785bc901d91a00732b44a392b33cbffe3139adc6cffb",
     "dist/evidence-dd873ffb10882807-samples-WR.json": "e6144a0b7e3244a39fa819662d99e3b6c46539fdf6ebf89d694094e604a62aca",
     "dist/evidence-dd873ffb10882807-samples-TE.json": "809d1cbcabd65b5299d8975445d76352b0cb8bbb4fec01128392b3c1649058df",
+    "dist/fullpool-0f4173d708fc3b5f-samples-additions.json": "8f4eb507a10d4e8810f5abe2ecec3d50395eb5edc9f3a4e835498dbeb8ce5f83",
     "dist/skill-validation-summary.json": "1be089f7b6e70fca3aae0bb980bb2814489d88717f4b9f10e0185fd0d0b9f07a",
     "dist/skill-price-replay.json": "0dddb1d7dc19a12c72bd7301862d97c09a14501d7fbfe8337c3de64eb3562cf5",
     "research_pipeline/skill-model-findings.md": "7d9534eb628eabaafb19c79118b393bc050285fe437bc9fa8ae3cdd9e261efc8",
@@ -2115,18 +2116,17 @@
     "research_pipeline/integrate_evidence_release.py": "fd2a5537edff86b867b15b26fdff6af5434c7a81da8db849ab166d0e6829885f",
     "research_pipeline/publish_evidence_update.py": "affc6d45852c800e3fedd5bd7ea8e392689bfbf1492113dcad781f647af37aca",
     "research_pipeline/build_evidence_ddf.cjs": "2921ccb9dce6b4e0a7e1526c994ebd6df657f1d7371384b6d227bb88679edf82",
-    "dist/history-69f3ca6d27267c30-runtime.js": "1347cd1708ece09f910c901af495141ba925d849a780f123e3e000b3a528b038",
-    "dist/history-69f3ca6d27267c30-reconciliation.js": "8bab5d20400da2c0320c3be1d6aa722228028501c58cdd58f91eef5b4270570c",
+    "dist/fullpool-0f4173d708fc3b5f-runtime.js": "c40efd59b181a366857eba61f9d99a6d6d842c11ade39b286b5310a9dfc92f2f",
+    "dist/fullpool-0f4173d708fc3b5f-reconciliation.js": "644333b59327cc1659071102594056bae507886bde88a375639a44039b8aa40c",
     "research_pipeline/releases/skill-1d6e886be0fcf4cc/active-forecast-release.json": "768cb6bf9e74e7aa8d935614e578cb258183f67f4a6d16a4f8053ba66bbda5b4",
-    "research_pipeline/runs/69f3ca6d27267c30/evidence-evaluation-rows.json": "38d88a17387181f5fde0ba310d9929a00854128fcb99a065783730384b04008f",
-    "research_pipeline/runs/69f3ca6d27267c30/prospective-2027.json": "1e5958d2f2dc33f1db63cc08e260e7d1d990d5788e2603fc0cf7b1cdf1fe14af",
-    "test_evidence_release.cjs": "7f3606275537a031aadf41df179ace732c81d712289f1ff954524a302c074f91",
-    "research_pipeline/runs/69f3ca6d27267c30/build-input-audit.json": "4dec6c766d6ad84172c632173d1eb8d58bebe7a193f4bb0e5df6e62197433f09",
-    "test_evidence_release.py": "24232d40d116ed386d2b54a15ab4c5e8a6e97663e5bd9d586f55a36ff3f3f116",
-    "dist/value-explanations.html": "a0a693e4048d7c396587bde976479d05d7ce751c996bb1128ce47eb38d6a8da6",
-    "dist/value-explanations.json": "632b85b34a637129610d9e48eab06ac33030a5a3873138d7fac6bd3d0e6116e5",
+    "research_pipeline/runs/0f4173d708fc3b5f/prospective-2027.json": "ee49aa9bf1c282f275c06a02c8ee69f03f3254f774388762e26392b59286f0be",
+    "test_evidence_release.cjs": "b8353a5091aad0bd94c50e54bac3d359bcdf448304c1eaf9314c2b671e72879a",
+    "research_pipeline/runs/0f4173d708fc3b5f/build-input-audit.json": "672fa43fbe1345410b80cd510dd6ca7235889effbae4e206e3c618485c1ae4cd",
+    "test_evidence_release.py": "50b05522d50874fa62d74451ca4943ca1d9eb526f80d85cb0a0e8eb35a3f6476",
+    "dist/value-explanations.html": "1660af12500d02f0ab35e3ee4a4c385567df9d2586f4cb6b87d08d7a7d4df77b",
+    "dist/value-explanations.json": "257a03ef89851bdb7cb0ff81265791296cb46af93a0b2908f360dddd37457da6",
     "dist/history-anchor-review.json": "b400c59b47edd22af9778d9ed9cd10fb3462f8cbec301e298ed3dc8ba72bae73",
-    "dist/backfield-evidence.json": "8507e425a84688697fb54916942cc2e5e76a8cee30a071342a617a3d7b053b2d",
+    "dist/backfield-evidence.json": "bd0c659e3c7f58c81988e86747c12a6239fd24dc9357c17fda66c0f43c5b9b83",
     "dist/team-context.js": "5da7d643f4ad7ee5ffc543550c38e3656914f8b5808864d6e7411430ad0a5f92",
     "dist/backfield-view.js": "53fcfaa6ea884597aab96be36e092aecc1424c0c079465559a4ec9c7ab2527d2",
     "dist/stable-tables.js": "6d9f7a229b0584f5cbc613b1da3f199cbc966bd7ee1d5f4a7749619bd60ed82a",
@@ -2138,18 +2138,28 @@
     "research_pipeline/build_history_release.py": "f4a48989c784f9e6a117a21ec15e06c19f57d55a165b1c713c8c3449de824515",
     "research_pipeline/activate_history_release.py": "304643264ec44f438b11c7c26417ce818ac17221533959408190ef411ee32ba3",
     "research_pipeline/retain_model_cases.py": "9bcf12cca1ab6397b225d0b0b436488678ef8d85c5a9cd888d7d839f0c5aa105",
-    "dist/history-69f3ca6d27267c30-cases.js": "844363774333eed003fd4855f9b565974ce1f84642a2b538b221fc21e31a8f28",
+    "dist/fullpool-0f4173d708fc3b5f-cases.js": "870a67808659d460f2bbab4c33b406132878440cef455f83a0ba55323d99ed28",
     "research_pipeline/build_history_ddf.cjs": "93ae76b19183bfda412013a133f1d45f36b224c96876a6dd18afed051a6b24e9",
     "research_pipeline/build_backfield_evidence.py": "6b1f2989c1202ffeff63e33e2cf81692420ca3275b7382b8e0905d06a64aea73",
-    "research_pipeline/build_value_explanations.cjs": "465fc695fefb7e60b5f0b2b03306b6c5616c4e121de14f4ffd446caf2ecf8ae4",
+    "research_pipeline/build_value_explanations.cjs": "25d1bbbae2088d06e3786222b0d6a4bf112df1e78984f6cf80dd4f0d3ed4eb4b",
     "research_pipeline/publish_value_explanations.py": "2d32b505b24d7a497848d11bdedfc3ca2e4d6df2a2b3a50976efbe3f6433cbaa",
     "research_pipeline/runs/2de611b5de747df4/history-anchor-rows.json": "299e4c1c6766e580dfbb8899e15820855f5de63c89faaa56fba0c8a683035bc6",
     "research_pipeline/runs/2de611b5de747df4/history-anchor-review.json": "b400c59b47edd22af9778d9ed9cd10fb3462f8cbec301e298ed3dc8ba72bae73",
-    "test_history_release.py": "53af6557160a1940f6f8d2888d29d4ef5479c390f77e36695f1c2140e3f55293",
+    "test_history_release.py": "d698c79d387ea6b3abeb4bba266305e3c33adf5030ab88aecb52353a2c264018",
     "test_team_context.cjs": "2fbd31e036abcac37d33652f05b348df52b6eee4cf4d62bbe68a10a672a53f89",
-    "research_pipeline/releases/evidence-dd873ffb10882807/active-forecast-release.json": "45b1c8fff2f228c818312e04f7ceaaa86c63b75659e458ec7ed131f055c8122c",
+    "research_pipeline/releases/history-69f3ca6d27267c30/active-forecast-release.json": "b2843ef1028b0f85355d26e40d51ead140ed5f1729c716bdd733c148c378201c",
     "research_pipeline/historical_source.py": "dfb2a922ae6fa8629fa508019ded41302b13da6c7bd01b243f037a35dc5dd25c",
-    "dist/evidence-player-record.js": "e2e3b96b79e06b2e7a71026ac15a6dcdb0fbbdc3b649471d548094904e32014e"
+    "dist/evidence-player-record.js": "1275432c9763dafcc95e5e998edde060662e3be6e6f9faa8e6f3ffc2ecb8f78e",
+    "research_pipeline/build_pool_release.py": "0907bbf672e06d6dc267e297de7c047d645d877c162e0ff096feb5493f171ad5",
+    "research_pipeline/activate_pool_release.py": "7acc16f12ca895885c5bcf41dbd16d47257ff7af619c8510c9274ee8482050d9",
+    "research_pipeline/build_pool_ddf.cjs": "f925d1beb6818a7b6131a31308142fe468fc57b721d9de3bd09818ddb0e2324e",
+    "research_pipeline/jeg1789/integration/pool_release_checks.cjs": "654189ae1df43f57375c18bee8808754d44e22bfb2af811939f0e79fbeb4b7a3",
+    "dist/fullpool-0f4173d708fc3b5f-ddf-identity-additions.js": "22eddb3a4e0087e0367939c901ee89f449118a60debc6bad86185ff950e69efa",
+    "dist/fullpool-0f4173d708fc3b5f-ddf-identity-additions.json": "991e6184416179dcf62048f370faf368ab935a0d1f45597b51684576e53703b5",
+    "dist/fullpool-0f4173d708fc3b5f-ddf-audit.json": "8e416e517bd9082ea250e1025890ab7dfb0191aadb5fd78c23d03107e9f717e0",
+    "dist/fullpool-0f4173d708fc3b5f-backfield-evidence.json": "bd0c659e3c7f58c81988e86747c12a6239fd24dc9357c17fda66c0f43c5b9b83",
+    "test_full_pool_candidate.py": "e5d0df3bf0d3fccb3a42bb78e7aa4cef4e10598c2eab2a55bce642e05cc652f3",
+    "test_pool_release_active.py": "1657448e447720dff40fb433a58bbc82a7102141ac0ab6211b7f05e9ae897e08"
   },
-  "releaseId": "658901b728a2fdb3"
+  "releaseId": "10ec99557f7708d3"
 }

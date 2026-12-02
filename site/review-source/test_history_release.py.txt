@@ -5,9 +5,14 @@ R=Path(__file__).resolve().parent;sys.path.insert(0,str(R/'research_pipeline'))
 from history_anchor_review import anchor,CFG,PS,FULL
 from build_history_release import fit
 read=lambda p:json.loads((R/p).read_text())
+def history_pointer(R):
+ """Pointer of the history release; after a pool release activation (JEG-1789) its archived copy."""
+ m=json.loads((R/'dist/active-forecast-release.json').read_text())
+ return json.loads((R/'research_pipeline/releases'/m['parentRelease']/'active-forecast-release.json').read_text()) if m['run'].startswith('fullpool-') else m
+
 class HistoryRelease(unittest.TestCase):
  def test_paired_evidence_and_past_only_fits(self):
-  m=read('dist/active-forecast-release.json');r=read('dist/'+m['report']);self.assertEqual(m['run'],'history-'+r['run']);self.assertEqual(r['historicalRows'],2237)
+  m=history_pointer(R);r=read('dist/'+m['report']);self.assertEqual(m['run'],'history-'+r['run']);self.assertEqual(r['historicalRows'],2237)
   for p,h in r['sources'].items():self.assertEqual(hashlib.sha256((R/p).read_bytes()).hexdigest(),h,p)
   for y,a in r['fits']['QB'].items():
    if a['lastOutcome'] is not None:self.assertLess(a['lastOutcome'],int(y))

@@ -1,5 +1,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),cp=require('node:child_process');
-const F=require('./dist/'+require('./dist/active-forecast-release.json').run+'-runtime.js'),api=require('./dist/draft-value-engine.js'),S=require('./dist/ddf-simulation.js'),engine=require('./dist/arc-ddf-engine.js'),L=require('./dist/landing-engine.js'),rawData=require('./dist/'+require('./dist/active-forecast-release.json').data),manifest=require('./dist/active-forecast-release.json');
+// After a pool release is activated (JEG-1789) this suite keeps validating the history release it was built from;
+// the active pool release is validated by test_pool_release_active.cjs.
+const ACTIVE_POINTER=require('./dist/active-forecast-release.json'),HISTORY_POINTER=ACTIVE_POINTER.run.startsWith('fullpool-')?require('./research_pipeline/releases/'+ACTIVE_POINTER.parentRelease+'/active-forecast-release.json'):ACTIVE_POINTER;
+const F=require('./dist/'+HISTORY_POINTER.run+'-runtime.js'),api=require('./dist/draft-value-engine.js'),S=require('./dist/ddf-simulation.js'),engine=require('./dist/arc-ddf-engine.js'),L=require('./dist/landing-engine.js'),rawData=require('./dist/'+HISTORY_POINTER.data),manifest=HISTORY_POINTER;
 const R=require('./dist/'+manifest.run+'-reconciliation.js'),repair=require('./dist/'+manifest.rookieReconciliation),data=R.applyData(rawData,repair);
 let parts=manifest.sampleParts.map(p=>F.decodePart(JSON.parse(fs.readFileSync('dist/'+p)))),samples={candidateRun:manifest.run,players:Object.assign({},...parts.map(p=>p.players))},setting={teams:12,slots:{QB:1,RB:2,WR:2,TE:1},flex:1,superflex:0,bench_per_team:7},applied=L.apply(data,require('./dist/landing-spots.json'),'balanced'),near=(a,b)=>assert(Math.abs(a-b)<1e-6,`${a} != ${b}`);
 samples=R.applySamples(samples,repair);
