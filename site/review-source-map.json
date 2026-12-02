@@ -1,7 +1,7 @@
 {
   "schema": "arc-public-review/1",
   "sourceRepository": "https://github.com/JB-barrel-droid/fantasy-career-arc",
-  "sourceCommit": "edd80a66ace28a45e187afb8133341d1a38c168e",
+  "sourceCommit": "2affbd334920600649a23b0b81c46a2b638ae0da",
   "productionSourceCommit": "66ad442399e4fda37d7137a1d41349f092d27cc8",
   "forecastRelease": "history-69f3ca6d27267c30",
   "publishedModifications": [
@@ -44,7 +44,7 @@
     {
       "path": "collaboration/REVIEW_PROMPT.md",
       "url": "review-source/collaboration__REVIEW_PROMPT.md.txt",
-      "sha256": "fb346eed82bb8430100cc1f9e07679fa2e5f25817b7f7acf00c0f253f4e08a90"
+      "sha256": "664d1544cc774802e805ec539f1cb02b849f5007df7620a5c72824b42debd9e5"
     },
     {
       "path": "research_pipeline/history-anchor-protocol.json",
@@ -119,7 +119,7 @@
   ],
   "kit": {
     "path": "review-kit.zip",
-    "sha256": "740809255f7cb05989c719b6bc70b22ca71a9413ae33334b396ce74d37f0bfbd",
-    "bytes": 55141878
+    "sha256": "b0ba2bceacbfea44ef3f0e1f46910c05b2ade6cb51285227a58544d678d5fd4b",
+    "bytes": 55141936
   }
 }

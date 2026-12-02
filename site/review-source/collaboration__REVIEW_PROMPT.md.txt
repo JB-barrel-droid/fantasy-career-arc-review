@@ -5,8 +5,9 @@ https://github.com/JB-barrel-droid/fantasy-career-arc
 
 Read AGENTS.md, README.md and collaboration/HANDOFF.md. Identify the active release
 from dist/active-forecast-release.json; do not assume an older `skill-*` artifact
-is current. Run scripts/check_current_release.py before editing. Restore the
-pinned private research cache for full historical reproduction.
+is current. Restore the pinned private research cache using the handoff commands,
+then run scripts/check_current_release.py before editing. Add --deep for the full
+historical audit. Both check modes need the pinned source inputs.
 
 Red-team the current method before implementing a change:
 
