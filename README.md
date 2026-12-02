@@ -1,6 +1,6 @@
 # ARC public review copy
 
-Generated from https://github.com/JB-barrel-droid/fantasy-career-arc at `2affbd334920600649a23b0b81c46a2b638ae0da`.
+Generated from https://github.com/JB-barrel-droid/fantasy-career-arc at `ff7c471e79581364f95f76c71844bfc4a0b6bd15`.
 
 Read the review workbench: https://jb-barrel-droid.github.io/fantasy-career-arc-review/
 
